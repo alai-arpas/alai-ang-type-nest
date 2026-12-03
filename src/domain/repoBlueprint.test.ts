@@ -31,20 +31,20 @@ test('non-official URLs are rejected by official domain guard', () => {
 
 test('sanitizeSlug normalizes spaces, uppercase, and special characters', () => {
   assert.equal(sanitizeSlug('  My Angular + NestJS App! '), 'my-angular-nestjs-app');
-  assert.equal(sanitizeSlug('   '), 'archstack-studio');
+  assert.equal(sanitizeSlug('   '), 'alai-ang-type-nest');
 });
 
 test('sanitizeGithubHandle strips @ prefix and unsafe chars', () => {
-  assert.equal(sanitizeGithubHandle('@andrea-lai'), 'andrea-lai');
-  assert.equal(sanitizeGithubHandle('  '), 'tuo-utente');
+  assert.equal(sanitizeGithubHandle('@alai-arpas'), 'alai-arpas');
+  assert.equal(sanitizeGithubHandle('  '), 'alai-arpas');
 });
 
 test('buildMasterPromptMarkdown and buildReadmeMarkdown include configured slug, handle, and official links', () => {
   const cfg = {
     ...DEFAULT_REPO_CONFIG,
     projectName: 'DevCraft Academy',
-    repoSlug: 'DevCraft Academy!',
-    githubUsername: '@andrea-dev',
+    repoSlug: 'alai-ang-type-nest',
+    githubUsername: '@alai-arpas',
     defaultBranch: 'main',
   };
 
@@ -52,11 +52,11 @@ test('buildMasterPromptMarkdown and buildReadmeMarkdown include configured slug,
   const readmeMd = buildReadmeMarkdown(cfg);
 
   assert.match(promptMd, /DevCraft Academy/);
-  assert.match(promptMd, /`devcraft-academy`/);
+  assert.match(promptMd, /`alai-ang-type-nest`/);
   assert.match(promptMd, /DDD & Clean Architecture/);
   assert.match(promptMd, /Angular Signals/);
 
-  assert.match(readmeMd, /https:\/\/github\.com\/andrea-dev\/devcraft-academy\.git/);
+  assert.match(readmeMd, /https:\/\/github\.com\/alai-arpas\/alai-ang-type-nest\.git/);
   assert.match(readmeMd, /https:\/\/angular\.dev/);
   assert.match(readmeMd, /https:\/\/docs\.nestjs\.com/);
   assert.match(readmeMd, /https:\/\/supabase\.com\/docs/);
@@ -69,13 +69,14 @@ test('buildGitSteps generates 4 ordered commands and calculateStepCompletion com
   assert.equal(steps.length, 4);
   assert.equal(steps[0].number, '01');
   assert.equal(steps[3].number, '04');
+  assert.match(steps[1].command, /git clone https:\/\/github\.com\/alai-arpas\/alai-ang-type-nest\.git/);
 
   const initial = calculateStepCompletion([], steps);
   assert.equal(initial.completedCount, 0);
   assert.equal(initial.percentage, 0);
   assert.equal(initial.allDone, false);
 
-  const partial = calculateStepCompletion(['step-1-folder', 'step-2-files', 'unknown-id'], steps);
+  const partial = calculateStepCompletion(['step-1-save-push', 'step-2-clone', 'unknown-id'], steps);
   assert.equal(partial.completedCount, 2);
   assert.equal(partial.percentage, 50);
   assert.equal(partial.allDone, false);

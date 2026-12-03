@@ -1,10 +1,10 @@
-# ArchStack Studio — Repository Base (Passo 1)
+# ArchStack Studio — Repository Base (`alai-arpas/alai-ang-type-nest`)
 
-Repository iniziale della piattaforma dedicata all'apprendimento progressivo di **Angular**, **NestJS**, **Supabase (PostgreSQL)**, **Nx Monorepo**, **RxJS & Signals**, **TypeScript**, **Angular Material**, **GitHub** e **Vercel**, progettata con **DDD & Clean Architecture**.
+Repository base su GitHub ([`alai-arpas/alai-ang-type-nest`](https://github.com/alai-arpas/alai-ang-type-nest), branch `main`) per costruire passo dopo passo una piattaforma di apprendimento su **Angular**, **Angular Material**, **NestJS**, **Supabase (PostgreSQL)**, **Nx Monorepo**, **RxJS & Signals**, **TypeScript**, **GitHub** e **Vercel**, basata su **DDD & Clean Architecture**.
 
-In questa **Fase 1** il repository contiene intenzionalmente solo i due file fondativi:
+In questa **Fase 1** i file fondativi del repository sono:
 - [`PROMPT.md`](./PROMPT.md) — Il prompt architetturale master per Google AI Studio e Antigravity.
-- [`README.md`](./README.md) — Questo documento con i collegamenti verificati alla documentazione ufficiale e la roadmap a passi.
+- [`README.md`](./README.md) — Questo documento con i collegamenti verificati alla documentazione ufficiale e la roadmap incrementale.
 
 ---
 
@@ -27,24 +27,41 @@ Tutte le scelte tecniche e i tutorial del progetto fanno riferimento esclusivame
 
 ---
 
-## Comandi per Creare Questo Repository Base (Passo 1)
+## Sincronizzazione & Clone Locale (Repository Già Creato)
+
+Il repository `alai-arpas/alai-ang-type-nest` è già collegato a Google AI Studio:
+
+1. **Salva l'applet** in Google AI Studio e clicca **Push su GitHub** dal pannello *GitHub sync* (branch `main`).
+2. **Clona il repository in locale** per prepararti al Passo 2 (Monorepo Nx):
 
 ```bash
-mkdir archstack-studio && cd archstack-studio
-git init -b main
-# Copia qui PROMPT.md e README.md
-git add PROMPT.md README.md
-git commit -m "docs: initial base repository with PROMPT.md and README.md"
-git remote add origin https://github.com/<tuo-utente>/archstack-studio.git
-git push -u origin main
+git clone https://github.com/alai-arpas/alai-ang-type-nest.git
+cd alai-ang-type-nest
+git status
+ls -la PROMPT.md README.md
+```
+
+---
+
+## Passo 2 (Attuale): Monorepo Nx & Confini DDD
+
+```bash
+cd alai-ang-type-nest
+npx nx@latest init --integrated
+npx nx add @nx/js
+npx nx g @nx/js:lib libs/shared/domain --importPath=@alai/domain --tags=scope:shared,type:domain --unitTestRunner=vitest
+npx nx g @nx/js:lib libs/learning/application --importPath=@alai/application --tags=scope:learning,type:application --unitTestRunner=vitest
+npx nx g @nx/js:lib libs/learning/infrastructure --importPath=@alai/infrastructure --tags=scope:learning,type:infrastructure --unitTestRunner=vitest
+npx nx g @nx/js:lib libs/ui/design-system --importPath=@alai/ui --tags=scope:ui,type:presentation --unitTestRunner=vitest
+npx nx run-many -t lint test
 ```
 
 ---
 
 ## Roadmap Progressiva (Un Passo alla Volta)
 
-1. **Passo 1 — Repository Base (Attuale)**: creazione repo GitHub con soli `PROMPT.md` e `README.md` + fonti ufficiali.
-2. **Passo 2 — Monorepo Nx & TypeScript**: inizializzazione workspace Nx e regole `@nx/enforce-module-boundaries` per DDD.
+1. **Passo 1 — Repository Base (`alai-arpas/alai-ang-type-nest`) [Completato]**: `PROMPT.md`, `README.md` e fonti ufficiali.
+2. **Passo 2 — Monorepo Nx & TypeScript [Attuale]**: workspace Nx, `tsconfig.base.json` strict e `@nx/enforce-module-boundaries`.
 3. **Passo 3 — Frontend Angular & Material**: setup app Angular via CLI, Angular Material e struttura `domain / application / infrastructure / presentation`.
 4. **Passo 4 — Backend NestJS**: creazione app API nel monorepo con casi d'uso Clean Architecture e test unitari.
 5. **Passo 5 — Database Supabase (PostgreSQL)**: migrazioni SQL, relazioni normalizzate e Row Level Security.

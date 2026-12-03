@@ -1,13 +1,15 @@
 import {Download} from 'lucide-react';
 
 interface TopBarProps {
-  onDownloadPrompt: () => void;
+  activeStep: 1 | 2;
+  onSelectStep: (step: 1 | 2) => void;
+  onPrimaryDownload: () => void;
 }
 
-export function TopBar({onDownloadPrompt}: TopBarProps) {
+export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 md:gap-8">
         <a
           href="#top"
           className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
@@ -20,16 +22,22 @@ export function TopBar({onDownloadPrompt}: TopBarProps) {
           className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
         >
           <a
-            href="#file-repo"
-            className="transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            href="#workspace-passo"
+            onClick={() => onSelectStep(1)}
+            className={`transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+              activeStep === 1 ? 'font-semibold text-slate-950' : ''
+            }`}
           >
-            File del Repo
+            Passo 1: Repo
           </a>
           <a
-            href="#guida-git"
-            className="transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            href="#workspace-passo"
+            onClick={() => onSelectStep(2)}
+            className={`transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+              activeStep === 2 ? 'font-semibold text-slate-950' : ''
+            }`}
           >
-            Guida Git
+            Passo 2: Nx
           </a>
           <a
             href="#fonti-ufficiali"
@@ -48,11 +56,11 @@ export function TopBar({onDownloadPrompt}: TopBarProps) {
         <div className="flex items-center shrink-0">
           <button
             type="button"
-            onClick={onDownloadPrompt}
+            onClick={onPrimaryDownload}
             className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Scarica PROMPT.md</span>
+            <span>{activeStep === 2 ? 'Scarica tsconfig' : 'Scarica PROMPT.md'}</span>
           </button>
         </div>
       </div>

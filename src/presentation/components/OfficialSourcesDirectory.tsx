@@ -164,12 +164,18 @@ export function OfficialSourcesDirectory() {
                   </span>
                   <span
                     className={
-                      phase.status === 'active'
-                        ? 'font-semibold text-blue-700'
-                        : 'text-slate-500'
+                      phase.status === 'completed'
+                        ? 'font-semibold text-emerald-700'
+                        : phase.status === 'active'
+                          ? 'font-semibold text-blue-700'
+                          : 'text-slate-500'
                     }
                   >
-                    {phase.status === 'active' ? 'In corso ora' : 'Prossima fase'}
+                    {phase.status === 'completed'
+                      ? 'Completato'
+                      : phase.status === 'active'
+                        ? 'In corso ora'
+                        : 'Prossima fase'}
                   </span>
                 </div>
                 <p className="mt-2 text-sm font-semibold text-slate-950">{phase.title}</p>

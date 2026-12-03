@@ -10,9 +10,9 @@ interface AiArchitectAssistantProps {
 }
 
 const STARTER_QUESTIONS = [
-  'Verifica il mio PROMPT.md: manca qualche vincolo DDD o Clean Architecture per partire bene?',
-  'Quali impostazioni iniziali consigli su GitHub (branch protection, .gitignore) prima del Passo 2 con Nx?',
-  'Spiegami in breve quando useremo Angular Signals e quando RxJS nei prossimi passi.',
+  'Come verifico che @nx/enforce-module-boundaries blocchi un import da domain verso infrastructure?',
+  'Quali opzioni di tsconfig.base.json sono essenziali per condividere tipi tra Angular e NestJS?',
+  'Come prepariamo il monorepo Nx al prossimo Passo 3 con Angular CLI e Angular Material?',
 ];
 
 export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps) {

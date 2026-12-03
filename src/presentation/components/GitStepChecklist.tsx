@@ -33,13 +33,13 @@ export function GitStepChecklist({
       <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-medium text-slate-500">02. Procedura Guidata Senza Errori</p>
+            <p className="text-xs font-medium text-slate-500">02. Sync &amp; Verifica Senza Errori</p>
             <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-              Crea e pubblica il repository base in 4 passaggi
+              Sincronizza e verifica il repository in 4 passaggi
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-              Spunta ogni passaggio appena verificato nel terminale. Il progresso viene salvato
-              automaticamente nel browser.
+              Il repository su GitHub è già creato: salva l&apos;applet, esegui il push dal pannello
+              GitHub sync e verifica il clone locale prima del Passo 2.
             </p>
           </div>
 

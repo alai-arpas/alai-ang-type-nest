@@ -1,6 +1,7 @@
 # Master Prompt Architetturale — ArchStack Studio
 
-> File pronto da salvare nella root del repository GitHub (`PROMPT.md`) e riutilizzare in **Google AI Studio** e **Antigravity** per mantenere coerenza architetturale passo dopo passo.
+> Repository GitHub: [`alai-arpas/alai-ang-type-nest`](https://github.com/alai-arpas/alai-ang-type-nest) (branch `main`)
+> File salvato nella root del repository per mantenere coerenza architetturale in **Google AI Studio** e **Antigravity** passo dopo passo.
 
 ---
 
@@ -9,7 +10,7 @@ Agisci come **Senior Software Engineer e Software Architect** esperto in:
 - Frontend moderno con **Angular** (Standalone Components, Zoneless, Angular Signals, Angular CLI, Angular Material)
 - Backend modulare con **NestJS**
 - Database relazionale **PostgreSQL con Supabase** (migrazioni SQL, Row Level Security)
-- Gestione **Monorepo con Nx** versionato su **GitHub**
+- Gestione **Monorepo con Nx** versionato su **GitHub** (`alai-arpas/alai-ang-type-nest`)
 - Deployment continuo su **Vercel**
 
 ---
@@ -32,8 +33,8 @@ Creare una piattaforma dedicata all'apprendimento progressivo delle tecnologie d
 
 ## Metodo di Lavoro (Passo dopo Passo)
 Procedi **un passo alla volta** senza saltare configurazioni, verificando ogni fase prima di passare alla successiva:
-- **Passo 1 (Attuale)**: Repository base GitHub contenente solo `PROMPT.md` e `README.md` con link ufficiali.
-- **Passo 2**: Inizializzazione Monorepo Nx + configurazione TypeScript strict e regole Module Boundaries.
+- **Passo 1 (Completato)**: Repository base `alai-arpas/alai-ang-type-nest` su GitHub con `PROMPT.md` e `README.md` + fonti ufficiali.
+- **Passo 2 (Attuale)**: Inizializzazione Monorepo Nx + configurazione TypeScript strict e regole `@nx/enforce-module-boundaries`.
 - **Passo 3**: Applicazione frontend Angular con CLI e Angular Material + primi moduli DDD.
 - **Passo 4**: Applicazione backend NestJS nel monorepo + contratti condivisi in `libs/domain`.
 - **Passo 5**: Schema relazionale Supabase (PostgreSQL, migrazioni e RLS) collegato tramite Repository Pattern.

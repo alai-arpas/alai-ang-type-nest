@@ -30,7 +30,7 @@ export interface RoadmapPhase {
   step: number;
   title: string;
   summary: string;
-  status: 'active' | 'upcoming';
+  status: 'completed' | 'active' | 'upcoming';
   technologies: string[];
 }
 
@@ -122,8 +122,8 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     step: 1,
     title: 'Repository Base (PROMPT.md + README.md)',
     summary:
-      'Inizializzazione del repository GitHub pulito con il prompt architetturale master e il README collegato solo a fonti ufficiali.',
-    status: 'active',
+      'Repository GitHub alai-arpas/alai-ang-type-nest creato con il prompt architetturale master e il README collegato solo a fonti ufficiali.',
+    status: 'completed',
     technologies: ['GitHub', 'Markdown', 'Fonti Ufficiali'],
   },
   {
@@ -131,7 +131,7 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     title: 'Workspace Monorepo Nx & TypeScript Strict',
     summary:
       'Creazione del monorepo Nx, configurazione tsconfig strict e regole ESLint @nx/enforce-module-boundaries per proteggere i layer DDD.',
-    status: 'upcoming',
+    status: 'active',
     technologies: ['Nx', 'TypeScript', 'DDD'],
   },
   {
@@ -178,8 +178,8 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
 
 export const DEFAULT_REPO_CONFIG: RepoConfig = {
   projectName: 'ArchStack Studio',
-  repoSlug: 'archstack-studio',
-  githubUsername: 'tuo-utente',
+  repoSlug: 'alai-ang-type-nest',
+  githubUsername: 'alai-arpas',
   defaultBranch: 'main',
   targetStackNote:
     'Angular (Signals + Material), NestJS, Supabase PostgreSQL, Nx Monorepo e Vercel con DDD e Clean Architecture.',
@@ -192,7 +192,7 @@ export function sanitizeSlug(raw: string): string {
     .replace(/[^a-z0-9-_]+/g, '-')
     .replace(/-{2,}/g, '-')
     .replace(/^-+|-+$/g, '');
-  return cleaned || 'archstack-studio';
+  return cleaned || 'alai-ang-type-nest';
 }
 
 export function sanitizeGithubHandle(raw: string): string {
@@ -201,7 +201,7 @@ export function sanitizeGithubHandle(raw: string): string {
     .replace(/^@+/, '')
     .replace(/[^a-zA-Z0-9-]+/g, '')
     .replace(/^-+|-+$/g, '');
-  return cleaned || 'tuo-utente';
+  return cleaned || 'alai-arpas';
 }
 
 export function isOfficialUrl(url: string): boolean {
@@ -291,20 +291,19 @@ In questa configurazione iniziale il repository include intenzionalmente solo du
 | :--- | :--- | :--- |
 ${tableRows}
 
-## Inizializzazione Repository GitHub (Passo 1)
+## Sincronizzazione e Clone Locale (Repository \`${handle}/${slug}\`)
 
 \`\`\`bash
-mkdir ${slug} && cd ${slug}
-git init -b ${branch}
-# Inserisci PROMPT.md e README.md nella cartella radice
-git add PROMPT.md README.md
-git commit -m "docs: initial base repository with PROMPT.md and README.md"
-git remote add origin https://github.com/${handle}/${slug}.git
-git push -u origin ${branch}
+# 1. In Google AI Studio: salva l'applet ed esegui il Push dal pannello GitHub sync (${branch})
+# 2. Sul tuo computer, clona il repository già collegato:
+git clone https://github.com/${handle}/${slug}.git
+cd ${slug}
+git checkout ${branch}
+ls -la PROMPT.md README.md
 \`\`\`
 
 ## Prossimi Passi
-1. **Passo 1 (Completamento ora)**: Repository base con \`PROMPT.md\` e \`README.md\`.
+1. **Passo 1 (Sync ora)**: Repository base \`${handle}/${slug}\` con \`PROMPT.md\` e \`README.md\`.
 2. **Passo 2**: Creazione workspace Monorepo Nx con TypeScript strict.
 3. **Passo 3**: Setup Angular CLI + Angular Material.
 4. **Passo 4**: Setup NestJS API nel monorepo con Clean Architecture.
@@ -321,51 +320,63 @@ export function buildGitSteps(config: RepoConfig): GitStep[] {
 
   return [
     {
-      id: 'step-1-folder',
+      id: 'step-1-save-push',
       number: '01',
-      title: 'Crea la cartella locale e inizializza Git',
+      title: 'Salva l’applet in Google AI Studio ed esegui il Push su GitHub',
       description:
-        'Partiamo da una cartella pulita con branch principale standard, senza ancora installare dipendenze o codice applicativo.',
-      command: `mkdir ${slug} && cd ${slug}\ngit init -b ${branch}`,
-      verificationHint: 'Esegui `git status`: deve confermare "On branch ' + branch + '" senza errori.',
-      officialUrl: 'https://docs.github.com/en/get-started/git-basics/set-up-git',
-      officialLabel: 'docs.github.com · Set up Git',
-    },
-    {
-      id: 'step-2-files',
-      number: '02',
-      title: 'Salva i due file fondativi: PROMPT.md e README.md',
-      description:
-        'Scarica o copia i due file generati in questa pagina nella radice del repository. Sono la base documentale e architetturale del progetto.',
-      command: `ls -la PROMPT.md README.md`,
-      verificationHint: 'Entrambi i file devono comparire nella directory radice di `' + slug + '`.',
+        'Il repository `' +
+        handle +
+        '/' +
+        slug +
+        '` è già collegato su branch `' +
+        branch +
+        '`. Salva le modifiche nell’applet (Ctrl/Cmd + S) e clicca Push nel pannello GitHub sync per pubblicare `PROMPT.md` e `README.md`.',
+      command: `# Dal pannello GitHub sync di Google AI Studio:\n# 1) Salva l'applet\n# 2) Esegui Push su ${handle}/${slug} (${branch})`,
+      verificationHint:
+        'Apri https://github.com/' +
+        handle +
+        '/' +
+        slug +
+        ' e verifica che PROMPT.md e README.md siano presenti sul branch ' +
+        branch +
+        '.',
       officialUrl: 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes',
       officialLabel: 'docs.github.com · About READMEs',
     },
     {
-      id: 'step-3-commit',
-      number: '03',
-      title: 'Crea il primo commit pulito',
+      id: 'step-2-clone',
+      number: '02',
+      title: 'Clona il repository in locale sul tuo computer',
       description:
-        'Traccia esclusivamente PROMPT.md e README.md con un messaggio Conventional Commits chiaro e leggibile nel tempo.',
-      command: `git add PROMPT.md README.md\ngit commit -m "docs: initial base repository with PROMPT.md and README.md"`,
-      verificationHint: 'Esegui `git log --oneline -n 1`: deve mostrare il tuo primo commit.',
+        'Scarica in locale il repository già creato così potrai eseguire Nx, Angular CLI e NestJS dal terminale.',
+      command: `git clone https://github.com/${handle}/${slug}.git\ncd ${slug}`,
+      verificationHint: 'Esegui `git remote -v`: deve puntare a https://github.com/' + handle + '/' + slug + '.git.',
+      officialUrl: 'https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository',
+      officialLabel: 'docs.github.com · Cloning a repository',
+    },
+    {
+      id: 'step-3-verify-files',
+      number: '03',
+      title: 'Verifica branch principale e presenza di PROMPT.md e README.md',
+      description:
+        'Controlla che l’albero di lavoro sia pulito sul branch `' +
+        branch +
+        '` e che i due file fondativi siano allineati.',
+      command: `git status\nls -la PROMPT.md README.md`,
+      verificationHint: 'Deve rispondere "On branch ' + branch + ' — nothing to commit, working tree clean".',
       officialUrl: 'https://docs.github.com/en/get-started/using-git/about-git',
       officialLabel: 'docs.github.com · About Git',
     },
     {
-      id: 'step-4-push',
+      id: 'step-4-pull-ready',
       number: '04',
-      title: 'Crea il repository vuoto su GitHub e fai il push',
+      title: 'Verifica i prerequisiti locali prima del Passo 2 (Monorepo Nx)',
       description:
-        'Su GitHub crea un nuovo repository vuoto chiamato `' +
-        slug +
-        '` (senza spuntare "Add a README" per evitare conflitti), poi collega il remote e pubblica.',
-      command: `git remote add origin https://github.com/${handle}/${slug}.git\ngit push -u origin ${branch}`,
-      verificationHint:
-        'Apri https://github.com/' + handle + '/' + slug + ' e verifica che README.md e PROMPT.md siano visibili.',
-      officialUrl: 'https://docs.github.com/en/get-started/importing-your-projects-to-github/importing-source-code-to-github/adding-locally-hosted-code-to-github',
-      officialLabel: 'docs.github.com · Push local repo',
+        'Prima di inizializzare Nx nel Passo 2, verifica che Node.js LTS (20/22+), npm e Git siano attivi senza errori.',
+      command: `node -v && npm -v && git --version`,
+      verificationHint: 'Node.js >= 20 LTS e npm attivi: sei pronto a chiedermi di avviare il Passo 2 (Nx Monorepo).',
+      officialUrl: 'https://nx.dev/getting-started/installation',
+      officialLabel: 'nx.dev · Installation prerequisites',
     },
   ];
 }
