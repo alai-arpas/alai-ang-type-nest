@@ -1,0 +1,6 @@
+{
+  "name": "ArchStack Studio",
+  "description": "Piattaforma interattiva per imparare passo dopo passo Angular, NestJS, Supabase, Nx Monorepo, DDD, Clean Architecture, Signals, RxJS e deployment su Vercel usando solo documentazione ufficiale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
