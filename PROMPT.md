@@ -36,7 +36,7 @@ Procedi **un passo alla volta** senza saltare configurazioni, verificando ogni f
 - **Passo 1 (Completato)**: Repository base `alai-arpas/alai-ang-type-nest` su GitHub con `PROMPT.md` e `README.md` + fonti ufficiali.
 - **Passo 2 (Completato)**: Inizializzazione Monorepo Nx + configurazione TypeScript strict e regole `@nx/enforce-module-boundaries`.
 - **Passo 3 (Completato)**: Applicazione frontend Angular Standalone/Zoneless con Angular CLI, Angular Material M3 e Angular Signals.
-- **Passo 4 (Attuale)**: Applicazione backend NestJS nel monorepo + contratti condivisi in `libs/domain` e unit test isolati.
-- **Passo 5**: Schema relazionale Supabase (PostgreSQL, migrazioni e RLS) collegato tramite Repository Pattern.
+- **Passo 4 (Completato)**: Applicazione backend NestJS nel monorepo + contratti condivisi in `libs/domain` e unit test isolati.
+- **Passo 5 (Attuale)**: Schema relazionale Supabase Free (PostgreSQL, migrazioni SQL, RLS e variabili di connessione predisposte in `.env.example` pronte per l'attivazione finale).
 - **Passo 6**: Laboratorio pratico Signals vs RxJS e tutorial interattivi da fonti ufficiali.
 - **Passo 7**: Pipeline GitHub + deployment continuo su Vercel.

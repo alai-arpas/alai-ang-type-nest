@@ -1,8 +1,8 @@
 import {DEFAULT_REPO_CONFIG, type RepoConfig} from '../domain/repoBlueprint';
 
-const STORAGE_KEY = 'archstack_workspace_state_v5';
+const STORAGE_KEY = 'archstack_workspace_state_v6';
 
-export type ActiveStep = 1 | 2 | 3 | 4;
+export type ActiveStep = 1 | 2 | 3 | 4 | 5;
 
 export interface PersistedWorkspaceState {
   config: RepoConfig;
@@ -11,6 +11,7 @@ export interface PersistedWorkspaceState {
   passo2CompletedIds: string[];
   passo3CompletedIds: string[];
   passo4CompletedIds: string[];
+  passo5CompletedIds: string[];
   activeStep: ActiveStep;
 }
 
@@ -20,8 +21,9 @@ const DEFAULT_WORKSPACE_STATE: PersistedWorkspaceState = {
   nxScope: 'alai',
   passo2CompletedIds: ['p2-step-1-nx-init', 'p2-step-2-ddd-libs', 'p2-step-3-strict-boundaries', 'p2-step-4-graph-commit'],
   passo3CompletedIds: ['p3-step-1-nx-angular', 'p3-step-2-material', 'p3-step-3-first-feature', 'p3-step-4-test-commit'],
-  passo4CompletedIds: [],
-  activeStep: 4,
+  passo4CompletedIds: ['p4-step-1-nx-nest', 'p4-step-2-shared-domain', 'p4-step-3-di-validation', 'p4-step-4-test-commit'],
+  passo5CompletedIds: [],
+  activeStep: 5,
 };
 
 export interface WorkspaceStoragePort {
@@ -45,9 +47,10 @@ export class LocalWorkspaceStorage implements WorkspaceStoragePort {
         parsed.activeStep === 1 ||
         parsed.activeStep === 2 ||
         parsed.activeStep === 3 ||
-        parsed.activeStep === 4
+        parsed.activeStep === 4 ||
+        parsed.activeStep === 5
           ? parsed.activeStep
-          : 4;
+          : 5;
       return {
         config: {
           ...DEFAULT_REPO_CONFIG,
@@ -65,6 +68,9 @@ export class LocalWorkspaceStorage implements WorkspaceStoragePort {
           : DEFAULT_WORKSPACE_STATE.passo3CompletedIds,
         passo4CompletedIds: Array.isArray(parsed.passo4CompletedIds)
           ? parsed.passo4CompletedIds.filter((id): id is string => typeof id === 'string')
+          : DEFAULT_WORKSPACE_STATE.passo4CompletedIds,
+        passo5CompletedIds: Array.isArray(parsed.passo5CompletedIds)
+          ? parsed.passo5CompletedIds.filter((id): id is string => typeof id === 'string')
           : [],
         activeStep: validStep,
       };

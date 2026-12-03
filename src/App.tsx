@@ -28,6 +28,12 @@ import {
   calculateStepCompletion,
   sanitizeSlug,
 } from './domain/repoBlueprint';
+import {
+  DEFAULT_SUPABASE_SPEC,
+  buildPasso5Steps,
+  buildSupabaseArtifactCode,
+  calculatePasso5Progress,
+} from './domain/supabaseStudio';
 import {downloadTextFile} from './infrastructure/architectClient';
 import {type ActiveStep, workspaceStorage} from './infrastructure/storage';
 import {AiArchitectAssistant} from './presentation/components/AiArchitectAssistant';
@@ -37,6 +43,7 @@ import {OfficialSourcesDirectory} from './presentation/components/OfficialSource
 import {Passo2NxStudio} from './presentation/components/Passo2NxStudio';
 import {Passo3AngularStudio} from './presentation/components/Passo3AngularStudio';
 import {Passo4NestStudio} from './presentation/components/Passo4NestStudio';
+import {Passo5SupabaseStudio} from './presentation/components/Passo5SupabaseStudio';
 import {RepoFilesStudio} from './presentation/components/RepoFilesStudio';
 import {TopBar} from './presentation/components/TopBar';
 
@@ -56,6 +63,9 @@ export default function App() {
   const [passo4CompletedIds, setPasso4CompletedIds] = useState<string[]>(
     initial.passo4CompletedIds,
   );
+  const [passo5CompletedIds, setPasso5CompletedIds] = useState<string[]>(
+    initial.passo5CompletedIds,
+  );
 
   useEffect(() => {
     workspaceStorage.save({
@@ -65,6 +75,7 @@ export default function App() {
       passo2CompletedIds,
       passo3CompletedIds,
       passo4CompletedIds,
+      passo5CompletedIds,
       activeStep,
     });
   }, [
@@ -74,6 +85,7 @@ export default function App() {
     passo2CompletedIds,
     passo3CompletedIds,
     passo4CompletedIds,
+    passo5CompletedIds,
     activeStep,
   ]);
 
@@ -114,14 +126,25 @@ export default function App() {
     [passo4CompletedIds, passo4Steps],
   );
 
+  const passo5Steps = useMemo(
+    () => buildPasso5Steps(normalizedScope, normalizedSlug),
+    [normalizedScope, normalizedSlug],
+  );
+  const step5Progress = useMemo(
+    () => calculatePasso5Progress(passo5CompletedIds, passo5Steps),
+    [passo5CompletedIds, passo5Steps],
+  );
+
   const activeProgress =
-    activeStep === 4
-      ? step4Progress
-      : activeStep === 3
-        ? step3Progress
-        : activeStep === 2
-          ? step2Progress
-          : step1Progress;
+    activeStep === 5
+      ? step5Progress
+      : activeStep === 4
+        ? step4Progress
+        : activeStep === 3
+          ? step3Progress
+          : activeStep === 2
+            ? step2Progress
+            : step1Progress;
 
   const handleToggleStep1 = (stepId: string) => {
     setCompletedStepIds((prev) =>
@@ -147,12 +170,26 @@ export default function App() {
     );
   };
 
+  const handleToggleStep5 = (stepId: string) => {
+    setPasso5CompletedIds((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
+    );
+  };
+
   const handleResetStep1 = () => {
     setConfig(DEFAULT_REPO_CONFIG);
     setCompletedStepIds([]);
   };
 
   const handlePrimaryDownload = () => {
+    if (activeStep === 5) {
+      const envTpl = buildSupabaseArtifactCode(
+        {...DEFAULT_SUPABASE_SPEC, artifactKind: 'env-template'},
+        normalizedScope,
+      );
+      downloadTextFile('.env.example', envTpl.code);
+      return;
+    }
     if (activeStep === 4) {
       const domainPort = buildNestArtifactCode(
         {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'domain-port'},
@@ -177,6 +214,22 @@ export default function App() {
   };
 
   const handleSecondaryDownload = () => {
+    if (activeStep === 5) {
+      const envTpl = buildSupabaseArtifactCode(
+        {...DEFAULT_SUPABASE_SPEC, artifactKind: 'env-template'},
+        normalizedScope,
+      );
+      const sqlMig = buildSupabaseArtifactCode(
+        {...DEFAULT_SUPABASE_SPEC, artifactKind: 'sql-migration'},
+        normalizedScope,
+      );
+      downloadTextFile('.env.example', envTpl.code);
+      window.setTimeout(() => {
+        downloadTextFile('20250101000000_init_learning_schema.sql', sqlMig.code);
+      }, 150);
+      return;
+    }
+
     if (activeStep === 4) {
       const domainPort = buildNestArtifactCode(
         {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'domain-port'},
@@ -245,7 +298,17 @@ export default function App() {
         />
 
         <div id="workspace-passo" className="scroll-mt-20">
-          {activeStep === 4 ? (
+          {activeStep === 5 ? (
+            <Passo5SupabaseStudio
+              nxScope={nxScope}
+              repoSlug={normalizedSlug}
+              steps={passo5Steps}
+              completedStepIds={passo5CompletedIds}
+              percentage={step5Progress.percentage}
+              allDone={step5Progress.allDone}
+              onToggleStep={handleToggleStep5}
+            />
+          ) : activeStep === 4 ? (
             <Passo4NestStudio
               nxScope={nxScope}
               repoSlug={normalizedSlug}

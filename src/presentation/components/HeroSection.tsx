@@ -60,6 +60,15 @@ const HERO_COPY: Record<
     metricLabel: 'Architettura API',
     metricValue: 'NestJS + DI',
   },
+  5: {
+    headline: 'Supabase Free, migrazioni SQL, RLS e variabili predisposte',
+    description:
+      'Predisponiamo .env.example, lo schema PostgreSQL normalizzato, le policy Row Level Security e SupabaseLessonRepository con fallback InMemory: potrai inserire le chiavi del DB Free alla fine.',
+    primaryCta: 'Apri studio Supabase',
+    secondaryCta: 'Scarica .env & SQL',
+    metricLabel: 'Database & Policy',
+    metricValue: 'SQL + RLS',
+  },
 };
 
 export function HeroSection({
@@ -106,52 +115,65 @@ export function HeroSection({
                   role="tab"
                   aria-selected={activeStep === 1}
                   onClick={() => onSelectStep(1)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeStep === 1
                       ? 'bg-white text-slate-950 shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  Passo 1 · Repo
+                  1 · Repo
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeStep === 2}
                   onClick={() => onSelectStep(2)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeStep === 2
                       ? 'bg-white text-slate-950 shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  Passo 2 · Nx
+                  2 · Nx
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeStep === 3}
                   onClick={() => onSelectStep(3)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeStep === 3
                       ? 'bg-white text-slate-950 shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  Passo 3 · Angular
+                  3 · Angular
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeStep === 4}
                   onClick={() => onSelectStep(4)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeStep === 4
                       ? 'bg-white text-slate-950 shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  Passo 4 · NestJS
+                  4 · NestJS
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStep === 5}
+                  onClick={() => onSelectStep(5)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeStep === 5
+                      ? 'bg-white text-slate-950 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  5 · Supabase
                 </button>
               </div>
 
@@ -175,22 +197,22 @@ export function HeroSection({
               </div>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-slate-200 pt-6 sm:gap-6">
-              <div>
+            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-slate-200 pt-6 sm:gap-6">
+              <div className="min-w-0">
                 <p className="text-xs text-slate-500">{copy.metricLabel}</p>
-                <p className="mt-1 font-mono text-base font-semibold text-slate-950 tabular-nums whitespace-nowrap sm:text-xl">
+                <p className="mt-1 font-mono text-sm font-semibold text-slate-950 tabular-nums whitespace-nowrap sm:text-xl">
                   {copy.metricValue}
                 </p>
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs text-slate-500">Fonti ufficiali</p>
-                <p className="mt-1 font-mono text-base font-semibold text-slate-950 tabular-nums whitespace-nowrap sm:text-xl">
+                <p className="mt-1 font-mono text-sm font-semibold text-slate-950 tabular-nums whitespace-nowrap sm:text-xl">
                   10 siti
                 </p>
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs text-slate-500">Avanzamento Passo {activeStep}</p>
-                <p className="mt-1 font-mono text-base font-semibold text-blue-700 tabular-nums whitespace-nowrap sm:text-xl">
+                <p className="mt-1 font-mono text-sm font-semibold text-blue-700 tabular-nums whitespace-nowrap sm:text-xl">
                   {completedCount}/{totalCount} ({percentage}%)
                 </p>
               </div>

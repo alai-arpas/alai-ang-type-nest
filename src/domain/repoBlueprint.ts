@@ -147,15 +147,15 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     title: 'Backend NestJS & Librerie Condivise',
     summary:
       'Creazione app API NestJS con Clean Architecture, porte del dominio condivise in libs/domain e unit test isolati.',
-    status: 'active',
+    status: 'completed',
     technologies: ['NestJS', 'Clean Architecture', 'Testing'],
   },
   {
     step: 5,
     title: 'Database Relazionale Supabase (PostgreSQL)',
     summary:
-      'Progettazione schema relazionale normalizzato, migrazioni SQL versionate, Row Level Security e adapter Repository.',
-    status: 'upcoming',
+      'Variabili Free-tier predisposte in .env.example, schema relazionale normalizzato, migrazioni SQL versionate, Row Level Security e adapter Repository.',
+    status: 'active',
     technologies: ['Supabase', 'PostgreSQL', 'RLS'],
   },
   {

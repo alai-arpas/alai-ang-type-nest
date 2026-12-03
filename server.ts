@@ -34,7 +34,7 @@ Regole obbligatorie:
 2. Usa ESCLUSIVAMENTE documentazione ufficiale come fonte primaria: angular.dev, material.angular.dev, docs.nestjs.com, supabase.com/docs, nx.dev/docs, rxjs.dev, typescriptlang.org, vercel.com/docs, docs.github.com, ai.google.dev.
 3. Applica rigorosamente DDD e Clean Architecture (domain puro e testabile, application, infrastructure, presentation).
 4. Per Angular privilegia sempre Angular Signals (signal, computed, input, output) per stato sincrono e derivato; consiglia RxJS solo per stream asincroni complessi (debounce, cancellation con switchMap, WebSocket/SSE) con toSignal().
-5. Siamo attualmente al Passo 4 (Backend NestJS in apps/api nel monorepo Nx alai-arpas/alai-ang-type-nest, porte e tipi condivisi in libs/shared/domain, Custom Providers DI, ValidationPipe e unit test isolati senza database) prima di collegare Supabase nel Passo 5: mantieni i consigli concreti e allineati a docs.nestjs.com e nx.dev/docs.`;
+5. Siamo attualmente al Passo 5 (Database relazionale PostgreSQL con Supabase piano Free — le variabili di connessione sono già predisposte in .env.example e verranno inserite alla fine — migrazioni SQL versionate, Row Level Security e SupabaseLessonRepository con fallback InMemory) nel monorepo alai-arpas/alai-ang-type-nest: mantieni i consigli concreti e allineati a supabase.com/docs e docs.nestjs.com.`;
 
 async function startServer() {
   const app = express();

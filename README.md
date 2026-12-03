@@ -71,7 +71,7 @@ npx nx run-many -t lint test build
 
 ---
 
-## Passo 4 (Attuale): Backend NestJS & Librerie Condivise DDD
+## Passo 4 (Completato): Backend NestJS & Librerie Condivise DDD
 
 ```bash
 cd alai-ang-type-nest
@@ -84,12 +84,27 @@ npx nx run-many -t lint test build
 
 ---
 
+## Passo 5 (Attuale): Database Relazionale Supabase (Piano Free, Migrazioni & RLS)
+
+Le variabili di connessione sono già predisposte come segnaposto in [`.env.example`](./.env.example) (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_POOLER_URL`, `SUPABASE_DB_DIRECT_URL`). Quando creerai il progetto Supabase Free potrai compilare `.env` locale (ignorato da Git) o i Secrets di Vercel senza modificare il codice del dominio:
+
+```bash
+cp .env.example .env
+npx supabase init
+npx supabase migration new init_learning_schema
+npx supabase migration new enable_rls_policies
+# Quando il progetto Supabase Free sarà creato:
+# npx supabase link --project-ref YOUR_PROJECT_REF && npx supabase db push
+```
+
+---
+
 ## Roadmap Progressiva (Un Passo alla Volta)
 
 1. **Passo 1 — Repository Base (`alai-arpas/alai-ang-type-nest`) [Completato]**: `PROMPT.md`, `README.md` e fonti ufficiali.
 2. **Passo 2 — Monorepo Nx & TypeScript [Completato]**: workspace Nx, `tsconfig.base.json` strict e `@nx/enforce-module-boundaries`.
 3. **Passo 3 — Frontend Angular & Material [Completato]**: app Angular standalone/Zoneless via CLI, Angular Material M3 e Angular Signals (RxJS solo per stream asincroni).
-4. **Passo 4 — Backend NestJS [Attuale]**: creazione app API `apps/api` nel monorepo con porte condivise in `@alai/domain`, Custom Providers DI e unit test isolati.
-5. **Passo 5 — Database Supabase (PostgreSQL)**: migrazioni SQL, relazioni normalizzate e Row Level Security.
+4. **Passo 4 — Backend NestJS [Completato]**: creazione app API `apps/api` nel monorepo con porte condivise in `@alai/domain`, Custom Providers DI e unit test isolati.
+5. **Passo 5 — Database Supabase (PostgreSQL Free) [Attuale]**: variabili di connessione predisposte in `.env.example`, migrazioni SQL normalizzate, Row Level Security e adapter Repository con fallback `InMemory`.
 6. **Passo 6 — Signals vs RxJS & Tutorial**: integrazione reattiva guidata con Signals di default e RxJS solo per stream asincroni.
 7. **Passo 7 — Deployment su Vercel & AI Workflow**: deploy continuo da GitHub e flussi assistiti con Google AI Studio e Antigravity.
