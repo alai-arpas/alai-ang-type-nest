@@ -9,11 +9,13 @@ interface TopBarProps {
 
 export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProps) {
   const primaryLabel =
-    activeStep === 3
-      ? 'Scarica app.config.ts'
-      : activeStep === 2
-        ? 'Scarica tsconfig'
-        : 'Scarica PROMPT.md';
+    activeStep === 4
+      ? 'Scarica lesson.port.ts'
+      : activeStep === 3
+        ? 'Scarica app.config.ts'
+        : activeStep === 2
+          ? 'Scarica tsconfig'
+          : 'Scarica PROMPT.md';
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
@@ -31,21 +33,21 @@ export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProp
         >
           <a
             href="#workspace-passo"
-            onClick={() => onSelectStep(2)}
+            onClick={() => onSelectStep(3)}
             className={`transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activeStep === 1 || activeStep === 2 ? 'font-semibold text-slate-950' : ''
+              activeStep <= 3 ? 'font-semibold text-slate-950' : ''
             }`}
           >
-            Passi 1–2: Repo &amp; Nx
+            Passi 1–3: Frontend &amp; Nx
           </a>
           <a
             href="#workspace-passo"
-            onClick={() => onSelectStep(3)}
+            onClick={() => onSelectStep(4)}
             className={`transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activeStep === 3 ? 'font-semibold text-slate-950' : ''
+              activeStep === 4 ? 'font-semibold text-slate-950' : ''
             }`}
           >
-            Passo 3: Angular
+            Passo 4: NestJS
           </a>
           <a
             href="#fonti-ufficiali"

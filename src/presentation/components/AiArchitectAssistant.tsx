@@ -10,9 +10,9 @@ interface AiArchitectAssistantProps {
 }
 
 const STARTER_QUESTIONS = [
-  'Come genero un componente Angular standalone OnPush collegato a una Facade DDD nel monorepo Nx?',
-  'Come configuro un tema Material Design 3 personalizzato con @use "@angular/material" e mat.theme()?',
-  'Quando conviene usare toSignal() con RxJS rispetto a un Angular Signal puro nella Facade?',
+  'Come uso Custom Providers e Symbol Injection Token in NestJS per disaccoppiare il Repository da Supabase?',
+  'Come condivido interfacce DTO ed entità tra apps/web (Angular) e apps/api (NestJS) in @alai/domain?',
+  'Quali opzioni di ValidationPipe sono raccomandate su docs.nestjs.com per prevenire payload non previsti?',
 ];
 
 export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps) {
@@ -59,9 +59,9 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
           AI Senior Architect su fonti ufficiali
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Chiedi una revisione del tuo codice Angular, del tema Material M3 o della strategia
-          Signals/RxJS del Passo 3. Il backend interroga Gemini con ricerca ancorata alla
-          documentazione ufficiale.
+          Chiedi una revisione dei moduli NestJS, dei Custom Providers DI o dei contratti condivisi
+          in <code className="font-mono text-xs">@alai/domain</code> del Passo 4. Il backend
+          interroga Gemini con ricerca ancorata alla documentazione ufficiale.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -93,7 +93,7 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
                 setQuestion(e.target.value);
                 if (validationError) setValidationError(null);
               }}
-              placeholder="Es. Come strutturo input(), output() e toSignal() in una feature Angular OnPush?"
+              placeholder="Es. Come strutturo un Custom Provider NestJS con Injection Token per il Passo 5 Supabase?"
               className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
             <button

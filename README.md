@@ -43,7 +43,7 @@ ls -la PROMPT.md README.md
 
 ---
 
-## Passo 2 (Attuale): Monorepo Nx & Confini DDD
+## Passo 2 (Completato): Monorepo Nx & Confini DDD
 
 ```bash
 cd alai-ang-type-nest
@@ -58,7 +58,7 @@ npx nx run-many -t lint test
 
 ---
 
-## Passo 3 (Attuale): Frontend Angular CLI, Angular Material M3 & Signals
+## Passo 3 (Completato): Frontend Angular CLI, Angular Material M3 & Signals
 
 ```bash
 cd alai-ang-type-nest
@@ -71,12 +71,25 @@ npx nx run-many -t lint test build
 
 ---
 
+## Passo 4 (Attuale): Backend NestJS & Librerie Condivise DDD
+
+```bash
+cd alai-ang-type-nest
+npx nx add @nx/nest
+npx nx g @nx/nest:application apps/api --frontendProject=web --tags=scope:api,type:app
+npx nx g @nx/nest:module apps/api/src/app/learning/learning --flat
+npx nx g @nx/nest:controller apps/api/src/app/learning/lesson --flat
+npx nx run-many -t lint test build
+```
+
+---
+
 ## Roadmap Progressiva (Un Passo alla Volta)
 
 1. **Passo 1 — Repository Base (`alai-arpas/alai-ang-type-nest`) [Completato]**: `PROMPT.md`, `README.md` e fonti ufficiali.
 2. **Passo 2 — Monorepo Nx & TypeScript [Completato]**: workspace Nx, `tsconfig.base.json` strict e `@nx/enforce-module-boundaries`.
-3. **Passo 3 — Frontend Angular & Material [Attuale]**: app Angular standalone/Zoneless via CLI, Angular Material M3 e Angular Signals (RxJS solo per stream asincroni).
-4. **Passo 4 — Backend NestJS**: creazione app API nel monorepo con casi d'uso Clean Architecture e test unitari.
+3. **Passo 3 — Frontend Angular & Material [Completato]**: app Angular standalone/Zoneless via CLI, Angular Material M3 e Angular Signals (RxJS solo per stream asincroni).
+4. **Passo 4 — Backend NestJS [Attuale]**: creazione app API `apps/api` nel monorepo con porte condivise in `@alai/domain`, Custom Providers DI e unit test isolati.
 5. **Passo 5 — Database Supabase (PostgreSQL)**: migrazioni SQL, relazioni normalizzate e Row Level Security.
 6. **Passo 6 — Signals vs RxJS & Tutorial**: integrazione reattiva guidata con Signals di default e RxJS solo per stream asincroni.
 7. **Passo 7 — Deployment su Vercel & AI Workflow**: deploy continuo da GitHub e flussi assistiti con Google AI Studio e Antigravity.

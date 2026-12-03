@@ -6,6 +6,12 @@ import {
   calculatePasso3Progress,
 } from './domain/angularStudio';
 import {
+  DEFAULT_NEST_CLI_SPEC,
+  buildNestArtifactCode,
+  buildPasso4Steps,
+  calculatePasso4Progress,
+} from './domain/nestjsStudio';
+import {
   buildEslintBoundariesConfig,
   buildNxJson,
   buildPasso2Steps,
@@ -30,6 +36,7 @@ import {HeroSection} from './presentation/components/HeroSection';
 import {OfficialSourcesDirectory} from './presentation/components/OfficialSourcesDirectory';
 import {Passo2NxStudio} from './presentation/components/Passo2NxStudio';
 import {Passo3AngularStudio} from './presentation/components/Passo3AngularStudio';
+import {Passo4NestStudio} from './presentation/components/Passo4NestStudio';
 import {RepoFilesStudio} from './presentation/components/RepoFilesStudio';
 import {TopBar} from './presentation/components/TopBar';
 
@@ -46,6 +53,9 @@ export default function App() {
   const [passo3CompletedIds, setPasso3CompletedIds] = useState<string[]>(
     initial.passo3CompletedIds,
   );
+  const [passo4CompletedIds, setPasso4CompletedIds] = useState<string[]>(
+    initial.passo4CompletedIds,
+  );
 
   useEffect(() => {
     workspaceStorage.save({
@@ -54,9 +64,18 @@ export default function App() {
       nxScope,
       passo2CompletedIds,
       passo3CompletedIds,
+      passo4CompletedIds,
       activeStep,
     });
-  }, [config, completedStepIds, nxScope, passo2CompletedIds, passo3CompletedIds, activeStep]);
+  }, [
+    config,
+    completedStepIds,
+    nxScope,
+    passo2CompletedIds,
+    passo3CompletedIds,
+    passo4CompletedIds,
+    activeStep,
+  ]);
 
   const promptMarkdown = useMemo(() => buildMasterPromptMarkdown(config), [config]);
   const readmeMarkdown = useMemo(() => buildReadmeMarkdown(config), [config]);
@@ -86,8 +105,23 @@ export default function App() {
     [passo3CompletedIds, passo3Steps],
   );
 
+  const passo4Steps = useMemo(
+    () => buildPasso4Steps(normalizedScope, normalizedSlug),
+    [normalizedScope, normalizedSlug],
+  );
+  const step4Progress = useMemo(
+    () => calculatePasso4Progress(passo4CompletedIds, passo4Steps),
+    [passo4CompletedIds, passo4Steps],
+  );
+
   const activeProgress =
-    activeStep === 3 ? step3Progress : activeStep === 2 ? step2Progress : step1Progress;
+    activeStep === 4
+      ? step4Progress
+      : activeStep === 3
+        ? step3Progress
+        : activeStep === 2
+          ? step2Progress
+          : step1Progress;
 
   const handleToggleStep1 = (stepId: string) => {
     setCompletedStepIds((prev) =>
@@ -107,12 +141,26 @@ export default function App() {
     );
   };
 
+  const handleToggleStep4 = (stepId: string) => {
+    setPasso4CompletedIds((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
+    );
+  };
+
   const handleResetStep1 = () => {
     setConfig(DEFAULT_REPO_CONFIG);
     setCompletedStepIds([]);
   };
 
   const handlePrimaryDownload = () => {
+    if (activeStep === 4) {
+      const domainPort = buildNestArtifactCode(
+        {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'domain-port'},
+        normalizedScope,
+      );
+      downloadTextFile('lesson.port.ts', domainPort.code);
+      return;
+    }
     if (activeStep === 3) {
       const appConfig = buildAngularArtifactCode(
         {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'zoneless-config'},
@@ -129,6 +177,22 @@ export default function App() {
   };
 
   const handleSecondaryDownload = () => {
+    if (activeStep === 4) {
+      const domainPort = buildNestArtifactCode(
+        {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'domain-port'},
+        normalizedScope,
+      );
+      const controller = buildNestArtifactCode(
+        {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'nest-controller'},
+        normalizedScope,
+      );
+      downloadTextFile('lesson.port.ts', domainPort.code);
+      window.setTimeout(() => {
+        downloadTextFile('lesson.controller.ts', controller.code);
+      }, 150);
+      return;
+    }
+
     if (activeStep === 3) {
       const appConfig = buildAngularArtifactCode(
         {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'zoneless-config'},
@@ -181,7 +245,17 @@ export default function App() {
         />
 
         <div id="workspace-passo" className="scroll-mt-20">
-          {activeStep === 3 ? (
+          {activeStep === 4 ? (
+            <Passo4NestStudio
+              nxScope={nxScope}
+              repoSlug={normalizedSlug}
+              steps={passo4Steps}
+              completedStepIds={passo4CompletedIds}
+              percentage={step4Progress.percentage}
+              allDone={step4Progress.allDone}
+              onToggleStep={handleToggleStep4}
+            />
+          ) : activeStep === 3 ? (
             <Passo3AngularStudio
               nxScope={nxScope}
               repoSlug={normalizedSlug}

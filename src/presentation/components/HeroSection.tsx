@@ -51,6 +51,15 @@ const HERO_COPY: Record<
     metricLabel: 'Architettura UI',
     metricValue: 'OnPush + M3',
   },
+  4: {
+    headline: 'Backend NestJS modulare, porte DDD e unit test isolati',
+    description:
+      'Costruiamo apps/api nel monorepo Nx condividendo entità e Repository Port in @alai/domain, con ValidationPipe strict, Custom Providers DI e test veloci prima di collegare Supabase.',
+    primaryCta: 'Apri studio NestJS',
+    secondaryCta: 'Scarica Port & Controller',
+    metricLabel: 'Architettura API',
+    metricValue: 'NestJS + DI',
+  },
 };
 
 export function HeroSection({
@@ -130,6 +139,19 @@ export function HeroSection({
                   }`}
                 >
                   Passo 3 · Angular
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStep === 4}
+                  onClick={() => onSelectStep(4)}
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeStep === 4
+                      ? 'bg-white text-slate-950 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  Passo 4 · NestJS
                 </button>
               </div>
 

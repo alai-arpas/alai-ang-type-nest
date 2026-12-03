@@ -139,7 +139,7 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     title: 'Frontend Angular CLI & Angular Material',
     summary:
       'Generazione modulare tramite Angular CLI, setup tema Angular Material M3 e gestione stato con Signals di default (RxJS solo per stream asincroni).',
-    status: 'active',
+    status: 'completed',
     technologies: ['Angular', 'Angular Material', 'Signals'],
   },
   {
@@ -147,7 +147,7 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     title: 'Backend NestJS & Librerie Condivise',
     summary:
       'Creazione app API NestJS con Clean Architecture, porte del dominio condivise in libs/domain e unit test isolati.',
-    status: 'upcoming',
+    status: 'active',
     technologies: ['NestJS', 'Clean Architecture', 'Testing'],
   },
   {
