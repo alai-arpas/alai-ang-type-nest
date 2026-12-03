@@ -1,5 +1,11 @@
 import {useEffect, useMemo, useState} from 'react';
 import {
+  DEFAULT_ANGULAR_CLI_SPEC,
+  buildAngularArtifactCode,
+  buildPasso3Steps,
+  calculatePasso3Progress,
+} from './domain/angularStudio';
+import {
   buildEslintBoundariesConfig,
   buildNxJson,
   buildPasso2Steps,
@@ -17,24 +23,28 @@ import {
   sanitizeSlug,
 } from './domain/repoBlueprint';
 import {downloadTextFile} from './infrastructure/architectClient';
-import {workspaceStorage} from './infrastructure/storage';
+import {type ActiveStep, workspaceStorage} from './infrastructure/storage';
 import {AiArchitectAssistant} from './presentation/components/AiArchitectAssistant';
 import {GitStepChecklist} from './presentation/components/GitStepChecklist';
 import {HeroSection} from './presentation/components/HeroSection';
 import {OfficialSourcesDirectory} from './presentation/components/OfficialSourcesDirectory';
 import {Passo2NxStudio} from './presentation/components/Passo2NxStudio';
+import {Passo3AngularStudio} from './presentation/components/Passo3AngularStudio';
 import {RepoFilesStudio} from './presentation/components/RepoFilesStudio';
 import {TopBar} from './presentation/components/TopBar';
 
 export default function App() {
   const initial = useMemo(() => workspaceStorage.load(), []);
 
-  const [activeStep, setActiveStep] = useState<1 | 2>(initial.activeStep);
+  const [activeStep, setActiveStep] = useState<ActiveStep>(initial.activeStep);
   const [config, setConfig] = useState<RepoConfig>(initial.config);
   const [completedStepIds, setCompletedStepIds] = useState<string[]>(initial.completedStepIds);
   const [nxScope, setNxScope] = useState<string>(initial.nxScope);
   const [passo2CompletedIds, setPasso2CompletedIds] = useState<string[]>(
     initial.passo2CompletedIds,
+  );
+  const [passo3CompletedIds, setPasso3CompletedIds] = useState<string[]>(
+    initial.passo3CompletedIds,
   );
 
   useEffect(() => {
@@ -43,9 +53,10 @@ export default function App() {
       completedStepIds,
       nxScope,
       passo2CompletedIds,
+      passo3CompletedIds,
       activeStep,
     });
-  }, [config, completedStepIds, nxScope, passo2CompletedIds, activeStep]);
+  }, [config, completedStepIds, nxScope, passo2CompletedIds, passo3CompletedIds, activeStep]);
 
   const promptMarkdown = useMemo(() => buildMasterPromptMarkdown(config), [config]);
   const readmeMarkdown = useMemo(() => buildReadmeMarkdown(config), [config]);
@@ -66,7 +77,17 @@ export default function App() {
     [passo2CompletedIds, passo2Steps],
   );
 
-  const activeProgress = activeStep === 2 ? step2Progress : step1Progress;
+  const passo3Steps = useMemo(
+    () => buildPasso3Steps(normalizedScope, normalizedSlug),
+    [normalizedScope, normalizedSlug],
+  );
+  const step3Progress = useMemo(
+    () => calculatePasso3Progress(passo3CompletedIds, passo3Steps),
+    [passo3CompletedIds, passo3Steps],
+  );
+
+  const activeProgress =
+    activeStep === 3 ? step3Progress : activeStep === 2 ? step2Progress : step1Progress;
 
   const handleToggleStep1 = (stepId: string) => {
     setCompletedStepIds((prev) =>
@@ -80,12 +101,26 @@ export default function App() {
     );
   };
 
+  const handleToggleStep3 = (stepId: string) => {
+    setPasso3CompletedIds((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
+    );
+  };
+
   const handleResetStep1 = () => {
     setConfig(DEFAULT_REPO_CONFIG);
     setCompletedStepIds([]);
   };
 
   const handlePrimaryDownload = () => {
+    if (activeStep === 3) {
+      const appConfig = buildAngularArtifactCode(
+        {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'zoneless-config'},
+        normalizedScope,
+      );
+      downloadTextFile('app.config.ts', appConfig.code);
+      return;
+    }
     if (activeStep === 2) {
       downloadTextFile('tsconfig.base.json', buildTsConfigBase(normalizedScope));
       return;
@@ -94,6 +129,22 @@ export default function App() {
   };
 
   const handleSecondaryDownload = () => {
+    if (activeStep === 3) {
+      const appConfig = buildAngularArtifactCode(
+        {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'zoneless-config'},
+        normalizedScope,
+      );
+      const materialTheme = buildAngularArtifactCode(
+        {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'material-theme'},
+        normalizedScope,
+      );
+      downloadTextFile('app.config.ts', appConfig.code);
+      window.setTimeout(() => {
+        downloadTextFile('styles.scss', materialTheme.code);
+      }, 150);
+      return;
+    }
+
     if (activeStep === 2) {
       downloadTextFile('nx.json', buildNxJson());
       window.setTimeout(() => {
@@ -130,7 +181,17 @@ export default function App() {
         />
 
         <div id="workspace-passo" className="scroll-mt-20">
-          {activeStep === 2 ? (
+          {activeStep === 3 ? (
+            <Passo3AngularStudio
+              nxScope={nxScope}
+              repoSlug={normalizedSlug}
+              steps={passo3Steps}
+              completedStepIds={passo3CompletedIds}
+              percentage={step3Progress.percentage}
+              allDone={step3Progress.allDone}
+              onToggleStep={handleToggleStep3}
+            />
+          ) : activeStep === 2 ? (
             <Passo2NxStudio
               nxScope={nxScope}
               repoSlug={normalizedSlug}

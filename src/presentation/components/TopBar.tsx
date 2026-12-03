@@ -1,12 +1,20 @@
 import {Download} from 'lucide-react';
+import type {ActiveStep} from '../../infrastructure/storage';
 
 interface TopBarProps {
-  activeStep: 1 | 2;
-  onSelectStep: (step: 1 | 2) => void;
+  activeStep: ActiveStep;
+  onSelectStep: (step: ActiveStep) => void;
   onPrimaryDownload: () => void;
 }
 
 export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProps) {
+  const primaryLabel =
+    activeStep === 3
+      ? 'Scarica app.config.ts'
+      : activeStep === 2
+        ? 'Scarica tsconfig'
+        : 'Scarica PROMPT.md';
+
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 md:gap-8">
@@ -23,21 +31,21 @@ export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProp
         >
           <a
             href="#workspace-passo"
-            onClick={() => onSelectStep(1)}
+            onClick={() => onSelectStep(2)}
             className={`transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activeStep === 1 ? 'font-semibold text-slate-950' : ''
+              activeStep === 1 || activeStep === 2 ? 'font-semibold text-slate-950' : ''
             }`}
           >
-            Passo 1: Repo
+            Passi 1–2: Repo &amp; Nx
           </a>
           <a
             href="#workspace-passo"
-            onClick={() => onSelectStep(2)}
+            onClick={() => onSelectStep(3)}
             className={`transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activeStep === 2 ? 'font-semibold text-slate-950' : ''
+              activeStep === 3 ? 'font-semibold text-slate-950' : ''
             }`}
           >
-            Passo 2: Nx
+            Passo 3: Angular
           </a>
           <a
             href="#fonti-ufficiali"
@@ -60,7 +68,7 @@ export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProp
             className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>{activeStep === 2 ? 'Scarica tsconfig' : 'Scarica PROMPT.md'}</span>
+            <span>{primaryLabel}</span>
           </button>
         </div>
       </div>

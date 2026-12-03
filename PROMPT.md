@@ -34,8 +34,8 @@ Creare una piattaforma dedicata all'apprendimento progressivo delle tecnologie d
 ## Metodo di Lavoro (Passo dopo Passo)
 Procedi **un passo alla volta** senza saltare configurazioni, verificando ogni fase prima di passare alla successiva:
 - **Passo 1 (Completato)**: Repository base `alai-arpas/alai-ang-type-nest` su GitHub con `PROMPT.md` e `README.md` + fonti ufficiali.
-- **Passo 2 (Attuale)**: Inizializzazione Monorepo Nx + configurazione TypeScript strict e regole `@nx/enforce-module-boundaries`.
-- **Passo 3**: Applicazione frontend Angular con CLI e Angular Material + primi moduli DDD.
+- **Passo 2 (Completato)**: Inizializzazione Monorepo Nx + configurazione TypeScript strict e regole `@nx/enforce-module-boundaries`.
+- **Passo 3 (Attuale)**: Applicazione frontend Angular Standalone/Zoneless con Angular CLI, Angular Material M3 e Angular Signals.
 - **Passo 4**: Applicazione backend NestJS nel monorepo + contratti condivisi in `libs/domain`.
 - **Passo 5**: Schema relazionale Supabase (PostgreSQL, migrazioni e RLS) collegato tramite Repository Pattern.
 - **Passo 6**: Laboratorio pratico Signals vs RxJS e tutorial interattivi da fonti ufficiali.

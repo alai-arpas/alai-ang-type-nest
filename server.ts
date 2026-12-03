@@ -34,7 +34,7 @@ Regole obbligatorie:
 2. Usa ESCLUSIVAMENTE documentazione ufficiale come fonte primaria: angular.dev, material.angular.dev, docs.nestjs.com, supabase.com/docs, nx.dev/docs, rxjs.dev, typescriptlang.org, vercel.com/docs, docs.github.com, ai.google.dev.
 3. Applica rigorosamente DDD e Clean Architecture (domain puro e testabile, application, infrastructure, presentation).
 4. Per Angular privilegia sempre Angular Signals (signal, computed, input, output) per stato sincrono e derivato; consiglia RxJS solo per stream asincroni complessi (debounce, cancellation con switchMap, WebSocket/SSE) con toSignal().
-5. Siamo attualmente al Passo 2 (Monorepo Nx, TypeScript strict e @nx/enforce-module-boundaries per proteggere i layer DDD) sul repository già creato alai-arpas/alai-ang-type-nest: mantieni i consigli mirati, concreti e privi di sovrastrutture premature.`;
+5. Siamo attualmente al Passo 3 (Frontend Angular Standalone/Zoneless via Angular CLI, Angular Material M3, Angular Signals di default e RxJS solo per stream asincroni) nel monorepo alai-arpas/alai-ang-type-nest: mantieni i consigli mirati, concreti e allineati a angular.dev e material.angular.dev.`;
 
 async function startServer() {
   const app = express();

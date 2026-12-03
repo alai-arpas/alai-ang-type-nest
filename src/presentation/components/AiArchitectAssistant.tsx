@@ -10,9 +10,9 @@ interface AiArchitectAssistantProps {
 }
 
 const STARTER_QUESTIONS = [
-  'Come verifico che @nx/enforce-module-boundaries blocchi un import da domain verso infrastructure?',
-  'Quali opzioni di tsconfig.base.json sono essenziali per condividere tipi tra Angular e NestJS?',
-  'Come prepariamo il monorepo Nx al prossimo Passo 3 con Angular CLI e Angular Material?',
+  'Come genero un componente Angular standalone OnPush collegato a una Facade DDD nel monorepo Nx?',
+  'Come configuro un tema Material Design 3 personalizzato con @use "@angular/material" e mat.theme()?',
+  'Quando conviene usare toSignal() con RxJS rispetto a un Angular Signal puro nella Facade?',
 ];
 
 export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps) {
@@ -52,15 +52,15 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
   };
 
   return (
-    <section id="assistente-ai" className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-6 py-12">
+    <section id="assistente-ai" className="scroll-mt-20 border-t border-slate-200 bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <p className="text-xs font-medium text-slate-500">04. Strumento AI Integrato</p>
         <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
           AI Senior Architect su fonti ufficiali
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Chiedi una revisione del tuo <code className="font-mono text-xs">PROMPT.md</code> o
-          chiarimenti sul Passo 1. Il backend interroga Gemini con ricerca ancorata alla
+          Chiedi una revisione del tuo codice Angular, del tema Material M3 o della strategia
+          Signals/RxJS del Passo 3. Il backend interroga Gemini con ricerca ancorata alla
           documentazione ufficiale.
         </p>
 
@@ -93,7 +93,7 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
                 setQuestion(e.target.value);
                 if (validationError) setValidationError(null);
               }}
-              placeholder="Es. Come preparo la struttura del repository per il Passo 2 con Nx?"
+              placeholder="Es. Come strutturo input(), output() e toSignal() in una feature Angular OnPush?"
               className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
             <button

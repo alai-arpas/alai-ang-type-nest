@@ -1,9 +1,10 @@
 import {useState} from 'react';
 import {ArrowDown, Download, Layers} from 'lucide-react';
+import type {ActiveStep} from '../../infrastructure/storage';
 
 interface HeroSectionProps {
-  activeStep: 1 | 2;
-  onSelectStep: (step: 1 | 2) => void;
+  activeStep: ActiveStep;
+  onSelectStep: (step: ActiveStep) => void;
   completedCount: number;
   totalCount: number;
   percentage: number;
@@ -11,6 +12,46 @@ interface HeroSectionProps {
 }
 
 const HERO_IMAGE_PATH = '/src/assets/images/hero_clean_architecture_1796322087783.jpg';
+
+const HERO_COPY: Record<
+  ActiveStep,
+  {
+    headline: string;
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+    metricLabel: string;
+    metricValue: string;
+  }
+> = {
+  1: {
+    headline: 'Repository collegato: sincronizza PROMPT.md e README.md',
+    description:
+      'Il repository alai-arpas/alai-ang-type-nest è creato e connesso a Google AI Studio. Verifica PROMPT.md e README.md con tutte le fonti ufficiali ed esegui il push dal pannello GitHub sync.',
+    primaryCta: 'Configura i due file',
+    secondaryCta: 'Scarica PROMPT.md e README.md',
+    metricLabel: 'File iniziali',
+    metricValue: '2 file',
+  },
+  2: {
+    headline: 'Monorepo Nx, TypeScript strict e confini Clean Architecture',
+    description:
+      'Con il repository base pronto su GitHub, configuriamo il monorepo Nx con le 4 librerie DDD (domain, application, infrastructure, ui), strict type-checking e controllo automatico delle dipendenze.',
+    primaryCta: 'Apri laboratorio Nx',
+    secondaryCta: 'Scarica file Nx (3 file)',
+    metricLabel: 'Librerie DDD',
+    metricValue: '4 libs',
+  },
+  3: {
+    headline: 'Frontend Angular CLI, Material M3, Signals e RxJS interop',
+    description:
+      'Dopo aver sincronizzato il monorepo Nx, generiamo apps/web con componenti standalone OnPush, Angular Material Design 3 e una regola chiara per scegliere tra Angular Signals e RxJS.',
+    primaryCta: 'Apri studio Angular',
+    secondaryCta: 'Scarica app.config & M3',
+    metricLabel: 'Architettura UI',
+    metricValue: 'OnPush + M3',
+  },
+};
 
 export function HeroSection({
   activeStep,
@@ -21,6 +62,7 @@ export function HeroSection({
   onSecondaryDownload,
 }: HeroSectionProps) {
   const [imageError, setImageError] = useState(false);
+  const copy = HERO_COPY[activeStep];
 
   return (
     <section id="top" className="border-b border-slate-200 bg-white">
@@ -37,15 +79,11 @@ export function HeroSection({
               </div>
 
               <h1 className="headline-balance mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-                {activeStep === 2
-                  ? 'Monorepo Nx, TypeScript strict e confini Clean Architecture'
-                  : 'Repository collegato: sincronizza PROMPT.md e README.md'}
+                {copy.headline}
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
-                {activeStep === 2
-                  ? 'Ora che il repository base è pronto su GitHub, configuriamo il monorepo Nx con le 4 librerie DDD (domain, application, infrastructure, ui), strict type-checking e controllo automatico delle dipendenze.'
-                  : 'Il repository alai-arpas/alai-ang-type-nest è creato e connesso a Google AI Studio. Verifica PROMPT.md e README.md con tutte le fonti ufficiali ed esegui il push dal pannello GitHub sync.'}
+                {copy.description}
               </p>
 
               {/* Step Switcher nel workspace (mai nella Top Bar) */}
@@ -59,26 +97,39 @@ export function HeroSection({
                   role="tab"
                   aria-selected={activeStep === 1}
                   onClick={() => onSelectStep(1)}
-                  className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeStep === 1
                       ? 'bg-white text-slate-950 shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  Passo 1 · Repo Base
+                  Passo 1 · Repo
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeStep === 2}
                   onClick={() => onSelectStep(2)}
-                  className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeStep === 2
                       ? 'bg-white text-slate-950 shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  Passo 2 · Monorepo Nx &amp; DDD
+                  Passo 2 · Nx
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStep === 3}
+                  onClick={() => onSelectStep(3)}
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeStep === 3
+                      ? 'bg-white text-slate-950 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  Passo 3 · Angular
                 </button>
               </div>
 
@@ -87,7 +138,7 @@ export function HeroSection({
                   href="#workspace-passo"
                   className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-blue-800 whitespace-nowrap shrink-0"
                 >
-                  <span>{activeStep === 2 ? 'Apri laboratorio Nx' : 'Configura i due file'}</span>
+                  <span>{copy.primaryCta}</span>
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
 
@@ -97,33 +148,27 @@ export function HeroSection({
                   className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    {activeStep === 2
-                      ? 'Scarica file Nx (3 file)'
-                      : 'Scarica PROMPT.md e README.md'}
-                  </span>
+                  <span>{copy.secondaryCta}</span>
                 </button>
               </div>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-6 border-t border-slate-200 pt-6">
+            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-slate-200 pt-6 sm:gap-6">
               <div>
-                <p className="text-xs text-slate-500">
-                  {activeStep === 2 ? 'Librerie DDD' : 'File iniziali'}
-                </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-950 tabular-nums">
-                  {activeStep === 2 ? '4 libs' : '2 file'}
+                <p className="text-xs text-slate-500">{copy.metricLabel}</p>
+                <p className="mt-1 font-mono text-base font-semibold text-slate-950 tabular-nums whitespace-nowrap sm:text-xl">
+                  {copy.metricValue}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Fonti ufficiali</p>
-                <p className="mt-1 font-mono text-xl font-semibold text-slate-950 tabular-nums">
+                <p className="mt-1 font-mono text-base font-semibold text-slate-950 tabular-nums whitespace-nowrap sm:text-xl">
                   10 siti
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Avanzamento Passo {activeStep}</p>
-                <p className="mt-1 font-mono text-xl font-semibold text-blue-700 tabular-nums">
+                <p className="mt-1 font-mono text-base font-semibold text-blue-700 tabular-nums whitespace-nowrap sm:text-xl">
                   {completedCount}/{totalCount} ({percentage}%)
                 </p>
               </div>

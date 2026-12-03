@@ -1,21 +1,25 @@
 import {DEFAULT_REPO_CONFIG, type RepoConfig} from '../domain/repoBlueprint';
 
-const STORAGE_KEY = 'archstack_workspace_state_v3';
+const STORAGE_KEY = 'archstack_workspace_state_v4';
+
+export type ActiveStep = 1 | 2 | 3;
 
 export interface PersistedWorkspaceState {
   config: RepoConfig;
   completedStepIds: string[];
   nxScope: string;
   passo2CompletedIds: string[];
-  activeStep: 1 | 2;
+  passo3CompletedIds: string[];
+  activeStep: ActiveStep;
 }
 
 const DEFAULT_WORKSPACE_STATE: PersistedWorkspaceState = {
   config: DEFAULT_REPO_CONFIG,
   completedStepIds: ['step-1-save-push'],
   nxScope: 'alai',
-  passo2CompletedIds: [],
-  activeStep: 2,
+  passo2CompletedIds: ['p2-step-1-nx-init', 'p2-step-2-ddd-libs', 'p2-step-3-strict-boundaries', 'p2-step-4-graph-commit'],
+  passo3CompletedIds: [],
+  activeStep: 3,
 };
 
 export interface WorkspaceStoragePort {
@@ -35,6 +39,10 @@ export class LocalWorkspaceStorage implements WorkspaceStoragePort {
         return DEFAULT_WORKSPACE_STATE;
       }
       const parsed = JSON.parse(raw) as Partial<PersistedWorkspaceState>;
+      const validStep: ActiveStep =
+        parsed.activeStep === 1 || parsed.activeStep === 2 || parsed.activeStep === 3
+          ? parsed.activeStep
+          : 3;
       return {
         config: {
           ...DEFAULT_REPO_CONFIG,
@@ -46,8 +54,11 @@ export class LocalWorkspaceStorage implements WorkspaceStoragePort {
         nxScope: typeof parsed.nxScope === 'string' && parsed.nxScope.trim() ? parsed.nxScope : 'alai',
         passo2CompletedIds: Array.isArray(parsed.passo2CompletedIds)
           ? parsed.passo2CompletedIds.filter((id): id is string => typeof id === 'string')
+          : DEFAULT_WORKSPACE_STATE.passo2CompletedIds,
+        passo3CompletedIds: Array.isArray(parsed.passo3CompletedIds)
+          ? parsed.passo3CompletedIds.filter((id): id is string => typeof id === 'string')
           : [],
-        activeStep: parsed.activeStep === 1 ? 1 : 2,
+        activeStep: validStep,
       };
     } catch {
       return DEFAULT_WORKSPACE_STATE;

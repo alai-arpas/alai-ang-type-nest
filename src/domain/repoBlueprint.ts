@@ -131,15 +131,15 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     title: 'Workspace Monorepo Nx & TypeScript Strict',
     summary:
       'Creazione del monorepo Nx, configurazione tsconfig strict e regole ESLint @nx/enforce-module-boundaries per proteggere i layer DDD.',
-    status: 'active',
+    status: 'completed',
     technologies: ['Nx', 'TypeScript', 'DDD'],
   },
   {
     step: 3,
     title: 'Frontend Angular CLI & Angular Material',
     summary:
-      'Generazione modulare tramite Angular CLI, setup tema Angular Material e gestione stato con Signals di default.',
-    status: 'upcoming',
+      'Generazione modulare tramite Angular CLI, setup tema Angular Material M3 e gestione stato con Signals di default (RxJS solo per stream asincroni).',
+    status: 'active',
     technologies: ['Angular', 'Angular Material', 'Signals'],
   },
   {

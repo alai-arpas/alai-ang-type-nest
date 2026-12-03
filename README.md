@@ -58,11 +58,24 @@ npx nx run-many -t lint test
 
 ---
 
+## Passo 3 (Attuale): Frontend Angular CLI, Angular Material M3 & Signals
+
+```bash
+cd alai-ang-type-nest
+npx nx add @nx/angular
+npx nx g @nx/angular:application apps/web --routing --style=scss --ssr --tags=scope:web,type:app --unitTestRunner=vitest
+npx ng add @angular/material --project=web --theme=custom --typography=true
+npx nx g @nx/angular:component apps/web/src/app/presentation/learning/learning-catalog --changeDetection=OnPush
+npx nx run-many -t lint test build
+```
+
+---
+
 ## Roadmap Progressiva (Un Passo alla Volta)
 
 1. **Passo 1 — Repository Base (`alai-arpas/alai-ang-type-nest`) [Completato]**: `PROMPT.md`, `README.md` e fonti ufficiali.
-2. **Passo 2 — Monorepo Nx & TypeScript [Attuale]**: workspace Nx, `tsconfig.base.json` strict e `@nx/enforce-module-boundaries`.
-3. **Passo 3 — Frontend Angular & Material**: setup app Angular via CLI, Angular Material e struttura `domain / application / infrastructure / presentation`.
+2. **Passo 2 — Monorepo Nx & TypeScript [Completato]**: workspace Nx, `tsconfig.base.json` strict e `@nx/enforce-module-boundaries`.
+3. **Passo 3 — Frontend Angular & Material [Attuale]**: app Angular standalone/Zoneless via CLI, Angular Material M3 e Angular Signals (RxJS solo per stream asincroni).
 4. **Passo 4 — Backend NestJS**: creazione app API nel monorepo con casi d'uso Clean Architecture e test unitari.
 5. **Passo 5 — Database Supabase (PostgreSQL)**: migrazioni SQL, relazioni normalizzate e Row Level Security.
 6. **Passo 6 — Signals vs RxJS & Tutorial**: integrazione reattiva guidata con Signals di default e RxJS solo per stream asincroni.
