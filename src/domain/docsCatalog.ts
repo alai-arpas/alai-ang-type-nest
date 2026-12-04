@@ -3,6 +3,7 @@ export type DocId =
   | 'c4-attuale'
   | 'c4-target'
   | 'scelte-palestra'
+  | 'guida-stack-react'
   | 'docs-index';
 
 export interface DocMeta {
@@ -55,6 +56,16 @@ export const DOCS_MANIFEST: DocMeta[] = [
     summary:
       'Perché la palestra usa React 19, Express, TypeScript strict, Zod e React Flow mantenendo tutto snello.',
     diagramSummary: '1 diagramma',
+  },
+  {
+    id: 'guida-stack-react',
+    code: '05',
+    shortTitle: 'Guida Stack React',
+    title: 'Guida & Fonti Ufficiali — Stack Leggero (React, Vite, Express, TypeScript)',
+    filename: 'docs/05-guida-stack-leggero-react.md',
+    summary:
+      'Documentazione autonoma dello stack leggero React + Express con tutte le 12 fonti ufficiali dedicate e il percorso in 6 passi.',
+    diagramSummary: '1 flusso',
   },
   {
     id: 'docs-index',
@@ -270,6 +281,7 @@ export function resolveRelativeDocLink(href: string): DocId | null {
   if (href.includes('02-architettura-c4-attuale.md')) return 'c4-attuale';
   if (href.includes('03-architettura-c4-target-monorepo.md')) return 'c4-target';
   if (href.includes('04-scelte-tecnologiche-palestra.md')) return 'scelte-palestra';
+  if (href.includes('05-guida-stack-leggero-react.md')) return 'guida-stack-react';
   if (href.includes('README.md')) return 'docs-index';
   return null;
 }

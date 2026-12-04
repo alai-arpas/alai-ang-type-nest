@@ -10,14 +10,15 @@ In questo repository trovi i file fondativi e la documentazione architetturale:
   - [02. Architettura C4 — App Attuale (`ArchStack Studio`)](./docs/02-architettura-c4-attuale.md)
   - [03. Architettura C4 — Monorepo Target (Nx, Angular, NestJS, Zod, Supabase)](./docs/03-architettura-c4-target-monorepo.md)
   - [04. Scelte Tecnologiche della Palestra (`ArchStack Studio`)](./docs/04-scelte-tecnologiche-palestra.md)
+  - [05. Guida & Fonti Ufficiali — Stack Leggero (React, Vite, Express, TypeScript)](./docs/05-guida-stack-leggero-react.md)
 
 ---
 
-## Documentazione Ufficiale (Fonti Primarie)
+## Documentazione Ufficiale — Stack Complesso (Nx → Angular → NestJS → Supabase → Vercel)
 
-Tutte le scelte tecniche e i tutorial del progetto fanno riferimento esclusivamente ai siti ufficiali:
+Tutte le scelte tecniche del monorepo target fanno riferimento esclusivamente ai siti ufficiali:
 
-| Tecnologia | Scopo nel Progetto | Sito Ufficiale |
+| Tecnologia | Scopo nello Stack Complesso | Sito Ufficiale |
 | :--- | :--- | :--- |
 | **Angular** | Frontend modulare, CLI, Standalone, Signals, Zoneless | [https://angular.dev](https://angular.dev) |
 | **Angular Material** | Libreria UI moderna e accessibile | [https://material.angular.dev](https://material.angular.dev) |
@@ -30,6 +31,27 @@ Tutte le scelte tecniche e i tutorial del progetto fanno riferimento esclusivame
 | **GitHub** | Versionamento Git, Pull Request e CI/CD | [https://docs.github.com](https://docs.github.com) |
 | **Zod** | Validazione schema runtime TypeScript-first e Mock Repository | [https://zod.dev](https://zod.dev) |
 | **Google AI Studio / Gemini** | Prototipazione e strumenti AI integrati (`@google/genai`) | [https://ai.google.dev/gemini-api/docs](https://ai.google.dev/gemini-api/docs) |
+
+---
+
+## Documentazione Ufficiale — Stack Leggero (Palestra React → Vite → Express → Vercel)
+
+Sezione separata e autonoma dedicata allo stack snello usato per costruire la palestra (guida completa in [`docs/05-guida-stack-leggero-react.md`](./docs/05-guida-stack-leggero-react.md)):
+
+| Tecnologia | Scopo nello Stack Leggero | Sito Ufficiale |
+| :--- | :--- | :--- |
+| **React 19** | Interfaccia a componenti funzionali e Hook | [https://react.dev](https://react.dev) |
+| **Vite 8** | Dev server, build frontend e import `?raw` di `docs/*.md` | [https://vite.dev/guide/](https://vite.dev/guide/) |
+| **Tailwind CSS v4** | Stile utility-first via `@tailwindcss/vite` | [https://tailwindcss.com/docs](https://tailwindcss.com/docs) |
+| **React Flow (`@xyflow/react`)** | Diagrammi C4 e di flusso interattivi nella sezione Docs & C4 | [https://reactflow.dev](https://reactflow.dev) |
+| **Lucide Icons** | Icone SVG leggere per i controlli UI | [https://lucide.dev/guide/packages/lucide-react](https://lucide.dev/guide/packages/lucide-react) |
+| **Express** | Micro-backend `server.ts` per SPA e proxy AI server-side | [https://expressjs.com](https://expressjs.com) |
+| **Zod** | Validazione schemi runtime e contract test del dominio | [https://zod.dev](https://zod.dev) |
+| **TypeScript** | Tipizzazione `strict` condivisa tra `src/` e `server.ts` | [https://www.typescriptlang.org/docs/](https://www.typescriptlang.org/docs/) |
+| **Node.js `node:test`** | Unit test e contract test veloci via `npm test` | [https://nodejs.org/api/test.html](https://nodejs.org/api/test.html) |
+| **GitHub** | Repository, sincronizzazione e CI | [https://docs.github.com](https://docs.github.com) |
+| **Vercel** | Deploy continuo per app web React/Vite | [https://vercel.com/docs](https://vercel.com/docs) |
+| **Google AI Studio / Gemini** | SDK `@google/genai` eseguito solo in `server.ts` | [https://ai.google.dev/gemini-api/docs](https://ai.google.dev/gemini-api/docs) |
 
 ---
 

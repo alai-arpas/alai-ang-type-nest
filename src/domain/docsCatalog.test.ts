@@ -9,8 +9,8 @@ import {
   resolveRelativeDocLink,
 } from './docsCatalog';
 
-test('all 5 docs/ markdown files exist and parse into structured blocks and Mermaid diagrams', () => {
-  assert.equal(DOCS_MANIFEST.length, 5);
+test('all 6 docs/ markdown files exist and parse into structured blocks and Mermaid diagrams', () => {
+  assert.equal(DOCS_MANIFEST.length, 6);
 
   let totalMermaidDiagrams = 0;
 
@@ -25,7 +25,11 @@ test('all 5 docs/ markdown files exist and parse into structured blocks and Merm
     const mermaidBlocks = blocks.filter((b) => b.type === 'mermaid');
     totalMermaidDiagrams += mermaidBlocks.length;
 
-    if (doc.id === 'relazione-github' || doc.id === 'scelte-palestra') {
+    if (
+      doc.id === 'relazione-github' ||
+      doc.id === 'scelte-palestra' ||
+      doc.id === 'guida-stack-react'
+    ) {
       assert.equal(mermaidBlocks.length, 1);
       assert.equal(mermaidBlocks[0].diagramKind, 'flowchart');
       assert.ok(blocks.some((b) => b.type === 'table'));
@@ -39,7 +43,7 @@ test('all 5 docs/ markdown files exist and parse into structured blocks and Merm
     }
   }
 
-  assert.equal(totalMermaidDiagrams, 8);
+  assert.equal(totalMermaidDiagrams, 9);
 });
 
 test('parseInlineTokens extracts bold, italic, inline code, safe links, and blocks unsafe URLs', () => {
@@ -74,6 +78,7 @@ test('resolveRelativeDocLink maps docs relative paths to DocId', () => {
   assert.equal(resolveRelativeDocLink('./02-architettura-c4-attuale.md'), 'c4-attuale');
   assert.equal(resolveRelativeDocLink('./03-architettura-c4-target-monorepo.md'), 'c4-target');
   assert.equal(resolveRelativeDocLink('./04-scelte-tecnologiche-palestra.md'), 'scelte-palestra');
+  assert.equal(resolveRelativeDocLink('./05-guida-stack-leggero-react.md'), 'guida-stack-react');
   assert.equal(resolveRelativeDocLink('./README.md'), 'docs-index');
   assert.equal(resolveRelativeDocLink('https://angular.dev'), null);
 });

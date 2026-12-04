@@ -64,7 +64,7 @@ test('buildArchitectureGraph parses all 8 real docs/*.md diagrams with valid edg
     }
   }
 
-  assert.equal(diagramCount, 8);
+  assert.equal(diagramCount, 9);
 });
 
 test('buildArchitectureGraph preserves C4 boundaries and Clean Architecture layering for Doc 02 C4Component', () => {

@@ -4,6 +4,7 @@ import doc01Raw from '../../../docs/01-relazione-app-e-github.md?raw';
 import doc02Raw from '../../../docs/02-architettura-c4-attuale.md?raw';
 import doc03Raw from '../../../docs/03-architettura-c4-target-monorepo.md?raw';
 import doc04Raw from '../../../docs/04-scelte-tecnologiche-palestra.md?raw';
+import doc05Raw from '../../../docs/05-guida-stack-leggero-react.md?raw';
 import docIndexRaw from '../../../docs/README.md?raw';
 import {
   DOCS_MANIFEST,
@@ -20,6 +21,7 @@ const RAW_DOCS_MAP: Record<DocId, string> = {
   'c4-attuale': doc02Raw,
   'c4-target': doc03Raw,
   'scelte-palestra': doc04Raw,
+  'guida-stack-react': doc05Raw,
   'docs-index': docIndexRaw,
 };
 
@@ -135,7 +137,7 @@ export function DocsArchitectureHub() {
             </p>
           </div>
           <p className="font-mono text-xs text-slate-500 whitespace-nowrap shrink-0">
-            5 documenti · 8 diagrammi interattivi
+            6 documenti · 9 diagrammi interattivi
           </p>
         </div>
 
@@ -143,7 +145,7 @@ export function DocsArchitectureHub() {
         <div
           role="tablist"
           aria-label="Documenti architetturali in docs/"
-          className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
+          className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
         >
           {DOCS_MANIFEST.map((doc) => {
             const active = doc.id === activeDocId;
