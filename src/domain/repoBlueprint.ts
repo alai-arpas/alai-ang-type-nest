@@ -270,6 +270,7 @@ Tutti i tutorial e la documentazione tecnica devono essere consultabili direttam
 5. **Angular Signals prima di RxJS**: utilizza Angular Signals (\`signal\`, \`computed\`, \`input\`, \`output\`) per stato sincrono e derivato; integra **RxJS** solo per stream asincroni complessi (debounce, cancellation con \`switchMap\`, WebSocket/SSE) con \`toSignal()\`.
 6. **Angular CLI & Angular Material**: genera moduli, componenti e servizi con Angular CLI e costruisci l'interfaccia con Angular Material.
 7. **Strumenti AI Integrati**: sfrutta Google AI Studio, Antigravity e l'SDK \`@google/genai\` lato server per velocizzare prototipazione e qualità del codice.
+8. **Palestra Interattiva & Documentazione Viva (\`docs/\`)**: mantieni sempre attiva l'anteprima interattiva su Google AI Studio come palestra di apprendimento e sincronizza ogni guida o diagramma C4 tra \`docs/\` su GitHub e la vista **Docs & C4** nell'app.
 
 ## Metodo Operativo (Un Passo alla Volta)
 Procedi in modo incrementale, senza saltare verifiche:

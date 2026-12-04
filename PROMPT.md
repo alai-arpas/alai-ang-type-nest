@@ -28,6 +28,7 @@ Creare una piattaforma dedicata all'apprendimento progressivo delle tecnologie d
 5. **Angular Signals di Default + RxJS Mirato**: usa Angular Signals (`signal`, `computed`, `input`, `output`) per stato sincrono e derivato; integra **RxJS** solo dove gestisce stream asincroni complessi (debounce, cancellazione richieste con `switchMap`, WebSocket/SSE) collegandolo con `toSignal()`.
 6. **Angular CLI & Angular Material**: genera componenti e servizi in modo modulare tramite CLI e utilizza Angular Material per uno stile moderno e accessibile.
 7. **Strumenti AI Integrati**: sfrutta Google AI Studio, Antigravity e l'SDK ufficiale `@google/genai` lato server per accelerare la prototipazione mantenendo elevati standard qualitativi.
+8. **Palestra Interattiva & Documentazione Viva (`docs/`)**: mantieni sempre funzionante l'anteprima interattiva su Google AI Studio (senza sovrascriverla) come palestra di apprendimento e consultazione; ogni aggiornamento architetturale o diagramma C4 deve vivere in `docs/` ed essere immediatamente consultabile anche nella sezione **Docs & C4** dell'app.
 
 ---
 
