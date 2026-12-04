@@ -30,14 +30,26 @@ Per evitare confusione tra l'**applicazione didattica** che vedi in anteprima e 
 | :--- | :--- | :--- |
 | **Ruolo** | Piattaforma interattiva di apprendimento, simulazione e generazione codice per i Passi 1–8. | Applicazione full-stack di produzione strutturata come monorepo Nx. |
 | **Stack eseguibile** | TypeScript + React 19 + Vite + Tailwind v4 + Express (`server.ts`) + Zod + `@google/genai`. | Nx Monorepo + Angular (Standalone/Zoneless/Material M3/Signals/RxJS) + NestJS + Zod + Supabase PostgreSQL. |
-| **Architettura** | Già organizzata in layer Clean Architecture (`src/domain/`, `src/infrastructure/`, `src/presentation/`) con 38 unit/contract test. | Separata in `apps/web`, `apps/api` e 4 librerie Nx (`@alai/domain`, `@alai/application`, `@alai/infrastructure`, `@alai/ui`). |
+| **Architettura** | Già organizzata in layer Clean Architecture (`src/domain/`, `src/infrastructure/`, `src/presentation/`) con 41 unit/contract test. | Separata in `apps/web`, `apps/api` e 4 librerie Nx (`@alai/domain`, `@alai/application`, `@alai/infrastructure`, `@alai/ui`). |
 | **Database** | Stato UI salvato in `localStorage` + simulatore live `ZodMockLessonRepository` in memoria. | Intercambiabile via DI (`DB_DRIVER=mock` con Zod in CI/Preview, `DB_DRIVER=supabase` su PostgreSQL Piano Free in Produzione). |
 | **Come si ottiene il codice target** | L'app ti fa configurare, testare nei simulatori e scaricare/copiare ogni file (`nx.json`, `tsconfig.base.json`, `app.config.ts`, `lesson.port.ts`, `.env.example`, migrazioni SQL, `lesson.schema.ts`, `vercel.json`, `ci.yml`). | Eseguendo in locale i comandi CLI ufficiali guidati dai Passi 2–8 oppure convertendo/affiancando il workspace target sul tuo PC. |
 
 ---
 
-## 3. Regola pratica per lavorare senza dubbi
+## 3. Serve un secondo repository per il codice reale?
+
+**No, non è obbligatorio**, ma esistono due strategie possibili a seconda di come preferisci organizzare il lavoro:
+
+| Strategia | Come funziona | Pro | Contro |
+| :--- | :--- | :--- | :--- |
+| **Opzione A (Consigliata): Due repository separati** | Tieni `alai-arpas/alai-ang-type-nest` come **palestra interattiva** (`ArchStack Studio`, `PROMPT.md`, `docs/`) e crei un secondo repository pulito (es. `alai-monorepo-app`) per il vero monorepo Nx (`apps/web`, `apps/api`, `libs/`). | Progetto di produzione pulito, zero file di anteprima AI Studio mescolati, deploy Vercel e CI Nx immediati, palestra sempre funzionante. | Gestisci due repository distinti su GitHub. |
+| **Opzione B: Tutto nello stesso repository** | Aggiungi il monorepo Nx in una sottocartella dedicata (es. `workspace/`) dentro `alai-arpas/alai-ang-type-nest`, oppure sostituisci completamente la palestra con il monorepo. | Un unico repository da clonare e sincronizzare. | Con sottocartella devi configurare il Root Directory su Vercel; sostituendo la root perdi l'anteprima interattiva su Google AI Studio. |
+
+---
+
+## 4. Regola pratica per lavorare senza dubbi
 
 1. **Qui in Google AI Studio** evolvi la piattaforma interattiva **ArchStack Studio**, i suoi simulatori, `PROMPT.md`, `README.md`, `.env.example` e questa documentazione `docs/`.
 2. **Al termine di ogni modifica**, salva e premi **Push** nel pannello *GitHub sync* per allineare `alai-arpas/alai-ang-type-nest`.
-3. **Quando crei il database Supabase Free**, puoi inserire le 5 variabili di connessione nel `.env` locale (ignorato da Git) e nei **Secrets di Vercel**, passando da `DB_DRIVER=mock` a `DB_DRIVER=supabase` senza cambiare la logica di dominio.
+3. **Per costruire l'applicazione reale Nx + Angular + NestJS**, scegli l'Opzione A (secondo repository pulito) oppure l'Opzione B (sottocartella `workspace/`), eseguendo i comandi CLI ufficiali guidati dai Passi 2–8.
+4. **Quando crei il database Supabase Free**, inserisci le 5 variabili di connessione nel `.env` locale (ignorato da Git) e nei **Secrets di Vercel**, passando da `DB_DRIVER=mock` a `DB_DRIVER=supabase` senza cambiare la logica di dominio.
