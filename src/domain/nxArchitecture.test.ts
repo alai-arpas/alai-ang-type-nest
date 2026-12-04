@@ -70,11 +70,18 @@ test('buildEslintBoundariesConfig includes @nx/enforce-module-boundaries constra
   assert.match(eslintCfg, /onlyDependOnLibsWithTags: \['type:domain'\]/);
 });
 
-test('buildPasso2Steps and calculatePasso2Progress compute accurate step progression', () => {
-  const steps = buildPasso2Steps('alai', 'alai-ang-type-nest');
+test('buildPasso2Steps and calculatePasso2Progress compute accurate step progression in dedicated repo', () => {
+  const steps = buildPasso2Steps('alai', 'alai-monorepo-app');
   assert.equal(steps.length, 4);
-  assert.match(steps[0].command, /cd alai-ang-type-nest/);
+  assert.match(steps[0].command, /npx create-nx-workspace@latest alai-monorepo-app --preset=apps --nxCloud=skip/);
+  assert.match(steps[0].command, /cd alai-monorepo-app/);
+  assert.doesNotMatch(steps[0].command, /nx@latest init --integrated/);
   assert.match(steps[1].command, /--importPath=@alai\/domain/);
+  assert.match(steps[3].command, /alai-monorepo-app\.git/);
+
+  const fallbackSteps = buildPasso2Steps('alai', '');
+  assert.match(fallbackSteps[0].command, /alai-monorepo-app/);
+  assert.doesNotMatch(fallbackSteps[0].command, /cd alai-ang-type-nest/);
 
   const half = calculatePasso2Progress(['p2-step-1-nx-init', 'p2-step-2-ddd-libs'], steps);
   assert.equal(half.completedCount, 2);

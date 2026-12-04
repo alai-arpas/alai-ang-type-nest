@@ -372,7 +372,7 @@ export function simulateRlsAccess(
 
 export function buildPasso5Steps(rawScope: string, repoSlug: string): Passo5Step[] {
   const scope = sanitizeNxScope(rawScope);
-  const slug = repoSlug.trim() || 'alai-ang-type-nest';
+  const slug = repoSlug.trim() || 'alai-monorepo-app';
 
   return [
     {

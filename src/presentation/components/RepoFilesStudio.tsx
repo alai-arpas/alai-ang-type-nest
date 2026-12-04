@@ -50,8 +50,10 @@ export function RepoFilesStudio({
             Personalizza e scarica PROMPT.md e README.md
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-            Imposta i parametri del tuo repository GitHub: entrambi i file e i comandi Git si
-            aggiornano in tempo reale mantenendo intatti i vincoli architetturali di lungo periodo.
+            Imposta i parametri del <strong>nuovo repository dedicato al Monorepo Target</strong>{' '}
+            (separato dalla palestra{' '}
+            <code className="font-mono text-xs">alai-arpas/alai-ang-type-nest</code>): entrambi i
+            file e i comandi Git si aggiornano in tempo reale.
           </p>
         </div>
 
@@ -68,9 +70,9 @@ export function RepoFilesStudio({
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Form di configurazione */}
         <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-4">
-          <h3 className="text-base font-semibold text-slate-950">Parametri del repository</h3>
+          <h3 className="text-base font-semibold text-slate-950">Parametri Monorepo Target</h3>
           <p className="mt-1 text-xs text-slate-500">
-            URL risultante:{' '}
+            Nuovo repository:{' '}
             <span className="font-mono text-slate-700">
               github.com/{normalizedHandle}/{normalizedSlug}
             </span>
@@ -82,14 +84,14 @@ export function RepoFilesStudio({
                 htmlFor="project-name-input"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Nome del progetto
+                Nome del progetto target
               </label>
               <input
                 id="project-name-input"
                 type="text"
                 value={config.projectName}
                 onChange={(e) => onConfigChange({...config, projectName: e.target.value})}
-                placeholder="ArchStack Studio"
+                placeholder="ArchStack Monorepo"
                 className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:outline-none"
               />
             </div>
@@ -99,14 +101,14 @@ export function RepoFilesStudio({
                 htmlFor="repo-slug-input"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Nome repository GitHub
+                Nome nuovo repository Monorepo Target
               </label>
               <input
                 id="repo-slug-input"
                 type="text"
                 value={config.repoSlug}
                 onChange={(e) => onConfigChange({...config, repoSlug: e.target.value})}
-                placeholder="archstack-studio"
+                placeholder="alai-monorepo-app"
                 className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 transition-colors focus:border-blue-600 focus:outline-none"
               />
             </div>

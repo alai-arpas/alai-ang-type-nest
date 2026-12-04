@@ -376,7 +376,7 @@ export class ${className} {
 
 export function buildPasso3Steps(rawScope: string, repoSlug: string): Passo3Step[] {
   const scope = sanitizeNxScope(rawScope);
-  const slug = repoSlug.trim() || 'alai-ang-type-nest';
+  const slug = repoSlug.trim() || 'alai-monorepo-app';
 
   return [
     {
@@ -384,7 +384,7 @@ export function buildPasso3Steps(rawScope: string, repoSlug: string): Passo3Step
       number: '01',
       title: 'Aggiungi il plugin @nx/angular e genera apps/web standalone',
       description:
-        'Crea l’applicazione frontend Angular dentro `' +
+        'Crea l’applicazione frontend Angular dentro il monorepo dedicato `' +
         slug +
         '` con routing, SSR, Vitest e tag `type:app` per rispettare i confini DDD del Passo 2.',
       command: `npx nx add @nx/angular
@@ -425,13 +425,17 @@ npx nx lint web`,
       number: '04',
       title: 'Esegui build + unit test e fai commit/push del Passo 3',
       description:
-        'Verifica compilazione AOT, test unitari del frontend e registra il traguardo sul branch `main`.',
+        'Verifica compilazione AOT, test unitari del frontend e registra il traguardo sul branch `main` del monorepo `' +
+        slug +
+        '`.',
       command: `npx nx run-many -t lint test build
 git add apps/web libs/ package.json package-lock.json
 git commit -m "feat(web): add Angular standalone app with Material M3 and Signals"
 git push origin main`,
       verificationHint:
-        'Build AOT e unit test verdi su `apps/web` e commit visibile su `alai-arpas/alai-ang-type-nest`.',
+        'Build AOT e unit test verdi su `apps/web` e commit visibile sul repository dedicato `' +
+        slug +
+        '`.',
       officialUrl: 'https://angular.dev/guide/testing',
       officialLabel: 'angular.dev · Testing',
     },

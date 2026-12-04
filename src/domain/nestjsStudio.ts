@@ -476,7 +476,7 @@ export function simulateNestRequest(
 
 export function buildPasso4Steps(rawScope: string, repoSlug: string): Passo4Step[] {
   const scope = sanitizeNxScope(rawScope);
-  const slug = repoSlug.trim() || 'alai-ang-type-nest';
+  const slug = repoSlug.trim() || 'alai-monorepo-app';
 
   return [
     {

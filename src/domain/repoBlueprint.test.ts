@@ -31,7 +31,9 @@ test('non-official URLs are rejected by official domain guard', () => {
 
 test('sanitizeSlug normalizes spaces, uppercase, and special characters', () => {
   assert.equal(sanitizeSlug('  My Angular + NestJS App! '), 'my-angular-nestjs-app');
-  assert.equal(sanitizeSlug('   '), 'alai-ang-type-nest');
+  assert.equal(sanitizeSlug('   '), 'alai-monorepo-app');
+  assert.equal(DEFAULT_REPO_CONFIG.repoSlug, 'alai-monorepo-app');
+  assert.notEqual(DEFAULT_REPO_CONFIG.repoSlug, 'alai-ang-type-nest');
 });
 
 test('sanitizeGithubHandle strips @ prefix and unsafe chars', () => {
@@ -43,7 +45,7 @@ test('buildMasterPromptMarkdown and buildReadmeMarkdown include configured slug,
   const cfg = {
     ...DEFAULT_REPO_CONFIG,
     projectName: 'DevCraft Academy',
-    repoSlug: 'alai-ang-type-nest',
+    repoSlug: 'alai-monorepo-app',
     githubUsername: '@alai-arpas',
     defaultBranch: 'main',
   };
@@ -52,11 +54,12 @@ test('buildMasterPromptMarkdown and buildReadmeMarkdown include configured slug,
   const readmeMd = buildReadmeMarkdown(cfg);
 
   assert.match(promptMd, /DevCraft Academy/);
-  assert.match(promptMd, /`alai-ang-type-nest`/);
+  assert.match(promptMd, /`alai-monorepo-app`/);
   assert.match(promptMd, /DDD & Clean Architecture/);
   assert.match(promptMd, /Angular Signals/);
 
-  assert.match(readmeMd, /https:\/\/github\.com\/alai-arpas\/alai-ang-type-nest\.git/);
+  assert.match(readmeMd, /https:\/\/github\.com\/alai-arpas\/alai-monorepo-app\.git/);
+  assert.match(readmeMd, /create-nx-workspace@latest alai-monorepo-app/);
   assert.match(readmeMd, /https:\/\/angular\.dev/);
   assert.match(readmeMd, /https:\/\/docs\.nestjs\.com/);
   assert.match(readmeMd, /https:\/\/supabase\.com\/docs/);
@@ -69,7 +72,8 @@ test('buildGitSteps generates 4 ordered commands and calculateStepCompletion com
   assert.equal(steps.length, 4);
   assert.equal(steps[0].number, '01');
   assert.equal(steps[3].number, '04');
-  assert.match(steps[1].command, /git clone https:\/\/github\.com\/alai-arpas\/alai-ang-type-nest\.git/);
+  assert.match(steps[0].command, /alai-monorepo-app/);
+  assert.match(steps[3].command, /git remote add origin https:\/\/github\.com\/alai-arpas\/alai-monorepo-app\.git/);
 
   const initial = calculateStepCompletion([], steps);
   assert.equal(initial.completedCount, 0);

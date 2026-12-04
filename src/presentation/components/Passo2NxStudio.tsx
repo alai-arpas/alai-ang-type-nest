@@ -362,12 +362,14 @@ export function Passo2NxStudio({
             <div>
               <p className="text-xs font-medium text-slate-500">03. Comandi CLI Passo 2</p>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-                Inizializza il Monorepo Nx in 4 passaggi verificati
+                Crea il Monorepo Nx dedicato in 4 passaggi verificati
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-                Esegui i comandi nel tuo clone locale di{' '}
-                <code className="font-mono text-xs">{repoSlug}</code>, verifica i test e poi fai
-                commit e push su <code className="font-mono text-xs">main</code>.
+                Crea la nuova cartella <code className="font-mono text-xs">{repoSlug}</code>{' '}
+                <strong>fuori</strong> dalla palestra{' '}
+                <code className="font-mono text-xs">alai-ang-type-nest</code>, verifica i test e
+                poi pubblica sul repository dedicato su{' '}
+                <code className="font-mono text-xs">main</code>.
               </p>
             </div>
 

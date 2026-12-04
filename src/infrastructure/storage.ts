@@ -66,11 +66,15 @@ export class LocalWorkspaceStorage implements WorkspaceStoragePort {
         parsed.activeStep === 8
           ? parsed.activeStep
           : 8;
+      const mergedConfig: RepoConfig = {
+        ...DEFAULT_REPO_CONFIG,
+        ...(parsed.config ?? {}),
+      };
+      if (mergedConfig.repoSlug.trim() === 'alai-ang-type-nest') {
+        mergedConfig.repoSlug = DEFAULT_REPO_CONFIG.repoSlug;
+      }
       return {
-        config: {
-          ...DEFAULT_REPO_CONFIG,
-          ...(parsed.config ?? {}),
-        },
+        config: mergedConfig,
         completedStepIds: Array.isArray(parsed.completedStepIds)
           ? parsed.completedStepIds.filter((id): id is string => typeof id === 'string')
           : DEFAULT_WORKSPACE_STATE.completedStepIds,

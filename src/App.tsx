@@ -509,6 +509,7 @@ export default function App() {
       <main>
         <HeroSection
           activeStep={activeStep}
+          targetRepoLabel={`${config.githubUsername}/${normalizedSlug}`}
           onSelectStep={setActiveStep}
           completedCount={activeProgress.completedCount}
           totalCount={activeProgress.totalCount}
@@ -530,8 +531,8 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-slate-50">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6">
           <p>
-            ArchStack Studio · Repository {config.githubUsername}/{normalizedSlug} · Passo{' '}
-            {activeStep} di 8
+            ArchStack Studio · Palestra: alai-arpas/alai-ang-type-nest · Target Monorepo:{' '}
+            {config.githubUsername}/{normalizedSlug} · Passo {activeStep} di 8
           </p>
           <p>Fonti ufficiali verificate · DDD &amp; Clean Architecture</p>
         </div>

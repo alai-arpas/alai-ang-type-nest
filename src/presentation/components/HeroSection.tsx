@@ -5,6 +5,7 @@ import type {ActiveStep} from '../../infrastructure/storage';
 
 interface HeroSectionProps {
   activeStep: ActiveStep;
+  targetRepoLabel: string;
   onSelectStep: (step: ActiveStep) => void;
   completedCount: number;
   totalCount: number;
@@ -26,18 +27,18 @@ const HERO_COPY: Record<
   }
 > = {
   1: {
-    headline: 'Repository collegato: sincronizza PROMPT.md e README.md',
+    headline: 'Nuovo repository Target: separa il Monorepo dalla Palestra',
     description:
-      'Il repository alai-arpas/alai-ang-type-nest è creato e connesso a Google AI Studio. Verifica PROMPT.md e README.md con tutte le fonti ufficiali ed esegui il push dal pannello GitHub sync.',
+      'La palestra reale resta su alai-arpas/alai-ang-type-nest (Google AI Studio). Qui prepari PROMPT.md e README.md per il nuovo repository dedicato al Monorepo Target (es. alai-arpas/alai-monorepo-app).',
     primaryCta: 'Configura i due file',
     secondaryCta: 'Scarica PROMPT.md e README.md',
     metricLabel: 'File iniziali',
     metricValue: '2 file',
   },
   2: {
-    headline: 'Monorepo Nx, TypeScript strict e confini Clean Architecture',
+    headline: 'Monorepo Nx dedicato, TypeScript strict e confini DDD',
     description:
-      'Con il repository base pronto su GitHub, configuriamo il monorepo Nx con le 4 librerie DDD (domain, application, infrastructure, ui), strict type-checking e controllo automatico delle dipendenze.',
+      'Creiamo il workspace Nx con create-nx-workspace in una cartella e in un repository separati dalla palestra, con le 4 librerie DDD (domain, application, infrastructure, ui) e controllo automatico delle dipendenze.',
     primaryCta: 'Apri laboratorio Nx',
     secondaryCta: 'Scarica file Nx (3 file)',
     metricLabel: 'Librerie DDD',
@@ -46,7 +47,7 @@ const HERO_COPY: Record<
   3: {
     headline: 'Frontend Angular CLI, Material M3, Signals e RxJS interop',
     description:
-      'Dopo aver sincronizzato il monorepo Nx, generiamo apps/web con componenti standalone OnPush, Angular Material Design 3 e una regola chiara per scegliere tra Angular Signals e RxJS.',
+      'Dopo aver creato il monorepo Nx dedicato, generiamo apps/web con componenti standalone OnPush, Angular Material Design 3 e una regola chiara per scegliere tra Angular Signals e RxJS.',
     primaryCta: 'Apri studio Angular',
     secondaryCta: 'Scarica app.config & M3',
     metricLabel: 'Architettura UI',
@@ -101,6 +102,7 @@ const HERO_COPY: Record<
 
 export function HeroSection({
   activeStep,
+  targetRepoLabel,
   onSelectStep,
   completedCount,
   totalCount,
@@ -119,9 +121,15 @@ export function HeroSection({
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
                 <span>Passo {activeStep} di 8</span>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono text-slate-700">alai-arpas/alai-ang-type-nest</span>
+                <span>
+                  Target:{' '}
+                  <span className="font-mono text-slate-800">{targetRepoLabel}</span>
+                </span>
                 <span aria-hidden="true">·</span>
-                <span>Branch main</span>
+                <span>
+                  Palestra:{' '}
+                  <span className="font-mono text-slate-600">alai-arpas/alai-ang-type-nest</span>
+                </span>
               </div>
 
               <h1 className="headline-balance mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">

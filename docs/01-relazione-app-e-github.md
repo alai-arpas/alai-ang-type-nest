@@ -14,42 +14,43 @@ La risposta breve è **sì sui file sincronizzati**, ma con **due distinzioni im
 
 ```mermaid
 flowchart LR
-    A[Workspace Google AI Studio<br/>File modificati in sessione] -->|1. Salva applet + Push manuale<br/>pannello GitHub sync| B[(GitHub<br/>alai-arpas/alai-ang-type-nest<br/>branch main)]
-    B -->|2. git clone / git pull| C[PC Locale Sviluppatore<br/>Terminale Nx / Angular / NestJS]
-    B -->|3. Deploy automatico| D[Vercel<br/>Preview PR & Production]
-    B -->|4. Trigger automatico| E[GitHub Actions CI<br/>DB_DRIVER=mock]
+    A[Workspace Google AI Studio<br/>Palestra React + Docs] -->|1. Salva + Push manuale<br/>GitHub sync| B[(Repo 1: Palestra<br/>alai-arpas/alai-ang-type-nest)]
+    B -->|2. git clone / npm run dev| C[PC Locale<br/>Studio Codice & npm test]
+    D[PC Locale<br/>create-nx-workspace] -->|3. Nuovo repo pulito<br/>Passi 2-8| E[(Repo 2: Monorepo Target<br/>alai-arpas/alai-monorepo-app)]
+    E -->|4. Trigger CI| F[GitHub Actions CI<br/>DB_DRIVER=mock]
+    E -->|5. Deploy Nx| G[Vercel<br/>Preview PR & Production]
 ```
 
 ---
 
-## 2. Cosa contiene il repository oggi vs. il Monorepo Target
+## 2. Cosa contiene il repository della palestra oggi vs. il Monorepo Target
 
-Per evitare confusione tra l'**applicazione didattica** che vedi in anteprima e lo **stack obiettivo** che stai imparando:
+Per evitare confusione tra l'**app reale della palestra** che vedi in anteprima e il **secondo repository** dello stack obiettivo che stai imparando:
 
-| Aspetto | App Attuale nel Repository (`ArchStack Studio`) | Monorepo Target dei Passi 1–8 |
+| Aspetto | Repo 1 — Palestra (`alai-arpas/alai-ang-type-nest`) | Repo 2 — Monorepo Target (`alai-arpas/alai-monorepo-app`) |
 | :--- | :--- | :--- |
-| **Ruolo** | Piattaforma interattiva di apprendimento, simulazione e generazione codice per i Passi 1–8. | Applicazione full-stack di produzione strutturata come monorepo Nx. |
-| **Stack eseguibile** | TypeScript + React 19 + Vite + Tailwind v4 + Express (`server.ts`) + Zod + `@google/genai`. | Nx Monorepo + Angular (Standalone/Zoneless/Material M3/Signals/RxJS) + NestJS + Zod + Supabase PostgreSQL. |
-| **Architettura** | Già organizzata in layer Clean Architecture (`src/domain/`, `src/infrastructure/`, `src/presentation/`) con 41 unit/contract test. | Separata in `apps/web`, `apps/api` e 4 librerie Nx (`@alai/domain`, `@alai/application`, `@alai/infrastructure`, `@alai/ui`). |
+| **Ruolo** | App reale eseguibile di apprendimento, simulazione, diagrammi C4 e generazione file per i Passi 1–8. | Applicazione full-stack di produzione strutturata come monorepo Nx separato. |
+| **Stack eseguibile** | TypeScript + React 19 + Vite 8 + Tailwind v4 + Express (`server.ts`) + Zod + React Flow + `@google/genai`. | Nx Monorepo + Angular (Standalone/Zoneless/Material M3/Signals/RxJS) + NestJS + Zod + Supabase PostgreSQL. |
+| **Architettura** | Organizzata in layer Clean Architecture (`src/domain/`, `src/infrastructure/`, `src/presentation/`) con suite di unit/contract test (`npm test`). | Separata in `apps/web`, `apps/api` e 4 librerie Nx (`@alai/domain`, `@alai/application`, `@alai/infrastructure`, `@alai/ui`). |
 | **Database** | Stato UI salvato in `localStorage` + simulatore live `ZodMockLessonRepository` in memoria. | Intercambiabile via DI (`DB_DRIVER=mock` con Zod in CI/Preview, `DB_DRIVER=supabase` su PostgreSQL Piano Free in Produzione). |
-| **Come si ottiene il codice target** | L'app ti fa configurare, testare nei simulatori e scaricare/copiare ogni file (`nx.json`, `tsconfig.base.json`, `app.config.ts`, `lesson.port.ts`, `.env.example`, migrazioni SQL, `lesson.schema.ts`, `vercel.json`, `ci.yml`). | Eseguendo in locale i comandi CLI ufficiali guidati dai Passi 2–8 oppure convertendo/affiancando il workspace target sul tuo PC. |
+| **Come si avvia / costruisce** | Già attiva in anteprima su Google AI Studio; in locale si avvia con `npm install && npm run dev`. **Non eseguire mai `nx init` qui.** | Si crea da zero in una cartella separata con `npx create-nx-workspace@latest alai-monorepo-app --preset=apps --nxCloud=skip` seguendo i Passi 2–8. |
 
 ---
 
-## 3. Serve un secondo repository per il codice reale?
+## 3. Perché teniamo due repository distinti (Opzione A)
 
-**No, non è obbligatorio**, ma esistono due strategie possibili a seconda di come preferisci organizzare il lavoro:
+Poiché la palestra `alai-arpas/alai-ang-type-nest` è un'**applicazione reale eseguibile** con il proprio `package.json`, `vite.config.ts`, `server.ts` e `src/`, inizializzare Nx al suo interno (`cd alai-ang-type-nest && npx nx init`) mescolerebbe due stack incompatibili e comprometterebbe l'anteprima su Google AI Studio.
 
 | Strategia | Come funziona | Pro | Contro |
 | :--- | :--- | :--- | :--- |
-| **Opzione A (Scelta adottata): Due repository separati** | Tieni `alai-arpas/alai-ang-type-nest` come **palestra interattiva sempre attiva** (`ArchStack Studio`, `PROMPT.md`, `docs/`) e crei un secondo repository pulito (es. `alai-monorepo-app`) per il vero monorepo Nx (`apps/web`, `apps/api`, `libs/`). | Palestra e documentazione sempre consultabili in anteprima su Google AI Studio; progetto di produzione pulito, zero file mescolati, deploy Vercel e CI Nx immediati. | Gestisci due repository distinti su GitHub. |
+| **Opzione A (Scelta adottata): Due repository separati** | Tieni `alai-arpas/alai-ang-type-nest` come **palestra interattiva sempre attiva** (`ArchStack Studio`, `PROMPT.md`, `docs/`) e crei un secondo repository pulito (`alai-arpas/alai-monorepo-app`) con `create-nx-workspace` per il vero monorepo Nx (`apps/web`, `apps/api`, `libs/`). | Palestra e documentazione sempre consultabili in anteprima su Google AI Studio; progetto di produzione pulito, zero file mescolati, deploy Vercel e CI Nx immediati. | Gestisci due repository distinti su GitHub. |
 | **Opzione B (Non adottata): Tutto nello stesso repository** | Aggiungi il monorepo Nx in una sottocartella dedicata (es. `workspace/`) dentro `alai-arpas/alai-ang-type-nest`, oppure sostituisci completamente la palestra con il monorepo. | Un unico repository da clonare e sincronizzare. | Con sottocartella devi configurare il Root Directory su Vercel; sostituendo la root perdi l'anteprima interattiva su Google AI Studio. |
 
 ---
 
 ## 4. Regola permanente della palestra (Fonte Unica di Verità)
 
-1. **Anteprima interattiva sempre attiva**: questa app in Google AI Studio resta la tua palestra operativa e il punto di consultazione più rapido per documentazione, diagrammi C4 e simulatori.
+1. **Anteprima interattiva sempre attiva**: `alai-arpas/alai-ang-type-nest` in Google AI Studio resta la tua palestra operativa e il punto di consultazione più rapido per documentazione, diagrammi C4 e simulatori.
 2. **Aggiornamento sincronizzato (`docs/` ↔ Anteprima)**: la sezione **Docs & C4** legge direttamente i file reali di `docs/`, quindi ogni nuova guida o diagramma C4 aggiornato in `docs/` compare automaticamente sia nell'anteprima su Google AI Studio sia su GitHub appena premi **Push** dal pannello *GitHub sync*.
-3. **Codice applicativo reale separato**: quando avvii il monorepo Nx reale (Angular + NestJS + Zod + Supabase Free), lavorerai in un repository dedicato seguendo i Passi 2–8 della palestra.
-4. **Attivazione Supabase Free**: quando creerai il database Supabase Free, inserirai le 5 variabili di connessione nel `.env` locale (ignorato da Git) e nei **Secrets di Vercel**, passando da `DB_DRIVER=mock` a `DB_DRIVER=supabase` senza toccare la logica di dominio.
+3. **Codice applicativo target sempre separato**: quando avvii il monorepo Nx reale (Angular + NestJS + Zod + Supabase Free), crea un workspace pulito fuori dalla palestra (`npx create-nx-workspace@latest alai-monorepo-app --preset=apps --nxCloud=skip`) e collegalo al secondo repository GitHub.
+4. **Attivazione Supabase Free**: quando creerai il database Supabase Free, inserirai le 5 variabili di connessione nel `.env` locale del monorepo (ignorato da Git) e nei **Secrets di Vercel**, passando da `DB_DRIVER=mock` a `DB_DRIVER=supabase` senza toccare la logica di dominio.

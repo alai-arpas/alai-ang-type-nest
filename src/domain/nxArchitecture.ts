@@ -303,19 +303,21 @@ export default [
 
 export function buildPasso2Steps(rawScope: string, repoSlug: string): Passo2Step[] {
   const scope = sanitizeNxScope(rawScope);
-  const slug = repoSlug.trim() || 'alai-ang-type-nest';
+  const slug = repoSlug.trim() || 'alai-monorepo-app';
 
   return [
     {
       id: 'p2-step-1-nx-init',
       number: '01',
-      title: 'Inizializza Nx nel repository clonato',
+      title: 'Crea il nuovo workspace Nx dedicato (fuori dalla palestra)',
       description:
-        'Aggiunge la configurazione Nx al repository base `' +
+        'Esegui `create-nx-workspace` nella tua cartella progetti (NON dentro la palestra `alai-ang-type-nest`) per creare un monorepo `' +
         slug +
-        '` preservando `PROMPT.md`, `README.md` e la storia Git su `main`.',
-      command: `cd ${slug}\nnpx nx@latest init --integrated`,
-      verificationHint: 'Esegui `npx nx --version`: deve stampare la versione Nx senza errori.',
+        '` pulito e indipendente.',
+      command: `# Esegui nella cartella progetti (NON dentro alai-ang-type-nest)
+npx create-nx-workspace@latest ${slug} --preset=apps --nxCloud=skip
+cd ${slug}`,
+      verificationHint: 'Esegui `npx nx --version` dentro `' + slug + '`: deve stampare la versione Nx senza errori.',
       officialUrl: 'https://nx.dev/getting-started/installation',
       officialLabel: 'nx.dev · Installation',
     },
@@ -350,15 +352,20 @@ npx nx g @nx/js:lib libs/ui/design-system --importPath=@${scope}/ui --tags=scope
     {
       id: 'p2-step-4-graph-commit',
       number: '04',
-      title: 'Ispeziona il grafo delle dipendenze e fai commit su main',
+      title: 'Ispeziona il grafo e collega il repository GitHub dedicato',
       description:
-        'Visualizza il grafo Nx per verificare i layer puliti, quindi salva il Passo 2 con un commit atomico su GitHub.',
+        'Visualizza il grafo Nx, aggiungi `PROMPT.md` e `README.md` scaricati al Passo 1 e pubblica il monorepo sul suo repository GitHub dedicato (`' +
+        slug +
+        '`).',
       command: `npx nx graph
-git add nx.json tsconfig.base.json eslint.config.mjs libs/ package.json package-lock.json
-git commit -m "chore(nx): initialize monorepo with strict TypeScript and DDD boundaries"
-git push origin main`,
+git remote add origin https://github.com/alai-arpas/${slug}.git
+git add .
+git commit -m "chore(nx): initialize dedicated monorepo with strict TypeScript and DDD boundaries"
+git push -u origin main`,
       verificationHint:
-        'Il grafo Nx mostra le 4 librerie senza dipendenze circolari e `git status` è pulito.',
+        'Il grafo Nx mostra le 4 librerie senza dipendenze circolari e `git remote -v` punta al repository dedicato `' +
+        slug +
+        '`.',
       officialUrl: 'https://nx.dev/features/explore-graph',
       officialLabel: 'nx.dev · Explore the Project Graph',
     },

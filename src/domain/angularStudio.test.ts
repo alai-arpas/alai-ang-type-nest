@@ -59,10 +59,12 @@ test('REACTIVE_SCENARIOS balances Angular Signals defaults and targeted RxJS int
 });
 
 test('buildPasso3Steps and calculatePasso3Progress track completion accurately', () => {
-  const steps = buildPasso3Steps('alai', 'alai-ang-type-nest');
+  const steps = buildPasso3Steps('alai', 'alai-monorepo-app');
   assert.equal(steps.length, 4);
   assert.match(steps[0].command, /@nx\/angular:application apps\/web/);
   assert.match(steps[1].command, /@angular\/material/);
+  assert.match(steps[3].verificationHint, /alai-monorepo-app/);
+  assert.doesNotMatch(steps[3].verificationHint, /alai-ang-type-nest/);
 
   const res = calculatePasso3Progress(['p3-step-1-nx-angular', 'p3-step-2-material'], steps);
   assert.equal(res.completedCount, 2);

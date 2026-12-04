@@ -361,10 +361,12 @@ export function buildPasso8Steps(repoSlug: string): Passo8Step[] {
       number: '04',
       title: 'Standardizza il flusso quotidiano con Google AI Studio e Antigravity',
       description:
-        'Usa `PROMPT.md`, gli schemi Zod e le fonti ufficiali verificate come base per ogni nuova feature: prototipa in Google AI Studio / Antigravity, sincronizza tramite GitHub sync e rilascia su Vercel.',
-      command: `git status\n# Salva & Push dal pannello GitHub sync di Google AI Studio`,
+        'Usa `PROMPT.md`, gli schemi Zod e le fonti ufficiali verificate come base per ogni nuova feature: prototipa e documenta nella palestra su Google AI Studio (`alai-arpas/alai-ang-type-nest`) e rilascia il codice applicativo nel monorepo dedicato `' +
+        (repoSlug.trim() || 'alai-monorepo-app') +
+        '` su Vercel.',
+      command: `cd ${repoSlug.trim() || 'alai-monorepo-app'}\ngit status && git push origin main`,
       verificationHint:
-        'Tutto il percorso in 8 passi è completo e replicabile per ogni nuova feature futura del progetto.',
+        'Tutto il percorso in 8 passi è completo e replicabile sul monorepo dedicato mantenendo la palestra sempre pulita.',
       officialUrl: 'https://ai.google.dev/gemini-api/docs',
       officialLabel: 'ai.google.dev · Gemini API Docs',
     },

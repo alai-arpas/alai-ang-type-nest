@@ -125,12 +125,15 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
   },
 ];
 
+export const PALESTRA_REPO_FULL_NAME = 'alai-arpas/alai-ang-type-nest';
+export const DEFAULT_TARGET_MONOREPO_SLUG = 'alai-monorepo-app';
+
 export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
   {
     step: 1,
-    title: 'Repository Base (PROMPT.md + README.md)',
+    title: 'Nuovo Repository Target (PROMPT.md + README.md)',
     summary:
-      'Repository GitHub alai-arpas/alai-ang-type-nest creato con il prompt architetturale master e il README collegato solo a fonti ufficiali.',
+      'Creazione del repository GitHub dedicato alai-arpas/alai-monorepo-app (separato dalla palestra alai-arpas/alai-ang-type-nest) con prompt architetturale e fonti ufficiali.',
     status: 'completed',
     technologies: ['GitHub', 'Markdown', 'Fonti Ufficiali'],
   },
@@ -138,7 +141,7 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     step: 2,
     title: 'Workspace Monorepo Nx & TypeScript Strict',
     summary:
-      'Creazione del monorepo Nx, configurazione tsconfig strict e regole ESLint @nx/enforce-module-boundaries per proteggere i layer DDD.',
+      'Creazione del monorepo Nx pulito con create-nx-workspace, configurazione tsconfig strict e regole ESLint @nx/enforce-module-boundaries per proteggere i layer DDD.',
     status: 'completed',
     technologies: ['Nx', 'TypeScript', 'DDD'],
   },
@@ -193,8 +196,8 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
 ];
 
 export const DEFAULT_REPO_CONFIG: RepoConfig = {
-  projectName: 'ArchStack Studio',
-  repoSlug: 'alai-ang-type-nest',
+  projectName: 'ArchStack Monorepo',
+  repoSlug: DEFAULT_TARGET_MONOREPO_SLUG,
   githubUsername: 'alai-arpas',
   defaultBranch: 'main',
   targetStackNote:
@@ -208,7 +211,7 @@ export function sanitizeSlug(raw: string): string {
     .replace(/[^a-z0-9-_]+/g, '-')
     .replace(/-{2,}/g, '-')
     .replace(/^-+|-+$/g, '');
-  return cleaned || 'alai-ang-type-nest';
+  return cleaned || DEFAULT_TARGET_MONOREPO_SLUG;
 }
 
 export function sanitizeGithubHandle(raw: string): string {
@@ -249,7 +252,7 @@ export function buildMasterPromptMarkdown(config: RepoConfig): string {
 
   return `# Master Prompt Architetturale — ${name}
 
-> Repository: \`${slug}\` · Da utilizzare in **Google AI Studio** e **Antigravity** come contratto architetturale di lungo periodo.
+> Repository Monorepo Target: \`${slug}\` (distinto dalla palestra \`${PALESTRA_REPO_FULL_NAME}\`) · Da utilizzare in **Google AI Studio** e **Antigravity** come contratto architetturale di lungo periodo.
 
 ## Ruolo
 Agisci come **Senior Software Engineer e Software Architect** esperto di:
@@ -270,12 +273,12 @@ Tutti i tutorial e la documentazione tecnica devono essere consultabili direttam
 5. **Angular Signals prima di RxJS**: utilizza Angular Signals (\`signal\`, \`computed\`, \`input\`, \`output\`) per stato sincrono e derivato; integra **RxJS** solo per stream asincroni complessi (debounce, cancellation con \`switchMap\`, WebSocket/SSE) con \`toSignal()\`.
 6. **Angular CLI & Angular Material**: genera moduli, componenti e servizi con Angular CLI e costruisci l'interfaccia con Angular Material.
 7. **Strumenti AI Integrati**: sfrutta Google AI Studio, Antigravity e l'SDK \`@google/genai\` lato server per velocizzare prototipazione e qualità del codice.
-8. **Palestra Interattiva & Documentazione Viva (\`docs/\`)**: mantieni sempre attiva l'anteprima interattiva su Google AI Studio come palestra di apprendimento e sincronizza ogni guida o diagramma C4 tra \`docs/\` su GitHub e la vista **Docs & C4** nell'app.
+8. **Due Repository Separati**: mantieni la palestra \`${PALESTRA_REPO_FULL_NAME}\` sempre attiva su Google AI Studio e sviluppa il monorepo Nx in \`${slug}\` senza mescolare i due stack.
 
 ## Metodo Operativo (Un Passo alla Volta)
 Procedi in modo incrementale, senza saltare verifiche:
-- **Passo 1**: Repository base GitHub contenente \`PROMPT.md\` e \`README.md\`.
-- **Passo 2**: Inizializzazione Monorepo Nx + TypeScript strict + Module Boundaries.
+- **Passo 1**: Nuovo repository GitHub dedicato \`${slug}\` con \`PROMPT.md\` e \`README.md\`.
+- **Passo 2**: Creazione Monorepo Nx con \`create-nx-workspace\` + TypeScript strict + Module Boundaries.
 - **Passo 3**: Frontend Angular via CLI + Angular Material.
 - **Passo 4**: Backend NestJS + librerie condivise DDD.
 - **Passo 5**: Schema relazionale Supabase PostgreSQL + migrazioni + RLS.
@@ -295,12 +298,11 @@ export function buildReadmeMarkdown(config: RepoConfig, sources: OfficialSource[
     .map((s) => `| **${s.technology}** | ${s.role} | [${s.host}](${s.url}) |`)
     .join('\n');
 
-  return `# ${name} — Repository Base (Passo 1)
+  return `# ${name} — Monorepo Target (\`${handle}/${slug}\`)
 
-Piattaforma per imparare passo dopo passo lo stack **Angular + Angular Material + NestJS + Supabase + Nx Monorepo + Vercel**, basata su **DDD**, **Clean Architecture**, **TypeScript** e **fonti ufficiali**.
+Repository applicativo **separato dalla palestra \`${PALESTRA_REPO_FULL_NAME}\`** per costruire passo dopo passo lo stack **Nx Monorepo + Angular + Angular Material + NestJS + Zod + Supabase + Vercel**, basato su **DDD**, **Clean Architecture**, **TypeScript** e **fonti ufficiali**.
 
-## Contenuto della Fase 1
-In questa configurazione iniziale il repository include intenzionalmente solo due file fondamentali:
+## File Fondativi
 - [\`PROMPT.md\`](./PROMPT.md) — Il prompt architetturale master per Google AI Studio e Antigravity.
 - [\`README.md\`](./README.md) — Collegamenti alla documentazione ufficiale e roadmap incrementale.
 
@@ -310,20 +312,24 @@ In questa configurazione iniziale il repository include intenzionalmente solo du
 | :--- | :--- | :--- |
 ${tableRows}
 
-## Sincronizzazione e Clone Locale (Repository \`${handle}/${slug}\`)
+## Inizializzazione Locale del Monorepo Target (\`${handle}/${slug}\`)
 
 \`\`\`bash
-# 1. In Google AI Studio: salva l'applet ed esegui il Push dal pannello GitHub sync (${branch})
-# 2. Sul tuo computer, clona il repository già collegato:
-git clone https://github.com/${handle}/${slug}.git
+# 1. Esegui nella tua cartella progetti (NON dentro ${PALESTRA_REPO_FULL_NAME.split('/')[1]})
+npx create-nx-workspace@latest ${slug} --preset=apps --nxCloud=skip
 cd ${slug}
-git checkout ${branch}
-ls -la PROMPT.md README.md
+
+# 2. Copia PROMPT.md e README.md nella root di ${slug} e collega il nuovo repository GitHub vuoto:
+git remote add origin https://github.com/${handle}/${slug}.git
+git branch -M ${branch}
+git add PROMPT.md README.md
+git commit -m "docs: add master architectural prompt and official sources"
+git push -u origin ${branch}
 \`\`\`
 
 ## Prossimi Passi
-1. **Passo 1 (Sync ora)**: Repository base \`${handle}/${slug}\` con \`PROMPT.md\` e \`README.md\`.
-2. **Passo 2**: Creazione workspace Monorepo Nx con TypeScript strict.
+1. **Passo 1**: Creazione repository GitHub vuoto \`${handle}/${slug}\` + \`PROMPT.md\` e \`README.md\`.
+2. **Passo 2**: Creazione workspace Monorepo Nx dedicato con \`create-nx-workspace\` e TypeScript strict.
 3. **Passo 3**: Setup Angular CLI + Angular Material.
 4. **Passo 4**: Setup NestJS API nel monorepo con Clean Architecture.
 5. **Passo 5**: Setup Supabase PostgreSQL, migrazioni e Row Level Security.
@@ -342,61 +348,87 @@ export function buildGitSteps(config: RepoConfig): GitStep[] {
     {
       id: 'step-1-save-push',
       number: '01',
-      title: 'Salva l’applet in Google AI Studio ed esegui il Push su GitHub',
+      title: 'Crea un nuovo repository GitHub vuoto per il Monorepo Target',
       description:
-        'Il repository `' +
+        'La palestra reale resta su `' +
+        PALESTRA_REPO_FULL_NAME +
+        '` (Google AI Studio). Crea su GitHub un **nuovo repository vuoto** `' +
         handle +
         '/' +
         slug +
-        '` è già collegato su branch `' +
-        branch +
-        '`. Salva le modifiche nell’applet (Ctrl/Cmd + S) e clicca Push nel pannello GitHub sync per pubblicare `PROMPT.md` e `README.md`.',
-      command: `# Dal pannello GitHub sync di Google AI Studio:\n# 1) Salva l'applet\n# 2) Esegui Push su ${handle}/${slug} (${branch})`,
+        '` senza spuntare "Add a README", così i due progetti restano 100% separati.',
+      command: `# Su GitHub.com (New repository):
+# Owner: ${handle}
+# Repository name: ${slug}
+# Lascia vuoto (nessun README / .gitignore iniziale)`,
       verificationHint:
         'Apri https://github.com/' +
         handle +
         '/' +
         slug +
-        ' e verifica che PROMPT.md e README.md siano presenti sul branch ' +
-        branch +
-        '.',
-      officialUrl: 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes',
-      officialLabel: 'docs.github.com · About READMEs',
+        ' e verifica che il nuovo repository vuoto sia pronto sul tuo account GitHub.',
+      officialUrl: 'https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository',
+      officialLabel: 'docs.github.com · Creating a new repository',
     },
     {
       id: 'step-2-clone',
       number: '02',
-      title: 'Clona il repository in locale sul tuo computer',
+      title: 'Scarica PROMPT.md e README.md e verifica i prerequisiti locali',
       description:
-        'Scarica in locale il repository già creato così potrai eseguire Nx, Angular CLI e NestJS dal terminale.',
-      command: `git clone https://github.com/${handle}/${slug}.git\ncd ${slug}`,
-      verificationHint: 'Esegui `git remote -v`: deve puntare a https://github.com/' + handle + '/' + slug + '.git.',
-      officialUrl: 'https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository',
-      officialLabel: 'docs.github.com · Cloning a repository',
+        'Scarica i due file fondativi generati sopra: li inserirai subito nella root del nuovo workspace Nx `' +
+        slug +
+        '` che creerai al Passo 2 (mai dentro `alai-ang-type-nest`).',
+      command: `node -v && npm -v && git --version`,
+      verificationHint: 'Node.js >= 20 LTS, npm e Git attivi senza errori: sei pronto per creare il workspace Nx nel Passo 2.',
+      officialUrl: 'https://nx.dev/getting-started/installation',
+      officialLabel: 'nx.dev · Installation prerequisites',
     },
     {
       id: 'step-3-verify-files',
       number: '03',
-      title: 'Verifica branch principale e presenza di PROMPT.md e README.md',
+      title: 'Tieni sincronizzata la palestra su Google AI Studio (repository separato)',
       description:
-        'Controlla che l’albero di lavoro sia pulito sul branch `' +
-        branch +
-        '` e che i due file fondativi siano allineati.',
-      command: `git status\nls -la PROMPT.md README.md`,
-      verificationHint: 'Deve rispondere "On branch ' + branch + ' — nothing to commit, working tree clean".',
-      officialUrl: 'https://docs.github.com/en/get-started/using-git/about-git',
-      officialLabel: 'docs.github.com · About Git',
+        'Ogni volta che aggiorni la documentazione o gli esperimenti nella palestra, salva l’applet ed esegui **Push** su `' +
+        PALESTRA_REPO_FULL_NAME +
+        '` dal pannello *GitHub sync*.',
+      command: `# Solo per studiare in locale la palestra React (opzionale):
+git clone https://github.com/${PALESTRA_REPO_FULL_NAME}.git
+cd ${PALESTRA_REPO_FULL_NAME.split('/')[1]} && npm install && npm test`,
+      verificationHint:
+        'La palestra rimane pulita e funzionante in anteprima; il monorepo Nx vivrà nella sua cartella separata `' +
+        slug +
+        '`.',
+      officialUrl: 'https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository',
+      officialLabel: 'docs.github.com · Cloning a repository',
     },
     {
       id: 'step-4-pull-ready',
       number: '04',
-      title: 'Verifica i prerequisiti locali prima del Passo 2 (Monorepo Nx)',
+      title: 'Collega il remote del nuovo monorepo (subito dopo create-nx-workspace)',
       description:
-        'Prima di inizializzare Nx nel Passo 2, verifica che Node.js LTS (20/22+), npm e Git siano attivi senza errori.',
-      command: `node -v && npm -v && git --version`,
-      verificationHint: 'Node.js >= 20 LTS e npm attivi: sei pronto a chiedermi di avviare il Passo 2 (Nx Monorepo).',
-      officialUrl: 'https://nx.dev/getting-started/installation',
-      officialLabel: 'nx.dev · Installation prerequisites',
+        'Dopo aver creato la cartella `' +
+        slug +
+        '` nel Passo 2 con `create-nx-workspace`, copia dentro `PROMPT.md` e `README.md` ed esegui il primo push su `' +
+        handle +
+        '/' +
+        slug +
+        '` (branch `' +
+        branch +
+        '`).',
+      command: `cd ${slug}
+git remote add origin https://github.com/${handle}/${slug}.git
+git branch -M ${branch}
+git status`,
+      verificationHint:
+        'Esegui `git remote -v` dentro `' +
+        slug +
+        '`: deve puntare a https://github.com/' +
+        handle +
+        '/' +
+        slug +
+        '.git (e MAI alla palestra).',
+      officialUrl: 'https://docs.github.com/en/get-started/git-basics/managing-remote-repositories',
+      officialLabel: 'docs.github.com · Managing remote repositories',
     },
   ];
 }
