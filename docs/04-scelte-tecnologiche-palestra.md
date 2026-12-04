@@ -47,3 +47,39 @@ Mantenere snello un progetto significa soprattutto decidere cosa **evitare**:
 - **Nessun database esterno obbligatorio nella palestra**: lo stato delle checklist usa `localStorage` e il simulatore dati usa `ZodMockLessonRepository` in memoria, così la palestra funziona subito anche prima di creare Supabase Free.
 - **Nessuna libreria pesante di state management**: lo stato UI resta locale in React (`useState`, `useMemo`) mentre tutta la complessità è isolata in funzioni pure dentro `src/domain/`.
 - **Nessun CMS o build parallela per la documentazione**: i file Markdown in `docs/` sono letti direttamente dall'app con un parser puro e testato (`src/domain/docsCatalog.ts`), evitando doppie manutenzioni.
+
+---
+
+## 4. Mappa del codice per lo studio (`src/` e `server.ts`)
+
+Per studiare rapidamente come è costruita la palestra, parti da questi quattro punti in ordine:
+
+```text
+├── server.ts                       # Micro-backend Express (SPA + proxy sicuro /api/architect/refine)
+├── docs/                           # Documentazione sorgente unica (letta live via Vite ?raw)
+└── src/
+    ├── main.tsx                    # Bootstrap React 19
+    ├── App.tsx                     # Root Shell: coordina lo stato dei Passi 1-8 e monta le sezioni
+    ├── domain/                     # CUORE PURO (zero import React/Express) + test *.test.ts
+    │   ├── repoBlueprint.ts        # Passo 1: fonti ufficiali, PROMPT.md, README.md, checklist Git
+    │   ├── nxArchitecture.ts       # Passo 2: Nx monorepo, boundary Clean Architecture
+    │   ├── angularStudio.ts        # Passo 3: Angular CLI, Zoneless, Signals, Material M3
+    │   ├── nestjsStudio.ts         # Passo 4: NestJS, ValidationPipe, Domain Port
+    │   ├── supabaseStudio.ts       # Passo 5: Supabase Free, SQL, RLS, env sicure
+    │   ├── zodMockStudio.ts        # Passo 6: Zod schema, DI driver mock|supabase, contract test
+    │   ├── rxjsInteropStudio.ts    # Passo 7: RxJS + Signals interop, simulatore Race Condition
+    │   ├── vercelAiStudio.ts       # Passo 8: Vercel monorepo, GitHub Actions CI, Gate Pre-Deploy
+    │   └── docsCatalog.ts          # Parser Markdown + Mermaid per la sezione Docs & C4
+    ├── infrastructure/             # Adapter browser (localStorage, fetch Express, download/clipboard)
+    │   ├── storage.ts
+    │   └── architectClient.ts
+    └── presentation/components/    # Componenti React modulari (1 componente per Passo + Docs & C4)
+```
+
+### Comandi essenziali in locale
+
+- `npm run dev` — avvia Express + Vite sulla porta `3000`.
+- `npm test` — esegue tutta la suite di unit e contract test in `src/domain/*.test.ts`.
+- `npm run lint` — verifica i tipi in modalità TypeScript strict (`tsc --noEmit` con controllo variabili inutilizzate).
+- `npm run build` — genera il bundle di produzione in `dist/`.
+

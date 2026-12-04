@@ -1,3 +1,9 @@
+/**
+ * Layer: Infrastructure (Adapter di persistenza browser)
+ *
+ * Implementa `WorkspaceStoragePort` su `window.localStorage` per ricordare
+ * passo attivo e checklist completate tra una sessione e l'altra senza database esterno.
+ */
 import {DEFAULT_REPO_CONFIG, type RepoConfig} from '../domain/repoBlueprint';
 
 const STORAGE_KEY = 'archstack_workspace_state_v9';

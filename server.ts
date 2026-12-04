@@ -1,3 +1,10 @@
+/**
+ * Micro-backend Express della palestra ArchStack Studio.
+ *
+ * Responsabilità uniche:
+ * 1. Esporre `POST /api/architect/refine` proteggendo `GEMINI_API_KEY` solo lato server.
+ * 2. Servire la SPA React: tramite middleware Vite in sviluppo, oppure file statici da `dist/` in produzione.
+ */
 import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';

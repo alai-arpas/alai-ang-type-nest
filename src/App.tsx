@@ -1,3 +1,11 @@
+/**
+ * Layer: Presentation (Root Shell)
+ *
+ * Coordina lo stato UI della palestra ArchStack Studio e delega:
+ * - tutta la logica di dominio, validazione e generazione codice a `src/domain/*` (funzioni pure, senza React)
+ * - persistenza locale e chiamate HTTP a `src/infrastructure/*`
+ * - rendering delle viste ai componenti modulari in `src/presentation/components/*`
+ */
 import {useEffect, useMemo, useState} from 'react';
 import {
   DEFAULT_ANGULAR_CLI_SPEC,
@@ -29,17 +37,17 @@ import {
   sanitizeSlug,
 } from './domain/repoBlueprint';
 import {
-  DEFAULT_SUPABASE_SPEC,
-  buildPasso5Steps,
-  buildSupabaseArtifactCode,
-  calculatePasso5Progress,
-} from './domain/supabaseStudio';
-import {
   DEFAULT_RXJS_SPEC,
   buildPasso7Steps,
   buildRxjsArtifactCode,
   calculatePasso7Progress,
 } from './domain/rxjsInteropStudio';
+import {
+  DEFAULT_SUPABASE_SPEC,
+  buildPasso5Steps,
+  buildSupabaseArtifactCode,
+  calculatePasso5Progress,
+} from './domain/supabaseStudio';
 import {
   DEFAULT_VERCEL_SPEC,
   buildPasso8Steps,
@@ -69,374 +77,425 @@ import {Passo8VercelAiStudio} from './presentation/components/Passo8VercelAiStud
 import {RepoFilesStudio} from './presentation/components/RepoFilesStudio';
 import {TopBar} from './presentation/components/TopBar';
 
+type CompletedMap = Record<ActiveStep, string[]>;
+
+interface DownloadableFile {
+  filename: string;
+  content: string;
+}
+
+/** Scarica uno o più file in sequenza con un piccolo intervallo per compatibilità browser. */
+function downloadFiles(files: DownloadableFile[]): void {
+  files.forEach((file, index) => {
+    if (index === 0) {
+      downloadTextFile(file.filename, file.content);
+      return;
+    }
+    window.setTimeout(() => downloadTextFile(file.filename, file.content), index * 150);
+  });
+}
+
 export default function App() {
   const initial = useMemo(() => workspaceStorage.load(), []);
 
   const [activeStep, setActiveStep] = useState<ActiveStep>(initial.activeStep);
   const [config, setConfig] = useState<RepoConfig>(initial.config);
-  const [completedStepIds, setCompletedStepIds] = useState<string[]>(initial.completedStepIds);
   const [nxScope, setNxScope] = useState<string>(initial.nxScope);
-  const [passo2CompletedIds, setPasso2CompletedIds] = useState<string[]>(
-    initial.passo2CompletedIds,
-  );
-  const [passo3CompletedIds, setPasso3CompletedIds] = useState<string[]>(
-    initial.passo3CompletedIds,
-  );
-  const [passo4CompletedIds, setPasso4CompletedIds] = useState<string[]>(
-    initial.passo4CompletedIds,
-  );
-  const [passo5CompletedIds, setPasso5CompletedIds] = useState<string[]>(
-    initial.passo5CompletedIds,
-  );
-  const [passo6CompletedIds, setPasso6CompletedIds] = useState<string[]>(
-    initial.passo6CompletedIds,
-  );
-  const [passo7CompletedIds, setPasso7CompletedIds] = useState<string[]>(
-    initial.passo7CompletedIds,
-  );
-  const [passo8CompletedIds, setPasso8CompletedIds] = useState<string[]>(
-    initial.passo8CompletedIds,
-  );
+  const [completedByStep, setCompletedByStep] = useState<CompletedMap>({
+    1: initial.completedStepIds,
+    2: initial.passo2CompletedIds,
+    3: initial.passo3CompletedIds,
+    4: initial.passo4CompletedIds,
+    5: initial.passo5CompletedIds,
+    6: initial.passo6CompletedIds,
+    7: initial.passo7CompletedIds,
+    8: initial.passo8CompletedIds,
+  });
 
+  // Persistenza automatica nel browser (chiave retrocompatibile in LocalWorkspaceStorage)
   useEffect(() => {
     workspaceStorage.save({
       config,
-      completedStepIds,
       nxScope,
-      passo2CompletedIds,
-      passo3CompletedIds,
-      passo4CompletedIds,
-      passo5CompletedIds,
-      passo6CompletedIds,
-      passo7CompletedIds,
-      passo8CompletedIds,
       activeStep,
+      completedStepIds: completedByStep[1],
+      passo2CompletedIds: completedByStep[2],
+      passo3CompletedIds: completedByStep[3],
+      passo4CompletedIds: completedByStep[4],
+      passo5CompletedIds: completedByStep[5],
+      passo6CompletedIds: completedByStep[6],
+      passo7CompletedIds: completedByStep[7],
+      passo8CompletedIds: completedByStep[8],
     });
-  }, [
-    config,
-    completedStepIds,
-    nxScope,
-    passo2CompletedIds,
-    passo3CompletedIds,
-    passo4CompletedIds,
-    passo5CompletedIds,
-    passo6CompletedIds,
-    passo7CompletedIds,
-    passo8CompletedIds,
-    activeStep,
-  ]);
+  }, [config, nxScope, activeStep, completedByStep]);
 
-  const promptMarkdown = useMemo(() => buildMasterPromptMarkdown(config), [config]);
-  const readmeMarkdown = useMemo(() => buildReadmeMarkdown(config), [config]);
-  const gitSteps = useMemo(() => buildGitSteps(config), [config]);
-  const step1Progress = useMemo(
-    () => calculateStepCompletion(completedStepIds, gitSteps),
-    [completedStepIds, gitSteps],
-  );
-
+  // Valori derivati dal dominio puro (`src/domain/*`)
   const normalizedSlug = useMemo(() => sanitizeSlug(config.repoSlug), [config.repoSlug]);
   const normalizedScope = useMemo(() => sanitizeNxScope(nxScope), [nxScope]);
+  const promptMarkdown = useMemo(() => buildMasterPromptMarkdown(config), [config]);
+  const readmeMarkdown = useMemo(() => buildReadmeMarkdown(config), [config]);
+
+  const gitSteps = useMemo(() => buildGitSteps(config), [config]);
   const passo2Steps = useMemo(
     () => buildPasso2Steps(normalizedScope, normalizedSlug),
     [normalizedScope, normalizedSlug],
   );
-  const step2Progress = useMemo(
-    () => calculatePasso2Progress(passo2CompletedIds, passo2Steps),
-    [passo2CompletedIds, passo2Steps],
-  );
-
   const passo3Steps = useMemo(
     () => buildPasso3Steps(normalizedScope, normalizedSlug),
     [normalizedScope, normalizedSlug],
   );
-  const step3Progress = useMemo(
-    () => calculatePasso3Progress(passo3CompletedIds, passo3Steps),
-    [passo3CompletedIds, passo3Steps],
-  );
-
   const passo4Steps = useMemo(
     () => buildPasso4Steps(normalizedScope, normalizedSlug),
     [normalizedScope, normalizedSlug],
   );
-  const step4Progress = useMemo(
-    () => calculatePasso4Progress(passo4CompletedIds, passo4Steps),
-    [passo4CompletedIds, passo4Steps],
-  );
-
   const passo5Steps = useMemo(
     () => buildPasso5Steps(normalizedScope, normalizedSlug),
     [normalizedScope, normalizedSlug],
   );
-  const step5Progress = useMemo(
-    () => calculatePasso5Progress(passo5CompletedIds, passo5Steps),
-    [passo5CompletedIds, passo5Steps],
-  );
-
   const passo6Steps = useMemo(
     () => buildPasso6Steps(normalizedScope, normalizedSlug),
     [normalizedScope, normalizedSlug],
   );
-  const step6Progress = useMemo(
-    () => calculatePasso6Progress(passo6CompletedIds, passo6Steps),
-    [passo6CompletedIds, passo6Steps],
-  );
-
   const passo7Steps = useMemo(
     () => buildPasso7Steps(normalizedScope, normalizedSlug),
     [normalizedScope, normalizedSlug],
   );
-  const step7Progress = useMemo(
-    () => calculatePasso7Progress(passo7CompletedIds, passo7Steps),
-    [passo7CompletedIds, passo7Steps],
-  );
-
   const passo8Steps = useMemo(() => buildPasso8Steps(normalizedSlug), [normalizedSlug]);
-  const step8Progress = useMemo(
-    () => calculatePasso8Progress(passo8CompletedIds, passo8Steps),
-    [passo8CompletedIds, passo8Steps],
+
+  const progressByStep = useMemo(
+    () => ({
+      1: calculateStepCompletion(completedByStep[1], gitSteps),
+      2: calculatePasso2Progress(completedByStep[2], passo2Steps),
+      3: calculatePasso3Progress(completedByStep[3], passo3Steps),
+      4: calculatePasso4Progress(completedByStep[4], passo4Steps),
+      5: calculatePasso5Progress(completedByStep[5], passo5Steps),
+      6: calculatePasso6Progress(completedByStep[6], passo6Steps),
+      7: calculatePasso7Progress(completedByStep[7], passo7Steps),
+      8: calculatePasso8Progress(completedByStep[8], passo8Steps),
+    }),
+    [
+      completedByStep,
+      gitSteps,
+      passo2Steps,
+      passo3Steps,
+      passo4Steps,
+      passo5Steps,
+      passo6Steps,
+      passo7Steps,
+      passo8Steps,
+    ],
   );
 
-  const activeProgress =
-    activeStep === 8
-      ? step8Progress
-      : activeStep === 7
-        ? step7Progress
-        : activeStep === 6
-          ? step6Progress
-          : activeStep === 5
-            ? step5Progress
-            : activeStep === 4
-              ? step4Progress
-              : activeStep === 3
-                ? step3Progress
-                : activeStep === 2
-                  ? step2Progress
-                  : step1Progress;
+  const activeProgress = progressByStep[activeStep];
 
-  const handleToggleStep1 = (stepId: string) => {
-    setCompletedStepIds((prev) =>
-      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
-    );
-  };
-
-  const handleToggleStep2 = (stepId: string) => {
-    setPasso2CompletedIds((prev) =>
-      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
-    );
-  };
-
-  const handleToggleStep3 = (stepId: string) => {
-    setPasso3CompletedIds((prev) =>
-      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
-    );
-  };
-
-  const handleToggleStep4 = (stepId: string) => {
-    setPasso4CompletedIds((prev) =>
-      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
-    );
-  };
-
-  const handleToggleStep5 = (stepId: string) => {
-    setPasso5CompletedIds((prev) =>
-      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
-    );
-  };
-
-  const handleToggleStep6 = (stepId: string) => {
-    setPasso6CompletedIds((prev) =>
-      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
-    );
-  };
-
-  const handleToggleStep7 = (stepId: string) => {
-    setPasso7CompletedIds((prev) =>
-      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
-    );
-  };
-
-  const handleToggleStep8 = (stepId: string) => {
-    setPasso8CompletedIds((prev) =>
-      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
-    );
+  const toggleStepItem = (step: ActiveStep, stepId: string) => {
+    setCompletedByStep((prev) => {
+      const list = prev[step];
+      const nextList = list.includes(stepId)
+        ? list.filter((id) => id !== stepId)
+        : [...list, stepId];
+      return {...prev, [step]: nextList};
+    });
   };
 
   const handleResetStep1 = () => {
     setConfig(DEFAULT_REPO_CONFIG);
-    setCompletedStepIds([]);
+    setCompletedByStep((prev) => ({...prev, 1: []}));
   };
 
   const handlePrimaryDownload = () => {
-    if (activeStep === 8) {
-      const vercelJson = buildVercelArtifactCode(
-        {...DEFAULT_VERCEL_SPEC, artifactKind: 'vercel-json'},
-        normalizedScope,
-        normalizedSlug,
-      );
-      downloadTextFile('vercel.json', vercelJson.code);
-      return;
+    switch (activeStep) {
+      case 8: {
+        const file = buildVercelArtifactCode(
+          {...DEFAULT_VERCEL_SPEC, artifactKind: 'vercel-json'},
+          normalizedScope,
+          normalizedSlug,
+        );
+        downloadTextFile('vercel.json', file.code);
+        return;
+      }
+      case 7: {
+        const file = buildRxjsArtifactCode(
+          {...DEFAULT_RXJS_SPEC, artifactKind: 'to-observable-search'},
+          normalizedScope,
+        );
+        downloadTextFile('catalog-search.store.ts', file.code);
+        return;
+      }
+      case 6: {
+        const file = buildZodMockArtifactCode(
+          {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'zod-schema'},
+          normalizedScope,
+        );
+        downloadTextFile('lesson.schema.ts', file.code);
+        return;
+      }
+      case 5: {
+        const file = buildSupabaseArtifactCode(
+          {...DEFAULT_SUPABASE_SPEC, artifactKind: 'env-template'},
+          normalizedScope,
+        );
+        downloadTextFile('.env.example', file.code);
+        return;
+      }
+      case 4: {
+        const file = buildNestArtifactCode(
+          {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'domain-port'},
+          normalizedScope,
+        );
+        downloadTextFile('lesson.port.ts', file.code);
+        return;
+      }
+      case 3: {
+        const file = buildAngularArtifactCode(
+          {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'zoneless-config'},
+          normalizedScope,
+        );
+        downloadTextFile('app.config.ts', file.code);
+        return;
+      }
+      case 2:
+        downloadTextFile('tsconfig.base.json', buildTsConfigBase(normalizedScope));
+        return;
+      case 1:
+        downloadTextFile('PROMPT.md', promptMarkdown);
     }
-    if (activeStep === 7) {
-      const storeFile = buildRxjsArtifactCode(
-        {...DEFAULT_RXJS_SPEC, artifactKind: 'to-observable-search'},
-        normalizedScope,
-      );
-      downloadTextFile('catalog-search.store.ts', storeFile.code);
-      return;
-    }
-    if (activeStep === 6) {
-      const schemaFile = buildZodMockArtifactCode(
-        {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'zod-schema'},
-        normalizedScope,
-      );
-      downloadTextFile('lesson.schema.ts', schemaFile.code);
-      return;
-    }
-    if (activeStep === 5) {
-      const envTpl = buildSupabaseArtifactCode(
-        {...DEFAULT_SUPABASE_SPEC, artifactKind: 'env-template'},
-        normalizedScope,
-      );
-      downloadTextFile('.env.example', envTpl.code);
-      return;
-    }
-    if (activeStep === 4) {
-      const domainPort = buildNestArtifactCode(
-        {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'domain-port'},
-        normalizedScope,
-      );
-      downloadTextFile('lesson.port.ts', domainPort.code);
-      return;
-    }
-    if (activeStep === 3) {
-      const appConfig = buildAngularArtifactCode(
-        {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'zoneless-config'},
-        normalizedScope,
-      );
-      downloadTextFile('app.config.ts', appConfig.code);
-      return;
-    }
-    if (activeStep === 2) {
-      downloadTextFile('tsconfig.base.json', buildTsConfigBase(normalizedScope));
-      return;
-    }
-    downloadTextFile('PROMPT.md', promptMarkdown);
   };
 
   const handleSecondaryDownload = () => {
-    if (activeStep === 8) {
-      const vercelJson = buildVercelArtifactCode(
-        {...DEFAULT_VERCEL_SPEC, artifactKind: 'vercel-json'},
-        normalizedScope,
-        normalizedSlug,
-      );
-      const ciYaml = buildVercelArtifactCode(
-        {...DEFAULT_VERCEL_SPEC, artifactKind: 'github-ci'},
-        normalizedScope,
-        normalizedSlug,
-      );
-      downloadTextFile('vercel.json', vercelJson.code);
-      window.setTimeout(() => {
-        downloadTextFile('ci.yml', ciYaml.code);
-      }, 150);
-      return;
+    switch (activeStep) {
+      case 8:
+        downloadFiles([
+          {
+            filename: 'vercel.json',
+            content: buildVercelArtifactCode(
+              {...DEFAULT_VERCEL_SPEC, artifactKind: 'vercel-json'},
+              normalizedScope,
+              normalizedSlug,
+            ).code,
+          },
+          {
+            filename: 'ci.yml',
+            content: buildVercelArtifactCode(
+              {...DEFAULT_VERCEL_SPEC, artifactKind: 'github-ci'},
+              normalizedScope,
+              normalizedSlug,
+            ).code,
+          },
+        ]);
+        return;
+      case 7:
+        downloadFiles([
+          {
+            filename: 'catalog-search.store.ts',
+            content: buildRxjsArtifactCode(
+              {...DEFAULT_RXJS_SPEC, artifactKind: 'to-observable-search'},
+              normalizedScope,
+            ).code,
+          },
+          {
+            filename: 'catalog-search.store.spec.ts',
+            content: buildRxjsArtifactCode(
+              {...DEFAULT_RXJS_SPEC, artifactKind: 'marble-unit-test'},
+              normalizedScope,
+            ).code,
+          },
+        ]);
+        return;
+      case 6:
+        downloadFiles([
+          {
+            filename: 'lesson.schema.ts',
+            content: buildZodMockArtifactCode(
+              {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'zod-schema'},
+              normalizedScope,
+            ).code,
+          },
+          {
+            filename: 'zod-mock-lesson.repository.ts',
+            content: buildZodMockArtifactCode(
+              {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'mock-repository'},
+              normalizedScope,
+            ).code,
+          },
+        ]);
+        return;
+      case 5:
+        downloadFiles([
+          {
+            filename: '.env.example',
+            content: buildSupabaseArtifactCode(
+              {...DEFAULT_SUPABASE_SPEC, artifactKind: 'env-template'},
+              normalizedScope,
+            ).code,
+          },
+          {
+            filename: '20250101000000_init_learning_schema.sql',
+            content: buildSupabaseArtifactCode(
+              {...DEFAULT_SUPABASE_SPEC, artifactKind: 'sql-migration'},
+              normalizedScope,
+            ).code,
+          },
+        ]);
+        return;
+      case 4:
+        downloadFiles([
+          {
+            filename: 'lesson.port.ts',
+            content: buildNestArtifactCode(
+              {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'domain-port'},
+              normalizedScope,
+            ).code,
+          },
+          {
+            filename: 'lesson.controller.ts',
+            content: buildNestArtifactCode(
+              {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'nest-controller'},
+              normalizedScope,
+            ).code,
+          },
+        ]);
+        return;
+      case 3:
+        downloadFiles([
+          {
+            filename: 'app.config.ts',
+            content: buildAngularArtifactCode(
+              {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'zoneless-config'},
+              normalizedScope,
+            ).code,
+          },
+          {
+            filename: 'styles.scss',
+            content: buildAngularArtifactCode(
+              {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'material-theme'},
+              normalizedScope,
+            ).code,
+          },
+        ]);
+        return;
+      case 2:
+        downloadFiles([
+          {filename: 'nx.json', content: buildNxJson()},
+          {filename: 'tsconfig.base.json', content: buildTsConfigBase(normalizedScope)},
+          {filename: 'eslint.config.mjs', content: buildEslintBoundariesConfig()},
+        ]);
+        return;
+      case 1:
+        downloadFiles([
+          {filename: 'PROMPT.md', content: promptMarkdown},
+          {filename: 'README.md', content: readmeMarkdown},
+        ]);
     }
+  };
 
-    if (activeStep === 7) {
-      const storeFile = buildRxjsArtifactCode(
-        {...DEFAULT_RXJS_SPEC, artifactKind: 'to-observable-search'},
-        normalizedScope,
-      );
-      const marbleFile = buildRxjsArtifactCode(
-        {...DEFAULT_RXJS_SPEC, artifactKind: 'marble-unit-test'},
-        normalizedScope,
-      );
-      downloadTextFile('catalog-search.store.ts', storeFile.code);
-      window.setTimeout(() => {
-        downloadTextFile('catalog-search.store.spec.ts', marbleFile.code);
-      }, 150);
-      return;
+  const renderStepWorkspace = () => {
+    switch (activeStep) {
+      case 8:
+        return (
+          <Passo8VercelAiStudio
+            nxScope={nxScope}
+            repoSlug={normalizedSlug}
+            steps={passo8Steps}
+            completedStepIds={completedByStep[8]}
+            percentage={progressByStep[8].percentage}
+            allDone={progressByStep[8].allDone}
+            onToggleStep={(id) => toggleStepItem(8, id)}
+          />
+        );
+      case 7:
+        return (
+          <Passo7RxjsStudio
+            nxScope={nxScope}
+            repoSlug={normalizedSlug}
+            steps={passo7Steps}
+            completedStepIds={completedByStep[7]}
+            percentage={progressByStep[7].percentage}
+            allDone={progressByStep[7].allDone}
+            onToggleStep={(id) => toggleStepItem(7, id)}
+          />
+        );
+      case 6:
+        return (
+          <Passo6ZodMockStudio
+            nxScope={nxScope}
+            repoSlug={normalizedSlug}
+            steps={passo6Steps}
+            completedStepIds={completedByStep[6]}
+            percentage={progressByStep[6].percentage}
+            allDone={progressByStep[6].allDone}
+            onToggleStep={(id) => toggleStepItem(6, id)}
+          />
+        );
+      case 5:
+        return (
+          <Passo5SupabaseStudio
+            nxScope={nxScope}
+            repoSlug={normalizedSlug}
+            steps={passo5Steps}
+            completedStepIds={completedByStep[5]}
+            percentage={progressByStep[5].percentage}
+            allDone={progressByStep[5].allDone}
+            onToggleStep={(id) => toggleStepItem(5, id)}
+          />
+        );
+      case 4:
+        return (
+          <Passo4NestStudio
+            nxScope={nxScope}
+            repoSlug={normalizedSlug}
+            steps={passo4Steps}
+            completedStepIds={completedByStep[4]}
+            percentage={progressByStep[4].percentage}
+            allDone={progressByStep[4].allDone}
+            onToggleStep={(id) => toggleStepItem(4, id)}
+          />
+        );
+      case 3:
+        return (
+          <Passo3AngularStudio
+            nxScope={nxScope}
+            repoSlug={normalizedSlug}
+            steps={passo3Steps}
+            completedStepIds={completedByStep[3]}
+            percentage={progressByStep[3].percentage}
+            allDone={progressByStep[3].allDone}
+            onToggleStep={(id) => toggleStepItem(3, id)}
+          />
+        );
+      case 2:
+        return (
+          <Passo2NxStudio
+            nxScope={nxScope}
+            repoSlug={normalizedSlug}
+            steps={passo2Steps}
+            completedStepIds={completedByStep[2]}
+            percentage={progressByStep[2].percentage}
+            allDone={progressByStep[2].allDone}
+            onNxScopeChange={setNxScope}
+            onToggleStep={(id) => toggleStepItem(2, id)}
+          />
+        );
+      case 1:
+        return (
+          <>
+            <RepoFilesStudio
+              config={config}
+              promptMarkdown={promptMarkdown}
+              readmeMarkdown={readmeMarkdown}
+              onConfigChange={setConfig}
+              onReset={handleResetStep1}
+            />
+            <GitStepChecklist
+              steps={gitSteps}
+              completedStepIds={completedByStep[1]}
+              percentage={progressByStep[1].percentage}
+              allDone={progressByStep[1].allDone}
+              onToggleStep={(id) => toggleStepItem(1, id)}
+            />
+          </>
+        );
     }
-
-    if (activeStep === 6) {
-      const schemaFile = buildZodMockArtifactCode(
-        {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'zod-schema'},
-        normalizedScope,
-      );
-      const mockRepoFile = buildZodMockArtifactCode(
-        {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'mock-repository'},
-        normalizedScope,
-      );
-      downloadTextFile('lesson.schema.ts', schemaFile.code);
-      window.setTimeout(() => {
-        downloadTextFile('zod-mock-lesson.repository.ts', mockRepoFile.code);
-      }, 150);
-      return;
-    }
-
-    if (activeStep === 5) {
-      const envTpl = buildSupabaseArtifactCode(
-        {...DEFAULT_SUPABASE_SPEC, artifactKind: 'env-template'},
-        normalizedScope,
-      );
-      const sqlMig = buildSupabaseArtifactCode(
-        {...DEFAULT_SUPABASE_SPEC, artifactKind: 'sql-migration'},
-        normalizedScope,
-      );
-      downloadTextFile('.env.example', envTpl.code);
-      window.setTimeout(() => {
-        downloadTextFile('20250101000000_init_learning_schema.sql', sqlMig.code);
-      }, 150);
-      return;
-    }
-
-    if (activeStep === 4) {
-      const domainPort = buildNestArtifactCode(
-        {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'domain-port'},
-        normalizedScope,
-      );
-      const controller = buildNestArtifactCode(
-        {...DEFAULT_NEST_CLI_SPEC, artifactKind: 'nest-controller'},
-        normalizedScope,
-      );
-      downloadTextFile('lesson.port.ts', domainPort.code);
-      window.setTimeout(() => {
-        downloadTextFile('lesson.controller.ts', controller.code);
-      }, 150);
-      return;
-    }
-
-    if (activeStep === 3) {
-      const appConfig = buildAngularArtifactCode(
-        {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'zoneless-config'},
-        normalizedScope,
-      );
-      const materialTheme = buildAngularArtifactCode(
-        {...DEFAULT_ANGULAR_CLI_SPEC, artifactKind: 'material-theme'},
-        normalizedScope,
-      );
-      downloadTextFile('app.config.ts', appConfig.code);
-      window.setTimeout(() => {
-        downloadTextFile('styles.scss', materialTheme.code);
-      }, 150);
-      return;
-    }
-
-    if (activeStep === 2) {
-      downloadTextFile('nx.json', buildNxJson());
-      window.setTimeout(() => {
-        downloadTextFile('tsconfig.base.json', buildTsConfigBase(normalizedScope));
-      }, 150);
-      window.setTimeout(() => {
-        downloadTextFile('eslint.config.mjs', buildEslintBoundariesConfig());
-      }, 300);
-      return;
-    }
-
-    downloadTextFile('PROMPT.md', promptMarkdown);
-    window.setTimeout(() => {
-      downloadTextFile('README.md', readmeMarkdown);
-    }, 150);
   };
 
   return (
@@ -458,96 +517,7 @@ export default function App() {
         />
 
         <div id="workspace-passo" className="scroll-mt-20">
-          {activeStep === 8 ? (
-            <Passo8VercelAiStudio
-              nxScope={nxScope}
-              repoSlug={normalizedSlug}
-              steps={passo8Steps}
-              completedStepIds={passo8CompletedIds}
-              percentage={step8Progress.percentage}
-              allDone={step8Progress.allDone}
-              onToggleStep={handleToggleStep8}
-            />
-          ) : activeStep === 7 ? (
-            <Passo7RxjsStudio
-              nxScope={nxScope}
-              repoSlug={normalizedSlug}
-              steps={passo7Steps}
-              completedStepIds={passo7CompletedIds}
-              percentage={step7Progress.percentage}
-              allDone={step7Progress.allDone}
-              onToggleStep={handleToggleStep7}
-            />
-          ) : activeStep === 6 ? (
-            <Passo6ZodMockStudio
-              nxScope={nxScope}
-              repoSlug={normalizedSlug}
-              steps={passo6Steps}
-              completedStepIds={passo6CompletedIds}
-              percentage={step6Progress.percentage}
-              allDone={step6Progress.allDone}
-              onToggleStep={handleToggleStep6}
-            />
-          ) : activeStep === 5 ? (
-            <Passo5SupabaseStudio
-              nxScope={nxScope}
-              repoSlug={normalizedSlug}
-              steps={passo5Steps}
-              completedStepIds={passo5CompletedIds}
-              percentage={step5Progress.percentage}
-              allDone={step5Progress.allDone}
-              onToggleStep={handleToggleStep5}
-            />
-          ) : activeStep === 4 ? (
-            <Passo4NestStudio
-              nxScope={nxScope}
-              repoSlug={normalizedSlug}
-              steps={passo4Steps}
-              completedStepIds={passo4CompletedIds}
-              percentage={step4Progress.percentage}
-              allDone={step4Progress.allDone}
-              onToggleStep={handleToggleStep4}
-            />
-          ) : activeStep === 3 ? (
-            <Passo3AngularStudio
-              nxScope={nxScope}
-              repoSlug={normalizedSlug}
-              steps={passo3Steps}
-              completedStepIds={passo3CompletedIds}
-              percentage={step3Progress.percentage}
-              allDone={step3Progress.allDone}
-              onToggleStep={handleToggleStep3}
-            />
-          ) : activeStep === 2 ? (
-            <Passo2NxStudio
-              nxScope={nxScope}
-              repoSlug={normalizedSlug}
-              steps={passo2Steps}
-              completedStepIds={passo2CompletedIds}
-              percentage={step2Progress.percentage}
-              allDone={step2Progress.allDone}
-              onNxScopeChange={setNxScope}
-              onToggleStep={handleToggleStep2}
-            />
-          ) : (
-            <>
-              <RepoFilesStudio
-                config={config}
-                promptMarkdown={promptMarkdown}
-                readmeMarkdown={readmeMarkdown}
-                onConfigChange={setConfig}
-                onReset={handleResetStep1}
-              />
-
-              <GitStepChecklist
-                steps={gitSteps}
-                completedStepIds={completedStepIds}
-                percentage={step1Progress.percentage}
-                allDone={step1Progress.allDone}
-                onToggleStep={handleToggleStep1}
-              />
-            </>
-          )}
+          {renderStepWorkspace()}
         </div>
 
         <DocsArchitectureHub />

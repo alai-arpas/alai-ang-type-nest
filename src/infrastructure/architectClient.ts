@@ -1,3 +1,9 @@
+/**
+ * Layer: Infrastructure (Client HTTP e utilità browser)
+ *
+ * Isola gli effetti collaterali del browser (`fetch` verso Express, download file, clipboard)
+ * così né `src/domain/` né i componenti devono conoscere questi dettagli implementativi.
+ */
 export interface ArchitectSource {
   title: string;
   uri: string;
