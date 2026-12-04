@@ -34,6 +34,12 @@ import {
   buildSupabaseArtifactCode,
   calculatePasso5Progress,
 } from './domain/supabaseStudio';
+import {
+  DEFAULT_ZOD_MOCK_SPEC,
+  buildPasso6Steps,
+  buildZodMockArtifactCode,
+  calculatePasso6Progress,
+} from './domain/zodMockStudio';
 import {downloadTextFile} from './infrastructure/architectClient';
 import {type ActiveStep, workspaceStorage} from './infrastructure/storage';
 import {AiArchitectAssistant} from './presentation/components/AiArchitectAssistant';
@@ -44,6 +50,7 @@ import {Passo2NxStudio} from './presentation/components/Passo2NxStudio';
 import {Passo3AngularStudio} from './presentation/components/Passo3AngularStudio';
 import {Passo4NestStudio} from './presentation/components/Passo4NestStudio';
 import {Passo5SupabaseStudio} from './presentation/components/Passo5SupabaseStudio';
+import {Passo6ZodMockStudio} from './presentation/components/Passo6ZodMockStudio';
 import {RepoFilesStudio} from './presentation/components/RepoFilesStudio';
 import {TopBar} from './presentation/components/TopBar';
 
@@ -66,6 +73,9 @@ export default function App() {
   const [passo5CompletedIds, setPasso5CompletedIds] = useState<string[]>(
     initial.passo5CompletedIds,
   );
+  const [passo6CompletedIds, setPasso6CompletedIds] = useState<string[]>(
+    initial.passo6CompletedIds,
+  );
 
   useEffect(() => {
     workspaceStorage.save({
@@ -76,6 +86,7 @@ export default function App() {
       passo3CompletedIds,
       passo4CompletedIds,
       passo5CompletedIds,
+      passo6CompletedIds,
       activeStep,
     });
   }, [
@@ -86,6 +97,7 @@ export default function App() {
     passo3CompletedIds,
     passo4CompletedIds,
     passo5CompletedIds,
+    passo6CompletedIds,
     activeStep,
   ]);
 
@@ -135,16 +147,27 @@ export default function App() {
     [passo5CompletedIds, passo5Steps],
   );
 
+  const passo6Steps = useMemo(
+    () => buildPasso6Steps(normalizedScope, normalizedSlug),
+    [normalizedScope, normalizedSlug],
+  );
+  const step6Progress = useMemo(
+    () => calculatePasso6Progress(passo6CompletedIds, passo6Steps),
+    [passo6CompletedIds, passo6Steps],
+  );
+
   const activeProgress =
-    activeStep === 5
-      ? step5Progress
-      : activeStep === 4
-        ? step4Progress
-        : activeStep === 3
-          ? step3Progress
-          : activeStep === 2
-            ? step2Progress
-            : step1Progress;
+    activeStep === 6
+      ? step6Progress
+      : activeStep === 5
+        ? step5Progress
+        : activeStep === 4
+          ? step4Progress
+          : activeStep === 3
+            ? step3Progress
+            : activeStep === 2
+              ? step2Progress
+              : step1Progress;
 
   const handleToggleStep1 = (stepId: string) => {
     setCompletedStepIds((prev) =>
@@ -176,12 +199,26 @@ export default function App() {
     );
   };
 
+  const handleToggleStep6 = (stepId: string) => {
+    setPasso6CompletedIds((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
+    );
+  };
+
   const handleResetStep1 = () => {
     setConfig(DEFAULT_REPO_CONFIG);
     setCompletedStepIds([]);
   };
 
   const handlePrimaryDownload = () => {
+    if (activeStep === 6) {
+      const schemaFile = buildZodMockArtifactCode(
+        {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'zod-schema'},
+        normalizedScope,
+      );
+      downloadTextFile('lesson.schema.ts', schemaFile.code);
+      return;
+    }
     if (activeStep === 5) {
       const envTpl = buildSupabaseArtifactCode(
         {...DEFAULT_SUPABASE_SPEC, artifactKind: 'env-template'},
@@ -214,6 +251,22 @@ export default function App() {
   };
 
   const handleSecondaryDownload = () => {
+    if (activeStep === 6) {
+      const schemaFile = buildZodMockArtifactCode(
+        {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'zod-schema'},
+        normalizedScope,
+      );
+      const mockRepoFile = buildZodMockArtifactCode(
+        {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'mock-repository'},
+        normalizedScope,
+      );
+      downloadTextFile('lesson.schema.ts', schemaFile.code);
+      window.setTimeout(() => {
+        downloadTextFile('zod-mock-lesson.repository.ts', mockRepoFile.code);
+      }, 150);
+      return;
+    }
+
     if (activeStep === 5) {
       const envTpl = buildSupabaseArtifactCode(
         {...DEFAULT_SUPABASE_SPEC, artifactKind: 'env-template'},
@@ -298,7 +351,17 @@ export default function App() {
         />
 
         <div id="workspace-passo" className="scroll-mt-20">
-          {activeStep === 5 ? (
+          {activeStep === 6 ? (
+            <Passo6ZodMockStudio
+              nxScope={nxScope}
+              repoSlug={normalizedSlug}
+              steps={passo6Steps}
+              completedStepIds={passo6CompletedIds}
+              percentage={step6Progress.percentage}
+              allDone={step6Progress.allDone}
+              onToggleStep={handleToggleStep6}
+            />
+          ) : activeStep === 5 ? (
             <Passo5SupabaseStudio
               nxScope={nxScope}
               repoSlug={normalizedSlug}
@@ -369,7 +432,7 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6">
           <p>
             ArchStack Studio · Repository {config.githubUsername}/{normalizedSlug} · Passo{' '}
-            {activeStep} di 7
+            {activeStep} di 8
           </p>
           <p>Fonti ufficiali verificate · DDD &amp; Clean Architecture</p>
         </div>

@@ -1,6 +1,6 @@
 # ArchStack Studio — Repository Base (`alai-arpas/alai-ang-type-nest`)
 
-Repository base su GitHub ([`alai-arpas/alai-ang-type-nest`](https://github.com/alai-arpas/alai-ang-type-nest), branch `main`) per costruire passo dopo passo una piattaforma di apprendimento su **Angular**, **Angular Material**, **NestJS**, **Supabase (PostgreSQL)**, **Nx Monorepo**, **RxJS & Signals**, **TypeScript**, **GitHub** e **Vercel**, basata su **DDD & Clean Architecture**.
+Repository base su GitHub ([`alai-arpas/alai-ang-type-nest`](https://github.com/alai-arpas/alai-ang-type-nest), branch `main`) per costruire passo dopo passo una piattaforma di apprendimento su **Angular**, **Angular Material**, **NestJS**, **Zod**, **Supabase (PostgreSQL)**, **Nx Monorepo**, **RxJS & Signals**, **TypeScript**, **GitHub** e **Vercel**, basata su **DDD & Clean Architecture**.
 
 In questa **Fase 1** i file fondativi del repository sono:
 - [`PROMPT.md`](./PROMPT.md) — Il prompt architetturale master per Google AI Studio e Antigravity.
@@ -23,6 +23,7 @@ Tutte le scelte tecniche e i tutorial del progetto fanno riferimento esclusivame
 | **TypeScript** | Linguaggio condiviso con strict type-checking | [https://www.typescriptlang.org/docs/](https://www.typescriptlang.org/docs/) |
 | **Vercel** | Deployment continuo da monorepo GitHub | [https://vercel.com/docs](https://vercel.com/docs) |
 | **GitHub** | Versionamento Git, Pull Request e CI/CD | [https://docs.github.com](https://docs.github.com) |
+| **Zod** | Validazione schema runtime TypeScript-first e Mock Repository | [https://zod.dev](https://zod.dev) |
 | **Google AI Studio / Gemini** | Prototipazione e strumenti AI integrati (`@google/genai`) | [https://ai.google.dev/gemini-api/docs](https://ai.google.dev/gemini-api/docs) |
 
 ---
@@ -84,7 +85,7 @@ npx nx run-many -t lint test build
 
 ---
 
-## Passo 5 (Attuale): Database Relazionale Supabase (Piano Free, Migrazioni & RLS)
+## Passo 5 (Completato): Database Relazionale Supabase (Piano Free, Migrazioni & RLS)
 
 Le variabili di connessione sono già predisposte come segnaposto in [`.env.example`](./.env.example) (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_POOLER_URL`, `SUPABASE_DB_DIRECT_URL`). Quando creerai il progetto Supabase Free potrai compilare `.env` locale (ignorato da Git) o i Secrets di Vercel senza modificare il codice del dominio:
 
@@ -99,12 +100,26 @@ npx supabase migration new enable_rls_policies
 
 ---
 
+## Passo 6 (Attuale): Schema Zod, Mock Repository & Dependency Injection
+
+Per rendere la base dati completamente sostituibile (sviluppo offline e test rapidi senza database esterno), il contratto dei dati è definito con **Zod** in `@alai/domain` e iniettato tramite **Dependency Injection** (`DB_DRIVER=mock|supabase`):
+
+```bash
+npm install zod
+DB_DRIVER=mock npx nx run-many -t lint test build
+# Quando il DB Supabase Free sarà attivo, basterà cambiare la variabile d'ambiente:
+# DB_DRIVER=supabase npx nx serve api
+```
+
+---
+
 ## Roadmap Progressiva (Un Passo alla Volta)
 
 1. **Passo 1 — Repository Base (`alai-arpas/alai-ang-type-nest`) [Completato]**: `PROMPT.md`, `README.md` e fonti ufficiali.
 2. **Passo 2 — Monorepo Nx & TypeScript [Completato]**: workspace Nx, `tsconfig.base.json` strict e `@nx/enforce-module-boundaries`.
 3. **Passo 3 — Frontend Angular & Material [Completato]**: app Angular standalone/Zoneless via CLI, Angular Material M3 e Angular Signals (RxJS solo per stream asincroni).
 4. **Passo 4 — Backend NestJS [Completato]**: creazione app API `apps/api` nel monorepo con porte condivise in `@alai/domain`, Custom Providers DI e unit test isolati.
-5. **Passo 5 — Database Supabase (PostgreSQL Free) [Attuale]**: variabili di connessione predisposte in `.env.example`, migrazioni SQL normalizzate, Row Level Security e adapter Repository con fallback `InMemory`.
-6. **Passo 6 — Signals vs RxJS & Tutorial**: integrazione reattiva guidata con Signals di default e RxJS solo per stream asincroni.
-7. **Passo 7 — Deployment su Vercel & AI Workflow**: deploy continuo da GitHub e flussi assistiti con Google AI Studio e Antigravity.
+5. **Passo 5 — Database Supabase (PostgreSQL Free) [Completato]**: variabili di connessione predisposte in `.env.example`, migrazioni SQL normalizzate, Row Level Security e adapter Repository.
+6. **Passo 6 — Schema Zod, Mock Repository & DI [Attuale]**: validazione runtime con Zod, `ZodMockLessonRepository` sostituibile a Supabase tramite `DB_DRIVER=mock|supabase` e contract test condivisi.
+7. **Passo 7 — Signals vs RxJS & Tutorial**: integrazione reattiva guidata con Signals di default e RxJS solo per stream asincroni.
+8. **Passo 8 — Deployment su Vercel & AI Workflow**: deploy continuo da GitHub e flussi assistiti con Google AI Studio e Antigravity.

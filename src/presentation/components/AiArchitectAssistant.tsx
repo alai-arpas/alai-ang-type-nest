@@ -10,9 +10,9 @@ interface AiArchitectAssistantProps {
 }
 
 const STARTER_QUESTIONS = [
-  'Qual è la differenza tra SUPABASE_DB_POOLER_URL (6543) e SUPABASE_DB_DIRECT_URL (5432) sul piano Free?',
-  'Come verifico che le policy Row Level Security su user_lesson_progress impediscano accessi incrociati?',
-  'Come collegare SupabaseLessonRepository in NestJS usando solo variabili ambiente senza modificare il Domain?',
+  'Come uso z.infer<typeof LessonEntitySchema> per condividere i tipi tra Angular, NestJS e ZodMockLessonRepository?',
+  'Come configuro useFactory in NestJS per scambiare ZodMockLessonRepository e SupabaseLessonRepository tramite DB_DRIVER?',
+  'Come strutturo una suite di Contract Test condivisa che garantisca la sostituibilità del database?',
 ];
 
 export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps) {
@@ -59,9 +59,9 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
           AI Senior Architect su fonti ufficiali
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Chiedi una revisione delle migrazioni SQL PostgreSQL, delle policy Row Level Security o
-          delle variabili ambiente per Supabase Free del Passo 5. Il backend interroga Gemini con
-          ricerca ancorata alla documentazione ufficiale.
+          Chiedi una revisione degli schemi Zod, del Mock Repository sostituibile a Supabase o dei
+          Custom Provider DI del Passo 6. Il backend interroga Gemini con ricerca ancorata alla
+          documentazione ufficiale.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -93,7 +93,7 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
                 setQuestion(e.target.value);
                 if (validationError) setValidationError(null);
               }}
-              placeholder="Es. Come applico le migrazioni SQL al progetto Supabase Free appena creato?"
+              placeholder="Es. Come testo un Use Case NestJS iniettando ZodMockLessonRepository?"
               className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
             <button

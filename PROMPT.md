@@ -22,8 +22,8 @@ Creare una piattaforma dedicata all'apprendimento progressivo delle tecnologie d
 
 ## Vincoli Architetturali a Lungo Termine
 1. **Solo Fonti Ufficiali**: utilizza esclusivamente i siti ufficiali come fonti primarie per la documentazione tecnica (nessun blog non verificato o pattern obsoleti).
-2. **DDD & Clean Architecture**: separa rigorosamente `domain` (logica pura e porte, zero dipendenze framework), `application` (casi d'uso e orchestrazione), `infrastructure` (adapter database/HTTP) e `presentation` (UI).
-3. **Manutenibilità e Testabilità**: ogni regola di dominio deve essere isolata e coperta da unit test deterministici e veloci.
+2. **DDD & Clean Architecture**: separa rigorosamente `domain` (logica pura e porte, zero dipendenze framework), `application` (casi d'uso e orchestrazione), `infrastructure` (adapter database/mock HTTP) e `presentation` (UI).
+3. **Manutenibilità, Validazione Zod e Testabilità**: definisci gli schemi runtime con **Zod** (`zod.dev`) come fonte unica di verità e rendi il database sostituibile via **Dependency Injection** (`ZodMockLessonRepository` ↔ `SupabaseLessonRepository`) con contract test deterministici e veloci.
 4. **TypeScript Strict**: tipizzazione rigorosa condivisa nel monorepo tramite librerie `libs/` Nx.
 5. **Angular Signals di Default + RxJS Mirato**: usa Angular Signals (`signal`, `computed`, `input`, `output`) per stato sincrono e derivato; integra **RxJS** solo dove gestisce stream asincroni complessi (debounce, cancellazione richieste con `switchMap`, WebSocket/SSE) collegandolo con `toSignal()`.
 6. **Angular CLI & Angular Material**: genera componenti e servizi in modo modulare tramite CLI e utilizza Angular Material per uno stile moderno e accessibile.
@@ -37,6 +37,7 @@ Procedi **un passo alla volta** senza saltare configurazioni, verificando ogni f
 - **Passo 2 (Completato)**: Inizializzazione Monorepo Nx + configurazione TypeScript strict e regole `@nx/enforce-module-boundaries`.
 - **Passo 3 (Completato)**: Applicazione frontend Angular Standalone/Zoneless con Angular CLI, Angular Material M3 e Angular Signals.
 - **Passo 4 (Completato)**: Applicazione backend NestJS nel monorepo + contratti condivisi in `libs/domain` e unit test isolati.
-- **Passo 5 (Attuale)**: Schema relazionale Supabase Free (PostgreSQL, migrazioni SQL, RLS e variabili di connessione predisposte in `.env.example` pronte per l'attivazione finale).
-- **Passo 6**: Laboratorio pratico Signals vs RxJS e tutorial interattivi da fonti ufficiali.
-- **Passo 7**: Pipeline GitHub + deployment continuo su Vercel.
+- **Passo 5 (Completato)**: Schema relazionale Supabase Free (PostgreSQL, migrazioni SQL, RLS e variabili di connessione predisposte in `.env.example` pronte per l'attivazione finale).
+- **Passo 6 (Attuale)**: Schema **Zod**, `ZodMockLessonRepository` sostituibile a Supabase tramite **Dependency Injection** (`DB_DRIVER=mock|supabase`) e Contract Test condivisi.
+- **Passo 7**: Laboratorio pratico Signals vs RxJS e tutorial interattivi da fonti ufficiali.
+- **Passo 8**: Pipeline GitHub + deployment continuo su Vercel.

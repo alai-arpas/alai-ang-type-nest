@@ -108,6 +108,14 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     host: 'docs.github.com',
   },
   {
+    id: 'zod',
+    technology: 'Zod',
+    category: 'backend',
+    role: 'Validazione schema runtime TypeScript-first e contratti condivisi Domain/Mock',
+    url: 'https://zod.dev',
+    host: 'zod.dev',
+  },
+  {
     id: 'google-ai-studio',
     technology: 'Google AI Studio / Gemini API',
     category: 'ai',
@@ -155,11 +163,19 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     title: 'Database Relazionale Supabase (PostgreSQL)',
     summary:
       'Variabili Free-tier predisposte in .env.example, schema relazionale normalizzato, migrazioni SQL versionate, Row Level Security e adapter Repository.',
-    status: 'active',
+    status: 'completed',
     technologies: ['Supabase', 'PostgreSQL', 'RLS'],
   },
   {
     step: 6,
+    title: 'Schema Zod, Mock Repository & Dependency Injection',
+    summary:
+      'Validazione runtime con Zod in libs/domain, ZodMockLessonRepository sostituibile a Supabase via DI (DB_DRIVER=mock|supabase) e contract test veloci.',
+    status: 'active',
+    technologies: ['Zod', 'Clean Architecture', 'Dependency Injection'],
+  },
+  {
+    step: 7,
     title: 'Stream Asincroni con RxJS & Interop Signals',
     summary:
       'Integrazione selettiva di RxJS per ricerche debounced, cancellation e stream real-time collegati via toSignal().',
@@ -167,7 +183,7 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     technologies: ['RxJS', 'Angular Signals'],
   },
   {
-    step: 7,
+    step: 8,
     title: 'Deployment Continuo Vercel & Flusso AI',
     summary:
       'Collegamento GitHub -> Vercel per il monorepo e utilizzo quotidiano di Google AI Studio e Antigravity.',
@@ -216,6 +232,7 @@ export function isOfficialUrl(url: string): boolean {
     'vercel.com',
     'docs.github.com',
     'ai.google.dev',
+    'zod.dev',
   ];
   try {
     const parsed = new URL(url);
@@ -246,9 +263,9 @@ Costruire **${name}**, un'applicazione dedicata all'apprendimento progressivo de
 Tutti i tutorial e la documentazione tecnica devono essere consultabili direttamente nell'app.
 
 ## Regole Non Negoziabili (Lungo Periodo)
-1. **Solo Documentazione Ufficiale**: cita e usa esclusivamente fonti primarie ufficiali (\`angular.dev\`, \`material.angular.dev\`, \`docs.nestjs.com\`, \`supabase.com/docs\`, \`nx.dev/docs\`, \`rxjs.dev\`, \`typescriptlang.org\`, \`vercel.com/docs\`, \`docs.github.com\`, \`ai.google.dev\`).
-2. **DDD & Clean Architecture**: separa rigorosamente \`domain\` (logica pura senza import del framework), \`application\` (casi d'uso), \`infrastructure\` (adapter Supabase/HTTP) e \`presentation\` (UI).
-3. **Manutenibilità e Testabilità**: ogni regola di business va isolata e verificata con unit test rapidi e deterministici.
+1. **Solo Documentazione Ufficiale**: cita e usa esclusivamente fonti primarie ufficiali (\`angular.dev\`, \`material.angular.dev\`, \`docs.nestjs.com\`, \`supabase.com/docs\`, \`zod.dev\`, \`nx.dev/docs\`, \`rxjs.dev\`, \`typescriptlang.org\`, \`vercel.com/docs\`, \`docs.github.com\`, \`ai.google.dev\`).
+2. **DDD & Clean Architecture**: separa rigorosamente \`domain\` (logica pura senza import del framework), \`application\` (casi d'uso), \`infrastructure\` (adapter Supabase/Mock HTTP) e \`presentation\` (UI).
+3. **Manutenibilità, Validazione Zod e Testabilità**: definisci gli schemi con **Zod** come fonte unica di verità e rendi il database sostituibile via **Dependency Injection** (\`ZodMockLessonRepository\` ↔ \`SupabaseLessonRepository\`) con contract test rapidi e deterministici.
 4. **TypeScript Strict**: mantieni \`strict: true\` e condividi i contratti tramite librerie Nx.
 5. **Angular Signals prima di RxJS**: utilizza Angular Signals (\`signal\`, \`computed\`, \`input\`, \`output\`) per stato sincrono e derivato; integra **RxJS** solo per stream asincroni complessi (debounce, cancellation con \`switchMap\`, WebSocket/SSE) con \`toSignal()\`.
 6. **Angular CLI & Angular Material**: genera moduli, componenti e servizi con Angular CLI e costruisci l'interfaccia con Angular Material.
@@ -256,13 +273,14 @@ Tutti i tutorial e la documentazione tecnica devono essere consultabili direttam
 
 ## Metodo Operativo (Un Passo alla Volta)
 Procedi in modo incrementale, senza saltare verifiche:
-- **Passo 1 (Attuale)**: Repository base GitHub contenente solo \`PROMPT.md\` e \`README.md\`.
+- **Passo 1**: Repository base GitHub contenente \`PROMPT.md\` e \`README.md\`.
 - **Passo 2**: Inizializzazione Monorepo Nx + TypeScript strict + Module Boundaries.
 - **Passo 3**: Frontend Angular via CLI + Angular Material.
 - **Passo 4**: Backend NestJS + librerie condivise DDD.
 - **Passo 5**: Schema relazionale Supabase PostgreSQL + migrazioni + RLS.
-- **Passo 6**: Pattern reattivi Signals + RxJS + tutorial interattivi.
-- **Passo 7**: CI/CD GitHub e deployment su Vercel.
+- **Passo 6 (Attuale)**: Schema Zod, Mock Repository sostituibile e Dependency Injection per testabilità.
+- **Passo 7**: Pattern reattivi Signals + RxJS + tutorial interattivi.
+- **Passo 8**: CI/CD GitHub e deployment su Vercel.
 `;
 }
 
@@ -308,8 +326,9 @@ ls -la PROMPT.md README.md
 3. **Passo 3**: Setup Angular CLI + Angular Material.
 4. **Passo 4**: Setup NestJS API nel monorepo con Clean Architecture.
 5. **Passo 5**: Setup Supabase PostgreSQL, migrazioni e Row Level Security.
-6. **Passo 6**: Signals di default + RxJS solo per stream asincroni.
-7. **Passo 7**: Deployment continuo su Vercel.
+6. **Passo 6**: Schema Zod, Mock Repository sostituibile e Dependency Injection per test rapidi.
+7. **Passo 7**: Signals di default + RxJS solo per stream asincroni.
+8. **Passo 8**: Deployment continuo su Vercel.
 `;
 }
 

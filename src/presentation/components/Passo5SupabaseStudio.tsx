@@ -571,7 +571,7 @@ export function Passo5SupabaseStudio({
                 <p className="mt-1 text-sm text-emerald-800">
                   Quando vorrai attivare il database reale ti basterà fornirmi le variabili finali;
                   intanto dimmi pure quando passare al{' '}
-                  <strong>Passo 6 (Stream Asincroni RxJS &amp; Interop Signals)</strong>.
+                  <strong>Passo 6 (Schema Zod, Mock Repository &amp; Dependency Injection)</strong>.
                 </p>
               </div>
             </div>

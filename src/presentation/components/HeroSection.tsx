@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {ArrowDown, Download, Layers} from 'lucide-react';
+import {OFFICIAL_SOURCES} from '../../domain/repoBlueprint';
 import type {ActiveStep} from '../../infrastructure/storage';
 
 interface HeroSectionProps {
@@ -69,6 +70,15 @@ const HERO_COPY: Record<
     metricLabel: 'Database & Policy',
     metricValue: 'SQL + RLS',
   },
+  6: {
+    headline: 'Schema Zod, Mock sostitutivo di Supabase e Dependency Injection',
+    description:
+      'Definiamo gli schemi runtime con Zod in @alai/domain e creiamo ZodMockLessonRepository intercambiabile con Supabase tramite Dependency Injection (DB_DRIVER=mock|supabase), per test rapidi e zero dipendenze esterne.',
+    primaryCta: 'Apri studio Zod & DI',
+    secondaryCta: 'Scarica Schema & Mock',
+    metricLabel: 'Contratti & Test',
+    metricValue: 'Zod + DI',
+  },
 };
 
 export function HeroSection({
@@ -89,7 +99,7 @@ export function HeroSection({
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-                <span>Passo {activeStep} di 7</span>
+                <span>Passo {activeStep} di 8</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono text-slate-700">alai-arpas/alai-ang-type-nest</span>
                 <span aria-hidden="true">·</span>
@@ -175,6 +185,19 @@ export function HeroSection({
                 >
                   5 · Supabase
                 </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStep === 6}
+                  onClick={() => onSelectStep(6)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeStep === 6
+                      ? 'bg-white text-slate-950 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  6 · Zod Mock
+                </button>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -207,7 +230,7 @@ export function HeroSection({
               <div className="min-w-0">
                 <p className="text-xs text-slate-500">Fonti ufficiali</p>
                 <p className="mt-1 font-mono text-sm font-semibold text-slate-950 tabular-nums whitespace-nowrap sm:text-xl">
-                  10 siti
+                  {OFFICIAL_SOURCES.length} siti
                 </p>
               </div>
               <div className="min-w-0">
