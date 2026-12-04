@@ -9,6 +9,7 @@ In questo repository trovi i file fondativi e la documentazione architetturale:
   - [01. Relazione tra App AI Studio, GitHub e Monorepo Target](./docs/01-relazione-app-e-github.md)
   - [02. Architettura C4 — App Attuale (`ArchStack Studio`)](./docs/02-architettura-c4-attuale.md)
   - [03. Architettura C4 — Monorepo Target (Nx, Angular, NestJS, Zod, Supabase)](./docs/03-architettura-c4-target-monorepo.md)
+  - [04. Scelte Tecnologiche della Palestra (`ArchStack Studio`)](./docs/04-scelte-tecnologiche-palestra.md)
 
 ---
 

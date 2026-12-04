@@ -3,6 +3,7 @@ import {BookOpen, Check, Code2, Copy, Download, ExternalLink, Eye} from 'lucide-
 import doc01Raw from '../../../docs/01-relazione-app-e-github.md?raw';
 import doc02Raw from '../../../docs/02-architettura-c4-attuale.md?raw';
 import doc03Raw from '../../../docs/03-architettura-c4-target-monorepo.md?raw';
+import doc04Raw from '../../../docs/04-scelte-tecnologiche-palestra.md?raw';
 import docIndexRaw from '../../../docs/README.md?raw';
 import {
   DOCS_MANIFEST,
@@ -18,6 +19,7 @@ const RAW_DOCS_MAP: Record<DocId, string> = {
   'relazione-github': doc01Raw,
   'c4-attuale': doc02Raw,
   'c4-target': doc03Raw,
+  'scelte-palestra': doc04Raw,
   'docs-index': docIndexRaw,
 };
 
@@ -133,7 +135,7 @@ export function DocsArchitectureHub() {
             </p>
           </div>
           <p className="font-mono text-xs text-slate-500 whitespace-nowrap shrink-0">
-            4 documenti · 7 diagrammi Mermaid/C4
+            5 documenti · 8 diagrammi Mermaid/C4
           </p>
         </div>
 
@@ -141,7 +143,7 @@ export function DocsArchitectureHub() {
         <div
           role="tablist"
           aria-label="Documenti architetturali in docs/"
-          className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
         >
           {DOCS_MANIFEST.map((doc) => {
             const active = doc.id === activeDocId;

@@ -1,4 +1,9 @@
-export type DocId = 'relazione-github' | 'c4-attuale' | 'c4-target' | 'docs-index';
+export type DocId =
+  | 'relazione-github'
+  | 'c4-attuale'
+  | 'c4-target'
+  | 'scelte-palestra'
+  | 'docs-index';
 
 export interface DocMeta {
   id: DocId;
@@ -19,7 +24,7 @@ export const DOCS_MANIFEST: DocMeta[] = [
     filename: 'docs/01-relazione-app-e-github.md',
     summary:
       'Chiarisce la sincronizzazione manuale con GitHub sync e la differenza tra ArchStack Studio e il Monorepo Target Nx.',
-    diagramSummary: '1 diagramma flusso sync',
+    diagramSummary: '1 flusso',
   },
   {
     id: 'c4-attuale',
@@ -29,7 +34,7 @@ export const DOCS_MANIFEST: DocMeta[] = [
     filename: 'docs/02-architettura-c4-attuale.md',
     summary:
       'Modello C4 completo (Context, Container, Component) del codice eseguito oggi in questo repository.',
-    diagramSummary: '3 diagrammi C4 (L1–L3)',
+    diagramSummary: '3 C4 (L1–L3)',
   },
   {
     id: 'c4-target',
@@ -39,7 +44,17 @@ export const DOCS_MANIFEST: DocMeta[] = [
     filename: 'docs/03-architettura-c4-target-monorepo.md',
     summary:
       'Modello C4 completo dell’architettura target dei Passi 1–8 e dello switch DI Mock ↔ Supabase Free.',
-    diagramSummary: '3 diagrammi C4 (L1–L3)',
+    diagramSummary: '3 C4 (L1–L3)',
+  },
+  {
+    id: 'scelte-palestra',
+    code: '04',
+    shortTitle: 'Stack Palestra',
+    title: 'Scelte Tecnologiche della Palestra (ArchStack Studio)',
+    filename: 'docs/04-scelte-tecnologiche-palestra.md',
+    summary:
+      'Perché la palestra usa React 19, Express, TypeScript strict, Zod e Mermaid mantenendo tutto snello.',
+    diagramSummary: '1 diagramma',
   },
   {
     id: 'docs-index',
@@ -254,6 +269,7 @@ export function resolveRelativeDocLink(href: string): DocId | null {
   if (href.includes('01-relazione-app-e-github.md')) return 'relazione-github';
   if (href.includes('02-architettura-c4-attuale.md')) return 'c4-attuale';
   if (href.includes('03-architettura-c4-target-monorepo.md')) return 'c4-target';
+  if (href.includes('04-scelte-tecnologiche-palestra.md')) return 'scelte-palestra';
   if (href.includes('README.md')) return 'docs-index';
   return null;
 }
