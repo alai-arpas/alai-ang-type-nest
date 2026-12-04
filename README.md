@@ -2,9 +2,13 @@
 
 Repository base su GitHub ([`alai-arpas/alai-ang-type-nest`](https://github.com/alai-arpas/alai-ang-type-nest), branch `main`) per costruire passo dopo passo una piattaforma di apprendimento su **Angular**, **Angular Material**, **NestJS**, **Zod**, **Supabase (PostgreSQL)**, **Nx Monorepo**, **RxJS & Signals**, **TypeScript**, **GitHub** e **Vercel**, basata su **DDD & Clean Architecture**.
 
-In questa **Fase 1** i file fondativi del repository sono:
+In questo repository trovi i file fondativi e la documentazione architetturale:
 - [`PROMPT.md`](./PROMPT.md) — Il prompt architetturale master per Google AI Studio e Antigravity.
-- [`README.md`](./README.md) — Questo documento con i collegamenti verificati alla documentazione ufficiale e la roadmap incrementale.
+- [`README.md`](./README.md) — Collegamenti verificati alla documentazione ufficiale e roadmap incrementale in 8 passi.
+- [`docs/`](./docs/README.md) — Documentazione architetturale completa con **diagrammi C4 (Context, Container, Component)** e chiarimento sul rapporto tra **Google AI Studio**, **GitHub** e il **Monorepo Target Nx**:
+  - [01. Relazione tra App AI Studio, GitHub e Monorepo Target](./docs/01-relazione-app-e-github.md)
+  - [02. Architettura C4 — App Attuale (`ArchStack Studio`)](./docs/02-architettura-c4-attuale.md)
+  - [03. Architettura C4 — Monorepo Target (Nx, Angular, NestJS, Zod, Supabase)](./docs/03-architettura-c4-target-monorepo.md)
 
 ---
 
