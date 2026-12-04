@@ -41,6 +41,12 @@ import {
   calculatePasso7Progress,
 } from './domain/rxjsInteropStudio';
 import {
+  DEFAULT_VERCEL_SPEC,
+  buildPasso8Steps,
+  buildVercelArtifactCode,
+  calculatePasso8Progress,
+} from './domain/vercelAiStudio';
+import {
   DEFAULT_ZOD_MOCK_SPEC,
   buildPasso6Steps,
   buildZodMockArtifactCode,
@@ -58,6 +64,7 @@ import {Passo4NestStudio} from './presentation/components/Passo4NestStudio';
 import {Passo5SupabaseStudio} from './presentation/components/Passo5SupabaseStudio';
 import {Passo6ZodMockStudio} from './presentation/components/Passo6ZodMockStudio';
 import {Passo7RxjsStudio} from './presentation/components/Passo7RxjsStudio';
+import {Passo8VercelAiStudio} from './presentation/components/Passo8VercelAiStudio';
 import {RepoFilesStudio} from './presentation/components/RepoFilesStudio';
 import {TopBar} from './presentation/components/TopBar';
 
@@ -86,6 +93,9 @@ export default function App() {
   const [passo7CompletedIds, setPasso7CompletedIds] = useState<string[]>(
     initial.passo7CompletedIds,
   );
+  const [passo8CompletedIds, setPasso8CompletedIds] = useState<string[]>(
+    initial.passo8CompletedIds,
+  );
 
   useEffect(() => {
     workspaceStorage.save({
@@ -98,6 +108,7 @@ export default function App() {
       passo5CompletedIds,
       passo6CompletedIds,
       passo7CompletedIds,
+      passo8CompletedIds,
       activeStep,
     });
   }, [
@@ -110,6 +121,7 @@ export default function App() {
     passo5CompletedIds,
     passo6CompletedIds,
     passo7CompletedIds,
+    passo8CompletedIds,
     activeStep,
   ]);
 
@@ -177,20 +189,28 @@ export default function App() {
     [passo7CompletedIds, passo7Steps],
   );
 
+  const passo8Steps = useMemo(() => buildPasso8Steps(normalizedSlug), [normalizedSlug]);
+  const step8Progress = useMemo(
+    () => calculatePasso8Progress(passo8CompletedIds, passo8Steps),
+    [passo8CompletedIds, passo8Steps],
+  );
+
   const activeProgress =
-    activeStep === 7
-      ? step7Progress
-      : activeStep === 6
-        ? step6Progress
-        : activeStep === 5
-          ? step5Progress
-          : activeStep === 4
-            ? step4Progress
-            : activeStep === 3
-              ? step3Progress
-              : activeStep === 2
-                ? step2Progress
-                : step1Progress;
+    activeStep === 8
+      ? step8Progress
+      : activeStep === 7
+        ? step7Progress
+        : activeStep === 6
+          ? step6Progress
+          : activeStep === 5
+            ? step5Progress
+            : activeStep === 4
+              ? step4Progress
+              : activeStep === 3
+                ? step3Progress
+                : activeStep === 2
+                  ? step2Progress
+                  : step1Progress;
 
   const handleToggleStep1 = (stepId: string) => {
     setCompletedStepIds((prev) =>
@@ -234,12 +254,27 @@ export default function App() {
     );
   };
 
+  const handleToggleStep8 = (stepId: string) => {
+    setPasso8CompletedIds((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
+    );
+  };
+
   const handleResetStep1 = () => {
     setConfig(DEFAULT_REPO_CONFIG);
     setCompletedStepIds([]);
   };
 
   const handlePrimaryDownload = () => {
+    if (activeStep === 8) {
+      const vercelJson = buildVercelArtifactCode(
+        {...DEFAULT_VERCEL_SPEC, artifactKind: 'vercel-json'},
+        normalizedScope,
+        normalizedSlug,
+      );
+      downloadTextFile('vercel.json', vercelJson.code);
+      return;
+    }
     if (activeStep === 7) {
       const storeFile = buildRxjsArtifactCode(
         {...DEFAULT_RXJS_SPEC, artifactKind: 'to-observable-search'},
@@ -288,6 +323,24 @@ export default function App() {
   };
 
   const handleSecondaryDownload = () => {
+    if (activeStep === 8) {
+      const vercelJson = buildVercelArtifactCode(
+        {...DEFAULT_VERCEL_SPEC, artifactKind: 'vercel-json'},
+        normalizedScope,
+        normalizedSlug,
+      );
+      const ciYaml = buildVercelArtifactCode(
+        {...DEFAULT_VERCEL_SPEC, artifactKind: 'github-ci'},
+        normalizedScope,
+        normalizedSlug,
+      );
+      downloadTextFile('vercel.json', vercelJson.code);
+      window.setTimeout(() => {
+        downloadTextFile('ci.yml', ciYaml.code);
+      }, 150);
+      return;
+    }
+
     if (activeStep === 7) {
       const storeFile = buildRxjsArtifactCode(
         {...DEFAULT_RXJS_SPEC, artifactKind: 'to-observable-search'},
@@ -404,7 +457,17 @@ export default function App() {
         />
 
         <div id="workspace-passo" className="scroll-mt-20">
-          {activeStep === 7 ? (
+          {activeStep === 8 ? (
+            <Passo8VercelAiStudio
+              nxScope={nxScope}
+              repoSlug={normalizedSlug}
+              steps={passo8Steps}
+              completedStepIds={passo8CompletedIds}
+              percentage={step8Progress.percentage}
+              allDone={step8Progress.allDone}
+              onToggleStep={handleToggleStep8}
+            />
+          ) : activeStep === 7 ? (
             <Passo7RxjsStudio
               nxScope={nxScope}
               repoSlug={normalizedSlug}

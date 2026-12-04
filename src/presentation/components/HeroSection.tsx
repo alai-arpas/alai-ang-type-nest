@@ -88,6 +88,15 @@ const HERO_COPY: Record<
     metricLabel: 'Reattività Async',
     metricValue: 'RxJS + Sig',
   },
+  8: {
+    headline: 'Deployment continuo Vercel, CI GitHub Actions e flusso AI',
+    description:
+      'Configuriamo vercel.json con nx-ignore, la CI GitHub Actions su DB_DRIVER=mock, il Gate di sicurezza pre-rilascio (pronto per lo switch a Supabase Free via Secrets) e il ciclo quotidiano con Google AI Studio e Antigravity.',
+    primaryCta: 'Apri studio Vercel & AI',
+    secondaryCta: 'Scarica vercel.json & CI',
+    metricLabel: 'Deploy & Flusso AI',
+    metricValue: 'CI/CD + AI',
+  },
 };
 
 export function HeroSection({
@@ -219,6 +228,19 @@ export function HeroSection({
                   }`}
                 >
                   7 · RxJS
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStep === 8}
+                  onClick={() => onSelectStep(8)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeStep === 8
+                      ? 'bg-white text-slate-950 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  8 · Vercel
                 </button>
               </div>
 

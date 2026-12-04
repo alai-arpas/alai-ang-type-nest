@@ -10,9 +10,9 @@ interface AiArchitectAssistantProps {
 }
 
 const STARTER_QUESTIONS = [
-  'Quando devo usare Angular Signals puri e quando invece toObservable() + switchMap() + toSignal()?',
-  'Qual è la differenza pratica tra switchMap, exhaustMap e concatMap in un’app Angular + NestJS?',
-  'Come funziona rxResource() in @angular/core/rxjs-interop per cancellare automaticamente le richieste HTTP?',
+  'Come configuro vercel.json e npx nx-ignore per un monorepo Nx con Angular e NestJS?',
+  'Come passo su Vercel da DB_DRIVER=mock al mio database Supabase Free usando solo i Secrets senza toccare il codice?',
+  'Come strutturo una pipeline GitHub Actions con nx affected e il flusso quotidiano Google AI Studio + Antigravity?',
 ];
 
 export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps) {
@@ -59,11 +59,13 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
           AI Senior Architect su fonti ufficiali
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Chiedi una revisione delle pipeline RxJS (<code className="font-mono text-xs">switchMap</code>,{' '}
-          <code className="font-mono text-xs">exhaustMap</code>,{' '}
-          <code className="font-mono text-xs">toSignal</code>,{' '}
-          <code className="font-mono text-xs">rxResource</code>) o dei marble test del Passo 7. Il
-          backend interroga Gemini con ricerca ancorata alla documentazione ufficiale.
+          Chiedi supporto su deploy monorepo Nx su <strong className="text-slate-800">Vercel</strong> (
+          <code className="font-mono text-xs">vercel.json</code>,{' '}
+          <code className="font-mono text-xs">nx-ignore</code>), pipeline{' '}
+          <strong className="text-slate-800">GitHub Actions</strong>, passaggio a{' '}
+          <strong className="text-slate-800">Supabase Free</strong> o flusso{' '}
+          <strong className="text-slate-800">Google AI Studio / Antigravity</strong>. Il backend
+          interroga Gemini ancorato alla documentazione ufficiale.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -95,7 +97,7 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
                 setQuestion(e.target.value);
                 if (validationError) setValidationError(null);
               }}
-              placeholder="Es. Come testo debounceTime + switchMap con TestScheduler in Angular?"
+              placeholder="Es. Come gestisco Preview Environments Vercel con DB_DRIVER=mock e Produzione con Supabase Free?"
               className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
             <button

@@ -113,7 +113,7 @@ DB_DRIVER=mock npx nx run-many -t lint test build
 
 ---
 
-## Passo 7 (Attuale): Stream Asincroni RxJS & Interop Angular Signals
+## Passo 7 (Completato): Stream Asincroni RxJS & Interop Angular Signals
 
 Angular Signals resta il default per stato sincrono e derivazioni (`signal`, `computed`); **RxJS** interviene solo per coordinazione asincrona (`debounceTime`, `switchMap`, `exhaustMap`, `concatMap`) rientrando nei Signals con `toSignal()` e `rxResource()`:
 
@@ -121,6 +121,18 @@ Angular Signals resta il default per stato sincrono e derivazioni (`signal`, `co
 npx nx g @nx/angular:service apps/web/src/app/presentation/catalog/catalog-search.store
 npx nx test web --watch=false
 npx nx run-many -t lint test build
+```
+
+---
+
+## Passo 8 (Attuale): Deployment Continuo Vercel, CI GitHub Actions & Flusso AI
+
+Ogni Pull Request esegue la CI su GitHub Actions usando `DB_DRIVER=mock` (`ZodMockLessonRepository`) e genera una Preview su Vercel con `npx nx-ignore web`. Quando creerai il database **Supabase Free**, ti basterà configurare i Secrets su Vercel e impostare `DB_DRIVER=supabase` senza modificare il codice del dominio:
+
+```bash
+DB_DRIVER=mock npx nx affected -t lint test build --base=origin/main
+npx vercel link
+npx vercel --prod
 ```
 
 ---
@@ -133,5 +145,5 @@ npx nx run-many -t lint test build
 4. **Passo 4 — Backend NestJS [Completato]**: creazione app API `apps/api` nel monorepo con porte condivise in `@alai/domain`, Custom Providers DI e unit test isolati.
 5. **Passo 5 — Database Supabase (PostgreSQL Free) [Completato]**: variabili di connessione predisposte in `.env.example`, migrazioni SQL normalizzate, Row Level Security e adapter Repository.
 6. **Passo 6 — Schema Zod, Mock Repository & DI [Completato]**: validazione runtime con Zod, `ZodMockLessonRepository` sostituibile a Supabase tramite `DB_DRIVER=mock|supabase` e contract test condivisi.
-7. **Passo 7 — Signals vs RxJS & Interop [Attuale]**: `toObservable()`, `switchMap`/`exhaustMap`/`concatMap`, `toSignal()`, `rxResource()` e marble test con `TestScheduler`.
-8. **Passo 8 — Deployment su Vercel & AI Workflow**: deploy continuo da GitHub e flussi assistiti con Google AI Studio e Antigravity.
+7. **Passo 7 — Signals vs RxJS & Interop [Completato]**: `toObservable()`, `switchMap`/`exhaustMap`/`concatMap`, `toSignal()`, `rxResource()` e marble test con `TestScheduler`.
+8. **Passo 8 — Deployment su Vercel, CI GitHub & AI Workflow [Attuale]**: `vercel.json`, `nx-ignore`, GitHub Actions CI con `DB_DRIVER=mock`, switch Supabase Free via Secrets e flusso quotidiano Google AI Studio / Antigravity.

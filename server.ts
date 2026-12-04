@@ -34,7 +34,7 @@ Regole obbligatorie:
 2. Usa ESCLUSIVAMENTE documentazione ufficiale come fonte primaria: angular.dev, material.angular.dev, docs.nestjs.com, supabase.com/docs, zod.dev, nx.dev/docs, rxjs.dev, typescriptlang.org, vercel.com/docs, docs.github.com, ai.google.dev.
 3. Applica rigorosamente DDD e Clean Architecture (domain puro e testabile, application, infrastructure, presentation).
 4. Per Angular privilegia sempre Angular Signals (signal, computed, input, output) per stato sincrono e derivato; consiglia RxJS solo per stream asincroni complessi (debounce, cancellation con switchMap, WebSocket/SSE) con toSignal().
-5. Siamo attualmente al Passo 7 (Stream asincroni RxJS mirati & interop con Angular Signals: toObservable, debounceTime, switchMap/exhaustMap/concatMap, toSignal, rxResource e TestScheduler marble testing) nel monorepo alai-arpas/alai-ang-type-nest: mantieni i consigli concreti e allineati ad angular.dev/ecosystem/rxjs-interop e rxjs.dev.`;
+5. Siamo attualmente al Passo 8 (Deployment continuo monorepo Nx su Vercel con vercel.json e nx-ignore, pipeline GitHub Actions CI con DB_DRIVER=mock, passaggio sicuro a Supabase Free via Secrets Vercel e flusso quotidiano Google AI Studio / Antigravity) nel monorepo alai-arpas/alai-ang-type-nest: mantieni i consigli concreti e allineati a vercel.com/docs/monorepos/nx, docs.github.com/en/actions e ai.google.dev/gemini-api/docs.`;
 
 async function startServer() {
   const app = express();

@@ -179,15 +179,15 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     title: 'Stream Asincroni con RxJS & Interop Signals',
     summary:
       'Integrazione selettiva di RxJS per ricerche debounced, cancellation con switchMap, rxResource e marble test collegati via toSignal().',
-    status: 'active',
+    status: 'completed',
     technologies: ['RxJS', 'Angular Signals', 'TestScheduler'],
   },
   {
     step: 8,
-    title: 'Deployment Continuo Vercel & Flusso AI',
+    title: 'Deployment Continuo Vercel, CI GitHub & Flusso AI',
     summary:
-      'Collegamento GitHub -> Vercel per il monorepo e utilizzo quotidiano di Google AI Studio e Antigravity.',
-    status: 'upcoming',
+      'Pipeline GitHub Actions con DB_DRIVER=mock, monorepo Nx su Vercel con nx-ignore, switch a Supabase Free via Secrets e ciclo quotidiano Google AI Studio + Antigravity.',
+    status: 'active',
     technologies: ['Vercel', 'GitHub Actions', 'Google AI Studio'],
   },
 ];
@@ -279,8 +279,8 @@ Procedi in modo incrementale, senza saltare verifiche:
 - **Passo 4**: Backend NestJS + librerie condivise DDD.
 - **Passo 5**: Schema relazionale Supabase PostgreSQL + migrazioni + RLS.
 - **Passo 6**: Schema Zod, Mock Repository sostituibile e Dependency Injection per testabilità.
-- **Passo 7 (Attuale)**: Pattern reattivi Signals + RxJS interop (\`toObservable\`, \`switchMap\`, \`toSignal\`, \`rxResource\`, \`TestScheduler\`).
-- **Passo 8**: CI/CD GitHub e deployment su Vercel.
+- **Passo 7**: Pattern reattivi Signals + RxJS interop (\`toObservable\`, \`switchMap\`, \`toSignal\`, \`rxResource\`, \`TestScheduler\`).
+- **Passo 8 (Attuale)**: CI GitHub Actions (\`DB_DRIVER=mock\`), deployment continuo monorepo Nx su **Vercel** (\`vercel.json\`, \`nx-ignore\`) e flusso quotidiano **Google AI Studio / Antigravity**.
 `;
 }
 
@@ -328,7 +328,7 @@ ls -la PROMPT.md README.md
 5. **Passo 5**: Setup Supabase PostgreSQL, migrazioni e Row Level Security.
 6. **Passo 6**: Schema Zod, Mock Repository sostituibile e Dependency Injection per test rapidi.
 7. **Passo 7**: Signals di default + RxJS solo per stream asincroni.
-8. **Passo 8**: Deployment continuo su Vercel.
+8. **Passo 8 (Attuale)**: CI GitHub Actions, deployment continuo su Vercel e flusso Google AI Studio / Antigravity.
 `;
 }
 

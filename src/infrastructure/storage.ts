@@ -1,8 +1,8 @@
 import {DEFAULT_REPO_CONFIG, type RepoConfig} from '../domain/repoBlueprint';
 
-const STORAGE_KEY = 'archstack_workspace_state_v8';
+const STORAGE_KEY = 'archstack_workspace_state_v9';
 
-export type ActiveStep = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type ActiveStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export interface PersistedWorkspaceState {
   config: RepoConfig;
@@ -14,6 +14,7 @@ export interface PersistedWorkspaceState {
   passo5CompletedIds: string[];
   passo6CompletedIds: string[];
   passo7CompletedIds: string[];
+  passo8CompletedIds: string[];
   activeStep: ActiveStep;
 }
 
@@ -26,8 +27,9 @@ const DEFAULT_WORKSPACE_STATE: PersistedWorkspaceState = {
   passo4CompletedIds: ['p4-step-1-nx-nest', 'p4-step-2-shared-domain', 'p4-step-3-di-validation', 'p4-step-4-test-commit'],
   passo5CompletedIds: ['p5-step-1-env-vars', 'p5-step-2-sql-migrations', 'p5-step-3-rls-policies', 'p5-step-4-repository-adapter'],
   passo6CompletedIds: ['p6-step-1-zod-schema', 'p6-step-2-mock-repo', 'p6-step-3-di-provider', 'p6-step-4-contract-tests'],
-  passo7CompletedIds: [],
-  activeStep: 7,
+  passo7CompletedIds: ['p7-step-1-interop-store', 'p7-step-2-operators', 'p7-step-3-rx-resource', 'p7-step-4-marble-tests'],
+  passo8CompletedIds: [],
+  activeStep: 8,
 };
 
 export interface WorkspaceStoragePort {
@@ -54,9 +56,10 @@ export class LocalWorkspaceStorage implements WorkspaceStoragePort {
         parsed.activeStep === 4 ||
         parsed.activeStep === 5 ||
         parsed.activeStep === 6 ||
-        parsed.activeStep === 7
+        parsed.activeStep === 7 ||
+        parsed.activeStep === 8
           ? parsed.activeStep
-          : 7;
+          : 8;
       return {
         config: {
           ...DEFAULT_REPO_CONFIG,
@@ -83,6 +86,9 @@ export class LocalWorkspaceStorage implements WorkspaceStoragePort {
           : DEFAULT_WORKSPACE_STATE.passo6CompletedIds,
         passo7CompletedIds: Array.isArray(parsed.passo7CompletedIds)
           ? parsed.passo7CompletedIds.filter((id): id is string => typeof id === 'string')
+          : DEFAULT_WORKSPACE_STATE.passo7CompletedIds,
+        passo8CompletedIds: Array.isArray(parsed.passo8CompletedIds)
+          ? parsed.passo8CompletedIds.filter((id): id is string => typeof id === 'string')
           : [],
         activeStep: validStep,
       };
