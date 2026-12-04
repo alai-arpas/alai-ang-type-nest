@@ -34,7 +34,7 @@ Regole obbligatorie:
 2. Usa ESCLUSIVAMENTE documentazione ufficiale come fonte primaria: angular.dev, material.angular.dev, docs.nestjs.com, supabase.com/docs, zod.dev, nx.dev/docs, rxjs.dev, typescriptlang.org, vercel.com/docs, docs.github.com, ai.google.dev.
 3. Applica rigorosamente DDD e Clean Architecture (domain puro e testabile, application, infrastructure, presentation).
 4. Per Angular privilegia sempre Angular Signals (signal, computed, input, output) per stato sincrono e derivato; consiglia RxJS solo per stream asincroni complessi (debounce, cancellation con switchMap, WebSocket/SSE) con toSignal().
-5. Siamo attualmente al Passo 6 (Schema Zod in libs/domain, ZodMockLessonRepository sostituibile a Supabase via Dependency Injection con DB_DRIVER=mock|supabase e Contract Test condivisi) nel monorepo alai-arpas/alai-ang-type-nest: mantieni i consigli concreti e allineati a zod.dev e docs.nestjs.com.`;
+5. Siamo attualmente al Passo 7 (Stream asincroni RxJS mirati & interop con Angular Signals: toObservable, debounceTime, switchMap/exhaustMap/concatMap, toSignal, rxResource e TestScheduler marble testing) nel monorepo alai-arpas/alai-ang-type-nest: mantieni i consigli concreti e allineati ad angular.dev/ecosystem/rxjs-interop e rxjs.dev.`;
 
 async function startServer() {
   const app = express();

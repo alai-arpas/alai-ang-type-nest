@@ -79,6 +79,15 @@ const HERO_COPY: Record<
     metricLabel: 'Contratti & Test',
     metricValue: 'Zod + DI',
   },
+  7: {
+    headline: 'Stream asincroni RxJS mirati e interop con Angular Signals',
+    description:
+      'Usiamo Angular Signals come default per lo stato sincrono e integriamo RxJS solo dove eccelle (debounceTime, cancellazione HTTP con switchMap, rxResource e marble test) rientrando subito via toSignal().',
+    primaryCta: 'Apri studio RxJS & Signals',
+    secondaryCta: 'Scarica Store & Marble Test',
+    metricLabel: 'Reattività Async',
+    metricValue: 'RxJS + Sig',
+  },
 };
 
 export function HeroSection({
@@ -197,6 +206,19 @@ export function HeroSection({
                   }`}
                 >
                   6 · Zod Mock
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStep === 7}
+                  onClick={() => onSelectStep(7)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeStep === 7
+                      ? 'bg-white text-slate-950 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  7 · RxJS
                 </button>
               </div>
 

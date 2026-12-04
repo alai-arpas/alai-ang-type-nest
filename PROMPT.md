@@ -38,6 +38,6 @@ Procedi **un passo alla volta** senza saltare configurazioni, verificando ogni f
 - **Passo 3 (Completato)**: Applicazione frontend Angular Standalone/Zoneless con Angular CLI, Angular Material M3 e Angular Signals.
 - **Passo 4 (Completato)**: Applicazione backend NestJS nel monorepo + contratti condivisi in `libs/domain` e unit test isolati.
 - **Passo 5 (Completato)**: Schema relazionale Supabase Free (PostgreSQL, migrazioni SQL, RLS e variabili di connessione predisposte in `.env.example` pronte per l'attivazione finale).
-- **Passo 6 (Attuale)**: Schema **Zod**, `ZodMockLessonRepository` sostituibile a Supabase tramite **Dependency Injection** (`DB_DRIVER=mock|supabase`) e Contract Test condivisi.
-- **Passo 7**: Laboratorio pratico Signals vs RxJS e tutorial interattivi da fonti ufficiali.
+- **Passo 6 (Completato)**: Schema **Zod**, `ZodMockLessonRepository` sostituibile a Supabase tramite **Dependency Injection** (`DB_DRIVER=mock|supabase`) e Contract Test condivisi.
+- **Passo 7 (Attuale)**: Stream asincroni **RxJS** mirati & interop con **Angular Signals** (`toObservable`, `switchMap`, `toSignal`, `rxResource`, `TestScheduler`).
 - **Passo 8**: Pipeline GitHub + deployment continuo su Vercel.

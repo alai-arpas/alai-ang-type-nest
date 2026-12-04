@@ -35,6 +35,12 @@ import {
   calculatePasso5Progress,
 } from './domain/supabaseStudio';
 import {
+  DEFAULT_RXJS_SPEC,
+  buildPasso7Steps,
+  buildRxjsArtifactCode,
+  calculatePasso7Progress,
+} from './domain/rxjsInteropStudio';
+import {
   DEFAULT_ZOD_MOCK_SPEC,
   buildPasso6Steps,
   buildZodMockArtifactCode,
@@ -51,6 +57,7 @@ import {Passo3AngularStudio} from './presentation/components/Passo3AngularStudio
 import {Passo4NestStudio} from './presentation/components/Passo4NestStudio';
 import {Passo5SupabaseStudio} from './presentation/components/Passo5SupabaseStudio';
 import {Passo6ZodMockStudio} from './presentation/components/Passo6ZodMockStudio';
+import {Passo7RxjsStudio} from './presentation/components/Passo7RxjsStudio';
 import {RepoFilesStudio} from './presentation/components/RepoFilesStudio';
 import {TopBar} from './presentation/components/TopBar';
 
@@ -76,6 +83,9 @@ export default function App() {
   const [passo6CompletedIds, setPasso6CompletedIds] = useState<string[]>(
     initial.passo6CompletedIds,
   );
+  const [passo7CompletedIds, setPasso7CompletedIds] = useState<string[]>(
+    initial.passo7CompletedIds,
+  );
 
   useEffect(() => {
     workspaceStorage.save({
@@ -87,6 +97,7 @@ export default function App() {
       passo4CompletedIds,
       passo5CompletedIds,
       passo6CompletedIds,
+      passo7CompletedIds,
       activeStep,
     });
   }, [
@@ -98,6 +109,7 @@ export default function App() {
     passo4CompletedIds,
     passo5CompletedIds,
     passo6CompletedIds,
+    passo7CompletedIds,
     activeStep,
   ]);
 
@@ -156,18 +168,29 @@ export default function App() {
     [passo6CompletedIds, passo6Steps],
   );
 
+  const passo7Steps = useMemo(
+    () => buildPasso7Steps(normalizedScope, normalizedSlug),
+    [normalizedScope, normalizedSlug],
+  );
+  const step7Progress = useMemo(
+    () => calculatePasso7Progress(passo7CompletedIds, passo7Steps),
+    [passo7CompletedIds, passo7Steps],
+  );
+
   const activeProgress =
-    activeStep === 6
-      ? step6Progress
-      : activeStep === 5
-        ? step5Progress
-        : activeStep === 4
-          ? step4Progress
-          : activeStep === 3
-            ? step3Progress
-            : activeStep === 2
-              ? step2Progress
-              : step1Progress;
+    activeStep === 7
+      ? step7Progress
+      : activeStep === 6
+        ? step6Progress
+        : activeStep === 5
+          ? step5Progress
+          : activeStep === 4
+            ? step4Progress
+            : activeStep === 3
+              ? step3Progress
+              : activeStep === 2
+                ? step2Progress
+                : step1Progress;
 
   const handleToggleStep1 = (stepId: string) => {
     setCompletedStepIds((prev) =>
@@ -205,12 +228,26 @@ export default function App() {
     );
   };
 
+  const handleToggleStep7 = (stepId: string) => {
+    setPasso7CompletedIds((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId],
+    );
+  };
+
   const handleResetStep1 = () => {
     setConfig(DEFAULT_REPO_CONFIG);
     setCompletedStepIds([]);
   };
 
   const handlePrimaryDownload = () => {
+    if (activeStep === 7) {
+      const storeFile = buildRxjsArtifactCode(
+        {...DEFAULT_RXJS_SPEC, artifactKind: 'to-observable-search'},
+        normalizedScope,
+      );
+      downloadTextFile('catalog-search.store.ts', storeFile.code);
+      return;
+    }
     if (activeStep === 6) {
       const schemaFile = buildZodMockArtifactCode(
         {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'zod-schema'},
@@ -251,6 +288,22 @@ export default function App() {
   };
 
   const handleSecondaryDownload = () => {
+    if (activeStep === 7) {
+      const storeFile = buildRxjsArtifactCode(
+        {...DEFAULT_RXJS_SPEC, artifactKind: 'to-observable-search'},
+        normalizedScope,
+      );
+      const marbleFile = buildRxjsArtifactCode(
+        {...DEFAULT_RXJS_SPEC, artifactKind: 'marble-unit-test'},
+        normalizedScope,
+      );
+      downloadTextFile('catalog-search.store.ts', storeFile.code);
+      window.setTimeout(() => {
+        downloadTextFile('catalog-search.store.spec.ts', marbleFile.code);
+      }, 150);
+      return;
+    }
+
     if (activeStep === 6) {
       const schemaFile = buildZodMockArtifactCode(
         {...DEFAULT_ZOD_MOCK_SPEC, artifactKind: 'zod-schema'},
@@ -351,7 +404,17 @@ export default function App() {
         />
 
         <div id="workspace-passo" className="scroll-mt-20">
-          {activeStep === 6 ? (
+          {activeStep === 7 ? (
+            <Passo7RxjsStudio
+              nxScope={nxScope}
+              repoSlug={normalizedSlug}
+              steps={passo7Steps}
+              completedStepIds={passo7CompletedIds}
+              percentage={step7Progress.percentage}
+              allDone={step7Progress.allDone}
+              onToggleStep={handleToggleStep7}
+            />
+          ) : activeStep === 6 ? (
             <Passo6ZodMockStudio
               nxScope={nxScope}
               repoSlug={normalizedSlug}

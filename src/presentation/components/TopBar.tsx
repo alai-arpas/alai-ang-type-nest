@@ -9,17 +9,19 @@ interface TopBarProps {
 
 export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProps) {
   const primaryLabel =
-    activeStep === 6
-      ? 'Scarica schema Zod'
-      : activeStep === 5
-        ? 'Scarica .env.example'
-        : activeStep === 4
-          ? 'Scarica lesson.port.ts'
-          : activeStep === 3
-            ? 'Scarica app.config.ts'
-            : activeStep === 2
-              ? 'Scarica tsconfig'
-              : 'Scarica PROMPT.md';
+    activeStep === 7
+      ? 'Scarica store RxJS'
+      : activeStep === 6
+        ? 'Scarica schema Zod'
+        : activeStep === 5
+          ? 'Scarica .env.example'
+          : activeStep === 4
+            ? 'Scarica lesson.port.ts'
+            : activeStep === 3
+              ? 'Scarica app.config.ts'
+              : activeStep === 2
+                ? 'Scarica tsconfig'
+                : 'Scarica PROMPT.md';
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
@@ -37,21 +39,21 @@ export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProp
         >
           <a
             href="#workspace-passo"
-            onClick={() => onSelectStep(5)}
+            onClick={() => onSelectStep(6)}
             className={`transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activeStep <= 5 ? 'font-semibold text-slate-950' : ''
+              activeStep <= 6 ? 'font-semibold text-slate-950' : ''
             }`}
           >
-            Passi 1–5: Stack
+            Passi 1–6: Stack
           </a>
           <a
             href="#workspace-passo"
-            onClick={() => onSelectStep(6)}
+            onClick={() => onSelectStep(7)}
             className={`transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activeStep === 6 ? 'font-semibold text-slate-950' : ''
+              activeStep === 7 ? 'font-semibold text-slate-950' : ''
             }`}
           >
-            Passo 6: Zod Mock
+            Passo 7: RxJS
           </a>
           <a
             href="#fonti-ufficiali"

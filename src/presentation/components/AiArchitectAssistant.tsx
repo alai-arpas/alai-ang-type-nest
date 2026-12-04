@@ -10,9 +10,9 @@ interface AiArchitectAssistantProps {
 }
 
 const STARTER_QUESTIONS = [
-  'Come uso z.infer<typeof LessonEntitySchema> per condividere i tipi tra Angular, NestJS e ZodMockLessonRepository?',
-  'Come configuro useFactory in NestJS per scambiare ZodMockLessonRepository e SupabaseLessonRepository tramite DB_DRIVER?',
-  'Come strutturo una suite di Contract Test condivisa che garantisca la sostituibilità del database?',
+  'Quando devo usare Angular Signals puri e quando invece toObservable() + switchMap() + toSignal()?',
+  'Qual è la differenza pratica tra switchMap, exhaustMap e concatMap in un’app Angular + NestJS?',
+  'Come funziona rxResource() in @angular/core/rxjs-interop per cancellare automaticamente le richieste HTTP?',
 ];
 
 export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps) {
@@ -59,9 +59,11 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
           AI Senior Architect su fonti ufficiali
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Chiedi una revisione degli schemi Zod, del Mock Repository sostituibile a Supabase o dei
-          Custom Provider DI del Passo 6. Il backend interroga Gemini con ricerca ancorata alla
-          documentazione ufficiale.
+          Chiedi una revisione delle pipeline RxJS (<code className="font-mono text-xs">switchMap</code>,{' '}
+          <code className="font-mono text-xs">exhaustMap</code>,{' '}
+          <code className="font-mono text-xs">toSignal</code>,{' '}
+          <code className="font-mono text-xs">rxResource</code>) o dei marble test del Passo 7. Il
+          backend interroga Gemini con ricerca ancorata alla documentazione ufficiale.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -93,7 +95,7 @@ export function AiArchitectAssistant({promptMarkdown}: AiArchitectAssistantProps
                 setQuestion(e.target.value);
                 if (validationError) setValidationError(null);
               }}
-              placeholder="Es. Come testo un Use Case NestJS iniettando ZodMockLessonRepository?"
+              placeholder="Es. Come testo debounceTime + switchMap con TestScheduler in Angular?"
               className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
             <button

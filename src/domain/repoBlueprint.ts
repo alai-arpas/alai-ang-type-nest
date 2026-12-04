@@ -171,16 +171,16 @@ export const LONG_TERM_ROADMAP: RoadmapPhase[] = [
     title: 'Schema Zod, Mock Repository & Dependency Injection',
     summary:
       'Validazione runtime con Zod in libs/domain, ZodMockLessonRepository sostituibile a Supabase via DI (DB_DRIVER=mock|supabase) e contract test veloci.',
-    status: 'active',
+    status: 'completed',
     technologies: ['Zod', 'Clean Architecture', 'Dependency Injection'],
   },
   {
     step: 7,
     title: 'Stream Asincroni con RxJS & Interop Signals',
     summary:
-      'Integrazione selettiva di RxJS per ricerche debounced, cancellation e stream real-time collegati via toSignal().',
-    status: 'upcoming',
-    technologies: ['RxJS', 'Angular Signals'],
+      'Integrazione selettiva di RxJS per ricerche debounced, cancellation con switchMap, rxResource e marble test collegati via toSignal().',
+    status: 'active',
+    technologies: ['RxJS', 'Angular Signals', 'TestScheduler'],
   },
   {
     step: 8,
@@ -278,8 +278,8 @@ Procedi in modo incrementale, senza saltare verifiche:
 - **Passo 3**: Frontend Angular via CLI + Angular Material.
 - **Passo 4**: Backend NestJS + librerie condivise DDD.
 - **Passo 5**: Schema relazionale Supabase PostgreSQL + migrazioni + RLS.
-- **Passo 6 (Attuale)**: Schema Zod, Mock Repository sostituibile e Dependency Injection per testabilità.
-- **Passo 7**: Pattern reattivi Signals + RxJS + tutorial interattivi.
+- **Passo 6**: Schema Zod, Mock Repository sostituibile e Dependency Injection per testabilità.
+- **Passo 7 (Attuale)**: Pattern reattivi Signals + RxJS interop (\`toObservable\`, \`switchMap\`, \`toSignal\`, \`rxResource\`, \`TestScheduler\`).
 - **Passo 8**: CI/CD GitHub e deployment su Vercel.
 `;
 }

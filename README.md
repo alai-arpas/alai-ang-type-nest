@@ -100,7 +100,7 @@ npx supabase migration new enable_rls_policies
 
 ---
 
-## Passo 6 (Attuale): Schema Zod, Mock Repository & Dependency Injection
+## Passo 6 (Completato): Schema Zod, Mock Repository & Dependency Injection
 
 Per rendere la base dati completamente sostituibile (sviluppo offline e test rapidi senza database esterno), il contratto dei dati è definito con **Zod** in `@alai/domain` e iniettato tramite **Dependency Injection** (`DB_DRIVER=mock|supabase`):
 
@@ -113,6 +113,18 @@ DB_DRIVER=mock npx nx run-many -t lint test build
 
 ---
 
+## Passo 7 (Attuale): Stream Asincroni RxJS & Interop Angular Signals
+
+Angular Signals resta il default per stato sincrono e derivazioni (`signal`, `computed`); **RxJS** interviene solo per coordinazione asincrona (`debounceTime`, `switchMap`, `exhaustMap`, `concatMap`) rientrando nei Signals con `toSignal()` e `rxResource()`:
+
+```bash
+npx nx g @nx/angular:service apps/web/src/app/presentation/catalog/catalog-search.store
+npx nx test web --watch=false
+npx nx run-many -t lint test build
+```
+
+---
+
 ## Roadmap Progressiva (Un Passo alla Volta)
 
 1. **Passo 1 — Repository Base (`alai-arpas/alai-ang-type-nest`) [Completato]**: `PROMPT.md`, `README.md` e fonti ufficiali.
@@ -120,6 +132,6 @@ DB_DRIVER=mock npx nx run-many -t lint test build
 3. **Passo 3 — Frontend Angular & Material [Completato]**: app Angular standalone/Zoneless via CLI, Angular Material M3 e Angular Signals (RxJS solo per stream asincroni).
 4. **Passo 4 — Backend NestJS [Completato]**: creazione app API `apps/api` nel monorepo con porte condivise in `@alai/domain`, Custom Providers DI e unit test isolati.
 5. **Passo 5 — Database Supabase (PostgreSQL Free) [Completato]**: variabili di connessione predisposte in `.env.example`, migrazioni SQL normalizzate, Row Level Security e adapter Repository.
-6. **Passo 6 — Schema Zod, Mock Repository & DI [Attuale]**: validazione runtime con Zod, `ZodMockLessonRepository` sostituibile a Supabase tramite `DB_DRIVER=mock|supabase` e contract test condivisi.
-7. **Passo 7 — Signals vs RxJS & Tutorial**: integrazione reattiva guidata con Signals di default e RxJS solo per stream asincroni.
+6. **Passo 6 — Schema Zod, Mock Repository & DI [Completato]**: validazione runtime con Zod, `ZodMockLessonRepository` sostituibile a Supabase tramite `DB_DRIVER=mock|supabase` e contract test condivisi.
+7. **Passo 7 — Signals vs RxJS & Interop [Attuale]**: `toObservable()`, `switchMap`/`exhaustMap`/`concatMap`, `toSignal()`, `rxResource()` e marble test con `TestScheduler`.
 8. **Passo 8 — Deployment su Vercel & AI Workflow**: deploy continuo da GitHub e flussi assistiti con Google AI Studio e Antigravity.
