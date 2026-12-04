@@ -34,7 +34,7 @@ flowchart LR
 | **Tailwind CSS v4** | Design system editoriale (`slate`, `white`, `blue-700`). | Layout responsive pulito senza fogli CSS frammentati né librerie di componenti sovradimensionate. | [tailwindcss.com](https://tailwindcss.com/docs) |
 | **Express (`server.ts`)** | Micro-backend in un unico file TypeScript. | Serve la SPA e protegge `GEMINI_API_KEY` lato server dietro la rotta `/api/architect/refine`. | [expressjs.com](https://expressjs.com) |
 | **Zod** | Validazione schemi runtime nel laboratorio Passo 6 e nei contract test. | Permette di testare dal vivo `ZodMockLessonRepository` con la stessa libreria del target NestJS/Domain. | [zod.dev](https://zod.dev) |
-| **Mermaid** | Rendering grafico live dei diagrammi C4 e di flusso nella sezione **Docs & C4**. | Usa la stessa sintassi `C4Context`/`C4Container`/`C4Component` renderizzata nativamente da GitHub. | [mermaid.js.org](https://mermaid.js.org/intro/) |
+| **React Flow (`@xyflow/react`)** | Rendering interattivo (zoom, pan, fullscreen, click nodi) dei diagrammi C4 e di flusso nella sezione **Docs & C4**. | Risolve i limiti di leggibilità di Mermaid C4: legge direttamente i blocchi in `docs/*.md` tramite `src/domain/diagramGraph.ts`, mantenendo GitHub e anteprima sempre allineati da un'unica sorgente. | [reactflow.dev](https://reactflow.dev) |
 | **Node `node:test` + `tsx`** | Esecuzione di unit test e contract test su `src/domain/*.test.ts`. | Zero configurazione extra: esegue l'intera suite in circa 1 secondo direttamente su TypeScript. | [nodejs.org](https://nodejs.org/api/test.html) |
 | **Google GenAI SDK (`@google/genai`)** | Integrazione dell'AI Senior Architect ancorato a Google Search. | SDK ufficiale moderno eseguito solo lato server, senza mai esporre chiavi API al browser. | [ai.google.dev](https://ai.google.dev/gemini-api/docs) |
 
@@ -69,7 +69,8 @@ Per studiare rapidamente come è costruita la palestra, parti da questi quattro 
     │   ├── zodMockStudio.ts        # Passo 6: Zod schema, DI driver mock|supabase, contract test
     │   ├── rxjsInteropStudio.ts    # Passo 7: RxJS + Signals interop, simulatore Race Condition
     │   ├── vercelAiStudio.ts       # Passo 8: Vercel monorepo, GitHub Actions CI, Gate Pre-Deploy
-    │   └── docsCatalog.ts          # Parser Markdown + Mermaid per la sezione Docs & C4
+    │   ├── docsCatalog.ts          # Parser Markdown per la sezione Docs & C4
+    │   └── diagramGraph.ts         # Parser C4/Flowchart -> grafo React Flow senza sovrapposizioni
     ├── infrastructure/             # Adapter browser (localStorage, fetch Express, download/clipboard)
     │   ├── storage.ts
     │   └── architectClient.ts

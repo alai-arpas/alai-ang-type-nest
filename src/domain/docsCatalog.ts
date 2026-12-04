@@ -53,7 +53,7 @@ export const DOCS_MANIFEST: DocMeta[] = [
     title: 'Scelte Tecnologiche della Palestra (ArchStack Studio)',
     filename: 'docs/04-scelte-tecnologiche-palestra.md',
     summary:
-      'Perché la palestra usa React 19, Express, TypeScript strict, Zod e Mermaid mantenendo tutto snello.',
+      'Perché la palestra usa React 19, Express, TypeScript strict, Zod e React Flow mantenendo tutto snello.',
     diagramSummary: '1 diagramma',
   },
   {

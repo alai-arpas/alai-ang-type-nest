@@ -13,7 +13,7 @@ import {
   resolveRelativeDocLink,
 } from '../../domain/docsCatalog';
 import {copyToClipboard, downloadTextFile} from '../../infrastructure/architectClient';
-import {MermaidDiagram} from './MermaidDiagram';
+import {ArchitectureFlowDiagram} from './ArchitectureFlowDiagram';
 
 const RAW_DOCS_MAP: Record<DocId, string> = {
   'relazione-github': doc01Raw,
@@ -135,7 +135,7 @@ export function DocsArchitectureHub() {
             </p>
           </div>
           <p className="font-mono text-xs text-slate-500 whitespace-nowrap shrink-0">
-            5 documenti · 8 diagrammi Mermaid/C4
+            5 documenti · 8 diagrammi interattivi
           </p>
         </div>
 
@@ -355,7 +355,7 @@ export function DocsArchitectureHub() {
 
                 if (block.type === 'mermaid') {
                   return (
-                    <MermaidDiagram
+                    <ArchitectureFlowDiagram
                       key={`${activeDocId}-${index}`}
                       code={block.code}
                       diagramKind={block.diagramKind}

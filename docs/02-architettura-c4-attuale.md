@@ -41,10 +41,10 @@ C4Container
   Person(dev, "Sviluppatore", "Interagisce con l'interfaccia web su desktop e mobile.")
 
   System_Boundary(app, "ArchStack Studio Runtime") {
-    Container(spa, "Web SPA", "React 19, TypeScript, Vite, Tailwind v4", "Interfaccia per i Passi 1-8, generatori di file, simulatori interattivi e directory fonti ufficiali.")
+    Container(spa, "Web SPA", "React 19, TypeScript, Vite, Tailwind v4, React Flow", "Interfaccia per i Passi 1-8, generatori di file, simulatori interattivi e diagrammi C4 navigabili.")
     Container(server, "Backend Express", "Node.js, Express, @google/genai", "Serve la SPA e gestisce l'endpoint POST /api/architect/refine proteggendo GEMINI_API_KEY lato server.")
     ContainerDb(storage, "Browser LocalStorage", "Web Storage API", "Salva configurazione repository, scope Nx, passo attivo e checklist completate (archstack_workspace_state_v9).")
-    Container(tests, "Suite Test Dominio", "node:test, tsx, Zod", "38 unit test e contract test Clean Architecture eseguiti in locale e in verifica.")
+    Container(tests, "Suite Test Dominio", "node:test, tsx, Zod", "44 unit test e contract test Clean Architecture eseguiti con npm test.")
   }
 
   System_Ext(gemini, "Google Gemini API", "Modello AI con grounding su documentazione ufficiale.")
