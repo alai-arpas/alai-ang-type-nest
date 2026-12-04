@@ -37,7 +37,7 @@ export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProp
 
         <nav
           aria-label="Navigazione principale"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+          className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600"
         >
           <a
             href="#workspace-passo"
@@ -46,7 +46,7 @@ export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProp
               activeStep <= 7 ? 'font-semibold text-slate-950' : ''
             }`}
           >
-            Passi 1–7: Stack
+            Passi 1–7
           </a>
           <a
             href="#workspace-passo"
@@ -56,6 +56,12 @@ export function TopBar({activeStep, onSelectStep, onPrimaryDownload}: TopBarProp
             }`}
           >
             Passo 8: Vercel
+          </a>
+          <a
+            href="#docs-architettura"
+            className="transition-colors duration-150 hover:text-slate-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+          >
+            Docs &amp; C4
           </a>
           <a
             href="#fonti-ufficiali"

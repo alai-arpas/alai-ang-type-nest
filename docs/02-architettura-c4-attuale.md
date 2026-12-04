@@ -20,10 +20,10 @@ C4Context
   System_Ext(gemini, "Google Gemini API", "Servizio AI interrogato server-side tramite SDK @google/genai con Google Search grounding.")
   System_Ext(docs, "11 Fonti Ufficiali", "angular.dev, material.angular.dev, docs.nestjs.com, supabase.com, zod.dev, nx.dev, rxjs.dev, typescriptlang.org, vercel.com, docs.github.com, ai.google.dev.")
 
-  Rel(dev, archstack, "Usa laboratori, simulatori e checklist", "HTTPS / Browser")
-  Rel(dev, github, "Salva e sincronizza il codice", "GitHub sync / Git")
-  Rel(archstack, gemini, "Invia domande architetturali con contesto PROMPT.md", "HTTPS / @google/genai")
-  Rel(dev, docs, "Consulta documentazione primaria verificata", "HTTPS")
+  Rel(dev, archstack, "Usa laboratori e simulatori", "HTTPS")
+  Rel(dev, github, "Sincronizza repository", "GitHub sync")
+  Rel(archstack, gemini, "Domande AI su PROMPT.md", "@google/genai")
+  Rel(dev, docs, "Consulta fonti primarie", "HTTPS")
 
   UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
@@ -49,11 +49,11 @@ C4Container
 
   System_Ext(gemini, "Google Gemini API", "Modello AI con grounding su documentazione ufficiale.")
 
-  Rel(dev, spa, "Naviga i Passi 1-8 e scarica artefatti", "HTTPS")
-  Rel(spa, storage, "Legge e salva lo stato del workspace", "JSON / LocalStorage")
-  Rel(spa, server, "Invia richieste all'AI Senior Architect", "POST /api/architect/refine")
-  Rel(server, gemini, "Chiama generateContent con GEMINI_API_KEY server-side", "HTTPS")
-  Rel(tests, spa, "Valida la logica pura in src/domain/*.ts", "CLI npx tsx --test")
+  Rel(dev, spa, "Naviga Passi 1-8", "HTTPS")
+  Rel(spa, storage, "Salva stato workspace", "LocalStorage")
+  Rel(spa, server, "Chiamate AI Architect", "POST /api")
+  Rel(server, gemini, "generateContent server-side", "HTTPS")
+  Rel(tests, spa, "Testa src/domain/*.ts", "tsx --test")
 
   UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
@@ -85,13 +85,13 @@ C4Component
     Component(client, "architectClient", "TypeScript", "Chiamata HTTP a /api/architect/refine, clipboard e download file.")
   }
 
-  Rel(shell, studios, "Mostra il passo attivo (1..8)")
-  Rel(studios, blueprint, "Invoca funzioni pure di generazione e validazione")
-  Rel(studios, stackSim, "Esegue simulazioni e genera artefatti")
-  Rel(studios, zodRxVercel, "Esegue validazione Zod, simulatore RxJS e Pre-Deploy Gate")
-  Rel(shell, localStore, "Persiste stato checklist e passo attivo")
-  Rel(sourcesAi, client, "Inoltra domande al proxy Express")
-  Rel(studios, client, "Scarica e copia file generati")
+  Rel(shell, studios, "Mostra passo 1..8")
+  Rel(studios, blueprint, "Genera docs e regole")
+  Rel(studios, stackSim, "Esegue simulazioni")
+  Rel(studios, zodRxVercel, "Valida Zod, RxJS, Gate")
+  Rel(shell, localStore, "Persiste checklist")
+  Rel(sourcesAi, client, "Chiama proxy Express")
+  Rel(studios, client, "Copia e scarica file")
 
   UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```

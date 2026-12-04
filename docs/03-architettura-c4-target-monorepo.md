@@ -19,11 +19,11 @@ C4Context
   System_Ext(ghActions, "GitHub Actions CI", "Pipeline automatica che esegue nx affected -t lint test build con DB_DRIVER=mock.")
   System_Ext(gemini, "Google Gemini API", "Integrazione AI server-side tramite @google/genai.")
 
-  Rel(learner, monorepo, "Naviga UI Angular Material M3", "HTTPS")
-  Rel(monorepo, supabase, "Legge e scrive dati in Produzione (DB_DRIVER=supabase)", "PostgreSQL / TLS 6543")
-  Rel(monorepo, gemini, "Chiama modelli AI dal backend NestJS", "HTTPS")
-  Rel(ghActions, monorepo, "Verifica confini DDD, unit test, marble test e contract test", "CI Runner")
-  Rel(vercel, monorepo, "Compila e pubblica con vercel.json e npx nx-ignore", "CD Pipeline")
+  Rel(learner, monorepo, "Usa UI Material M3", "HTTPS")
+  Rel(monorepo, supabase, "Dati in Produzione", "Pooler 6543")
+  Rel(monorepo, gemini, "Chiamate AI server-side", "HTTPS")
+  Rel(ghActions, monorepo, "Lint, test e build", "DB_DRIVER=mock")
+  Rel(vercel, monorepo, "Deploy continuo Nx", "vercel.json")
 
   UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
@@ -52,16 +52,16 @@ C4Container
   ContainerDb(mockDb, "Mock In-Memory (Zod)", "DB_DRIVER=mock", "Usato in locale, in CI GitHub Actions e nelle Vercel Preview senza consumare quota Supabase.")
   ContainerDb(pgDb, "Supabase PostgreSQL (Free)", "DB_DRIVER=supabase", "Database relazionale in Produzione con migrazioni SQL, Transaction Pooler 6543 e policy RLS.")
 
-  Rel(learner, web, "Interagisce con la SPA Angular", "HTTPS")
-  Rel(web, api, "Invia richieste HTTP tipizzate", "JSON / REST")
-  Rel(web, libUi, "Importa componenti Material M3")
-  Rel(web, libDomain, "Importa tipi derivati da Zod (z.infer)")
-  Rel(api, libApp, "Esegue i casi d'uso")
-  Rel(api, libInfra, "Inietta il repository via DI Token")
-  Rel(libApp, libDomain, "Dipende solo da entita e Port")
-  Rel(libInfra, libDomain, "Implementa LessonRepositoryPort e valida con Zod")
-  Rel(libInfra, mockDb, "Usa in locale / CI / Preview", "In-Memory")
-  Rel(libInfra, pgDb, "Usa in Produzione", "PostgreSQL Pooler 6543")
+  Rel(learner, web, "Naviga SPA", "HTTPS")
+  Rel(web, api, "API tipizzate", "REST / JSON")
+  Rel(web, libUi, "Componenti UI")
+  Rel(web, libDomain, "Tipi z.infer")
+  Rel(api, libApp, "Casi d'uso")
+  Rel(api, libInfra, "DI Token")
+  Rel(libApp, libDomain, "Usa solo Port")
+  Rel(libInfra, libDomain, "Implementa Port")
+  Rel(libInfra, mockDb, "Locale / CI / Preview", "In-Memory")
+  Rel(libInfra, pgDb, "Produzione", "Pooler 6543")
 
   UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
@@ -88,15 +88,15 @@ C4Component
 
   ContainerDb(supabaseDb, "Supabase PostgreSQL", "Piano Free + RLS", "Tabelle relazionali create via migrazioni SQL versionate.")
 
-  Rel(controller, useCase, "Delega le operazioni")
-  Rel(useCase, port, "Chiama solo metodi astratti del Port")
-  Rel(useCase, schema, "Valida dati in ingresso con Zod")
-  Rel(diFactory, port, "Fornisce implementazione per il DI Token")
-  Rel(diFactory, mockAdapter, "Seleziona quando DB_DRIVER=mock")
-  Rel(diFactory, supaAdapter, "Seleziona quando DB_DRIVER=supabase")
-  Rel(mockAdapter, schema, "Valida i record mock con lo stesso schema Zod")
-  Rel(supaAdapter, schema, "Valida i record restituiti dal DB con Zod")
-  Rel(supaAdapter, supabaseDb, "Esegue query SQL tramite Pooler 6543", "HTTPS / TLS")
+  Rel(controller, useCase, "Delega richieste")
+  Rel(useCase, port, "Usa solo Port")
+  Rel(useCase, schema, "Valida input")
+  Rel(diFactory, port, "Binding DI Token")
+  Rel(diFactory, mockAdapter, "DB_DRIVER=mock")
+  Rel(diFactory, supaAdapter, "DB_DRIVER=supabase")
+  Rel(mockAdapter, schema, "Valida con Zod")
+  Rel(supaAdapter, schema, "Valida con Zod")
+  Rel(supaAdapter, supabaseDb, "Query SQL", "TLS 6543")
 
   UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```

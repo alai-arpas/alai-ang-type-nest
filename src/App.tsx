@@ -55,6 +55,7 @@ import {
 import {downloadTextFile} from './infrastructure/architectClient';
 import {type ActiveStep, workspaceStorage} from './infrastructure/storage';
 import {AiArchitectAssistant} from './presentation/components/AiArchitectAssistant';
+import {DocsArchitectureHub} from './presentation/components/DocsArchitectureHub';
 import {GitStepChecklist} from './presentation/components/GitStepChecklist';
 import {HeroSection} from './presentation/components/HeroSection';
 import {OfficialSourcesDirectory} from './presentation/components/OfficialSourcesDirectory';
@@ -548,6 +549,8 @@ export default function App() {
             </>
           )}
         </div>
+
+        <DocsArchitectureHub />
 
         <OfficialSourcesDirectory />
 
